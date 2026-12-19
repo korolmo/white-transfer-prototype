@@ -3,6 +3,22 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 body:has(dialog[open]){overflow:hidden}
 button,a,input,select{touch-action:manipulation}
 :focus-visible{outline:2px solid #F3D84C;outline-offset:3px}
+:root{--wt-ui-card:#fff;--wt-ui-field:#F7F7F2;--wt-ui-text:#18201E;--wt-ui-muted:#58605E;--wt-ui-border:#E2E3DE}
+.dark{--wt-ui-card:#1B2220;--wt-ui-field:#171C1B;--wt-ui-text:#F7F7F2;--wt-ui-muted:#B8C0BD;--wt-ui-border:#2F3835}
+.wt-custom-route{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:20px;padding:24px;border:1px solid var(--wt-ui-border);border-radius:16px;background:var(--wt-ui-card);color:var(--wt-ui-text)}
+.wt-route-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--wt-ui-field)}
+.wt-route-description h3{margin:0 0 4px;font:700 20px/26px Mulish,sans-serif}.wt-route-description p{margin:0;max-width:560px;color:var(--wt-ui-muted);font:400 14px/21px Mulish,sans-serif}
+.wt-primary{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 20px;border:0;border-radius:12px;background:#F3D84C;color:#18201E;font:700 16px/24px Mulish,sans-serif;cursor:pointer;text-decoration:none}
+.wt-panel{padding:24px;background:var(--wt-ui-card);color:var(--wt-ui-text);border:1px solid var(--wt-ui-border);border-radius:16px;font:400 16px/1.6 Mulish,sans-serif}
+.wt-panel-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}.wt-panel h2{margin:0;font:800 26px/32px Mulish,sans-serif}
+.wt-eyebrow{margin:0 0 4px;color:var(--wt-ui-muted);font-size:12px;line-height:18px}.wt-muted{margin:0 0 20px;color:var(--wt-ui-muted);font-size:14px;line-height:22px}
+.wt-close{flex-shrink:0;width:44px;height:44px;border:1px solid var(--wt-ui-border);border-radius:12px;background:var(--wt-ui-field);color:var(--wt-ui-text);font-size:28px;line-height:1;cursor:pointer}
+.wt-route-fields{display:grid;gap:16px}.wt-route-fields label{display:grid;gap:6px;font-size:14px;font-weight:700}.wt-route-fields input{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--wt-ui-border);border-radius:12px;background:var(--wt-ui-field);color:var(--wt-ui-text);font:400 16px/24px Mulish,sans-serif}.wt-route-fields input::placeholder{color:var(--wt-ui-muted)}
+.wt-route-fields .wt-muted{margin:0}.wt-route-fields input[aria-invalid=true]{border-color:#BA1A1A}
+.wt-dialog.wt-documents{width:min(760px,calc(100% - 32px));max-width:760px}.wt-document section{margin:24px 0}.wt-document h3{margin:0 0 8px;font-size:17px;font-weight:700;line-height:25px}.wt-document section p{margin:0;font-size:15px;line-height:25px}.wt-document-notice{margin:0 0 20px;padding:14px 16px;border:1px solid var(--wt-ui-border);border-left:3px solid #F3D84C;border-radius:8px;background:var(--wt-ui-field);font-size:13px;line-height:21px}
+.wt-document-nav{display:grid;gap:0;margin-top:24px;border-top:1px solid var(--wt-ui-border)}.wt-document-nav button{min-height:48px;padding:12px 0;border:0;border-bottom:1px solid var(--wt-ui-border);background:transparent;color:var(--wt-ui-text);text-align:left;font:600 14px/21px Mulish,sans-serif;cursor:pointer}.wt-document section a{display:block;margin:10px 0;text-decoration:underline;font-size:14px;line-height:22px}
+@media(max-width:767px){.wt-custom-route{grid-template-columns:40px minmax(0,1fr);gap:12px;padding:20px}.wt-custom-route .wt-primary{grid-column:1/-1}.wt-route-description h3{font-size:18px;line-height:24px}.wt-panel{padding:20px}.wt-panel h2{font-size:23px;line-height:29px}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){#routes a[href^="#route-"],.wt-primary{transition:transform 150ms ease-out}#routes a[href^="#route-"]:hover,.wt-primary:hover{transform:translateY(-2px)}}
 .wt-dialog{padding:0;border:0;background:transparent;color:inherit;width:min(624px,calc(100% - 32px));max-width:624px;max-height:calc(100dvh - 32px);overflow:auto;border-radius:16px;box-shadow:0 24px 80px #0005;font-family:Mulish,sans-serif}
 .wt-dialog::backdrop{background:#12161599}
 .wt-dialog.wt-contact{inset:auto 24px 92px auto;width:340px;max-width:calc(100% - 32px);margin:0}

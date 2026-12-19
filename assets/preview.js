@@ -1,4 +1,4 @@
-import {screenName,validPages} from './model.mjs';
+import {screenName,validPages} from './model.mjs?v=4';
 const frame=document.getElementById('screen');
 const viewport=matchMedia('(max-width: 767px)');
 const systemScheme=matchMedia('(prefers-color-scheme: dark)');
@@ -10,17 +10,20 @@ let theme=preference==='system'?(systemScheme.matches?'dark':'light'):preference
 let page='home',returnPage='home',anchor='',scroll=0;
 const views={};
 let transitionDuration=180;
+let hasLoaded=false;
 let trip={},contact={method:'phone',phone:'',telegram:'',name:'',comment:''};
 function render(){
  const query=new URLSearchParams(location.hash.slice(1));
+ if(query.has('section'))anchor=query.get('section');
  page=validPages.has(query.get('page'))?query.get('page'):'home';
  const requested=query.get('theme');if(['dark','light'].includes(requested))theme=requested;
  document.documentElement.dataset.theme=theme;
- const next=`screens/${screenName(page,viewport.matches,theme)}.html?v=3`;
+ const next=`screens/${screenName(page,viewport.matches,theme)}.html?v=4`;
  if(frame.getAttribute('src')!==next){transitionDuration=page==='menu'?240:180;frame.src=next}else sendContext();
 }
 frame.addEventListener('load',()=>{
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)frame.animate([{opacity:0},{opacity:1}],{duration:transitionDuration,easing:'ease-out'});
+ if(hasLoaded&&!matchMedia('(prefers-reduced-motion: reduce)').matches)frame.animate([{opacity:.6},{opacity:1}],{duration:transitionDuration,easing:'ease-out'});
+ hasLoaded=true;
 });
 function sendContext(){frame.contentWindow?.postMessage({whiteTransfer:true,type:'context',page,theme,preference,trip,contact,view:views[page]||{},anchor,scroll,returnPage},location.origin==='null'?'*':location.origin);anchor='';scroll=0}
 function navigate(next,{target='',position=0}={}){
