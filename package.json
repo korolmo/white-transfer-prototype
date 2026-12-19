@@ -1,0 +1,14 @@
+{
+  "name": "white-transfer-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reviewable White Transfer website prototype. No production integrations.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "check": "node --check public/app.js && node --check public/core.js && npm test && npm run build"
+  }
+}
