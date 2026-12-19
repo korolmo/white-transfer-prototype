@@ -6,6 +6,7 @@ try{savedTheme=localStorage.getItem('wt-theme')}catch{}
 const initial=new URLSearchParams(location.hash.slice(1));
 let theme=['dark','light'].includes(initial.get('theme'))?initial.get('theme'):['dark','light'].includes(savedTheme)?savedTheme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
 let page='home',returnPage='home',anchor='',scroll=0;
+let transitionDuration=180;
 let trip={},contact={method:'phone',phone:'',telegram:'',name:'',comment:''};
 function render(){
  const query=new URLSearchParams(location.hash.slice(1));
@@ -13,8 +14,11 @@ function render(){
  const requested=query.get('theme');if(['dark','light'].includes(requested))theme=requested;
  document.documentElement.dataset.theme=theme;
  const next=`screens/${screenName(page,viewport.matches,theme)}.html`;
- if(frame.getAttribute('src')!==next)frame.src=next;else sendContext();
+ if(frame.getAttribute('src')!==next){transitionDuration=page==='menu'?240:180;frame.src=next}else sendContext();
 }
+frame.addEventListener('load',()=>{
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)frame.animate([{opacity:0},{opacity:1}],{duration:transitionDuration,easing:'ease-out'});
+});
 function sendContext(){frame.contentWindow?.postMessage({whiteTransfer:true,type:'context',page,theme,trip,contact,anchor,scroll,returnPage},location.origin==='null'?'*':location.origin);anchor='';scroll=0}
 function navigate(next,{target='',position=0}={}){
  anchor=target;scroll=position;
