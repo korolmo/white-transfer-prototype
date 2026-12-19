@@ -17,7 +17,8 @@ async function setup({online=true,key='home-mobile-light'}={}){
  w.HTMLDialogElement.prototype.close=function(){this.open=false};
  w.fetch=async(url,options)=>{
   requests.push({url:String(url),options});
-  const file=String(url).includes('components.json')?'public/assets/components.json':'public/screens/'+String(url);
+  const pathname=new URL(String(url),'https://white-transfer.test/screens/').pathname;
+  const file='public'+pathname;
   const text=await readFile(file,'utf8');return {ok:true,json:async()=>JSON.parse(text),text:async()=>text};
  };
  await initializeScreen(w);
@@ -86,9 +87,44 @@ test('desktop appearance, floating contact and review/document actions are funct
   assert.match(dialog.textContent,/Анна К\./);assert.match(dialog.textContent,/два чемодана/);
   assert.match(dialog.textContent,/Пример отзыва/);dialog.close();
   x.d.querySelector('a[href="#privacy"]').click();await wait(30);
-  assert.match(dialog.textContent,/Политика обработки персональных данных/);assert.match(dialog.textContent,/Демонстрационные шаблоны/);dialog.close();
+  assert.match(dialog.textContent,/Политика обработки персональных данных/);assert.match(dialog.textContent,/Демонстрационный документ/);dialog.close();
   x.clickText(x.d.querySelector('#faq'),'Все вопросы');await wait(30);
   assert.match(dialog.textContent,/Частые вопросы по группам/);
+ }finally{x.dom.window.close()}
+});
+test('nearest departure fills the local date and a manual date stays editable',async()=>{
+ const x=await setup();
+ try{
+  const {localDateISO}=await import('../public/assets/model.mjs');
+  const date=x.d.querySelector('input[type=date]'),soon=x.d.querySelector('input[type=checkbox]');
+  soon.checked=true;soon.dispatchEvent(new x.w.Event('change',{bubbles:true}));
+  assert.equal(date.value,localDateISO(new x.w.Date()));assert.equal(date.disabled,false);
+  x.input(date,'2099-12-25');assert.equal(soon.checked,false);assert.equal(date.value,'2099-12-25');
+  x.input(date,'');assert.equal(x.messages.at(-1).trip.date,'');
+ }finally{x.dom.window.close()}
+});
+test('custom route changes both cities without confirming availability or losing the trip date',async()=>{
+ const x=await setup();
+ try{
+  x.fillTrip();const date=x.d.querySelector('input[type=date]').value;
+  x.d.querySelector('[data-route-banner] a').click();await wait(30);
+  const dialog=x.d.querySelector('dialog'),form=dialog.querySelector('form');
+  assert.match(dialog.textContent,/Откуда и куда поедем/);
+  x.input(form.elements.from,'Малое Село, Ростовская область');x.input(form.elements.to,'Таганрог');
+  form.dispatchEvent(new x.w.Event('submit',{bubbles:true,cancelable:true}));
+  assert.equal(dialog.open,false);
+  assert.equal(x.d.querySelector('[aria-label="Откуда"]').value,'Малое Село, Ростовская область');
+  assert.equal(x.d.querySelector('[aria-label="Куда"]').value,'Таганрог');assert.equal(x.d.querySelector('input[type=date]').value,date);
+ }finally{x.dom.window.close()}
+});
+test('footer documents have distinct full texts and navigation between them',async()=>{
+ const x=await setup();
+ try{
+  x.d.querySelector('a[href="#privacy"]').click();await wait(30);let dialog=x.d.querySelector('dialog');
+  assert.ok(dialog.querySelectorAll('section').length>=5);assert.match(dialog.textContent,/localStorage/);
+  x.clickText(dialog.querySelector('nav'),'Условия оплаты');await wait(30);
+  assert.match(dialog.querySelector('h2').textContent,/Условия оплаты/);assert.match(dialog.textContent,/Демоверсия не принимает предоплату/);
+  assert.doesNotMatch(dialog.textContent,/ИНН\s*\d{10}/);
  }finally{x.dom.window.close()}
 });
 test('context restores form step, contact, passenger count and expanded questions after a theme/viewport change',async()=>{

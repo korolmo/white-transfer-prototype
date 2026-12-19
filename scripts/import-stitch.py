@@ -44,7 +44,7 @@ favicon = re.sub(r'(<svg[^>]*>)',r'\1<rect width="64" height="64" rx="12" fill="
 (brand/'favicon.svg').write_text(favicon,encoding='utf-8')
 
 def transform(source, key):
-    source = re.sub(r'<script src="https://cdn.tailwindcss.com[^>]*></script>', '<link rel="stylesheet" href="../assets/stitch.css?v=3">', source)
+    source = re.sub(r'<script src="https://cdn.tailwindcss.com[^>]*></script>', '<link rel="stylesheet" href="../assets/stitch.css?v=4">', source)
     source = re.sub(r'<script id="tailwind-config">.*?</script>', '', source, flags=re.S)
     # Replace the previous brand symbol, preserving dimensions and theme visibility.
     def logo(m):
@@ -63,15 +63,46 @@ def transform(source, key):
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(image, dest)
         source = source.replace('images/'+image.name, '../assets/media/'+dest.name)
-    additions = '<meta name="robots" content="noindex,nofollow"><link rel="icon" href="../assets/brand/favicon.svg?v=concept-01"><link rel="stylesheet" href="../assets/interactions.css?v=3">'
+    # Approved copy and navigation refinements, kept outside the archived source.
+    for old,new in {
+        '>Формат<':'>Маршрут<', '>От адреса<':'>Из города в город<',
+        '>Назначение<':'>Подача<', '>К поезду и в отпуск<':'>Адрес согласуем заранее<',
+        '>Согласование<':'>Расчёт<', '>С диспетчером<':'>Стоимость до поездки<',
+        'Приоритетные направления':'Выберите маршрут',
+        'Реквизиты [данные для замены]':'Реквизиты',
+        'White Transfer • [год и правообладатель после подтверждения]':'White Transfer · Демонстрационная версия, 2026',
+        '>Ближайший выезд<':'>Ближайший выезд — сегодня<',
+    }.items():source=source.replace(old,new)
+    if key.startswith('home-'):
+        banner = '''<div class="wt-custom-route" data-route-banner>
+          <div class="wt-route-icon" aria-hidden="true"><span class="material-symbols-outlined">alt_route</span></div>
+          <div class="wt-route-description"><h3>Не нашли свой маршрут?</h3><p>Укажите откуда и куда поедем — подойдёт и небольшой населённый пункт.</p></div>
+          <a href="#other-towns" class="wt-primary">Указать свой маршрут <span aria-hidden="true">→</span></a>
+        </div>'''
+        def routes(m):
+            body=re.sub(r'<a\b[^>]*href="#other-towns".*?</a>','',m[2],flags=re.S)
+            index=body.rfind('</div>') if '-desktop-' in key else len(body)
+            return m[1]+body[:index]+banner+body[index:]+m[3]
+        source=re.sub(r'(<section\b[^>]*id="routes"[^>]*>)(.*?)(</section>)',routes,source,flags=re.S)
+    # Below-the-fold photos are deferred. The hero remains eager and visible.
+    photo_index=0
+    def photo(m):
+        nonlocal photo_index
+        tag=m[0]
+        if '../assets/media/' not in tag:return tag
+        attrs=' loading="eager" fetchpriority="high"' if photo_index==0 else ' loading="lazy"'
+        photo_index+=1
+        return tag[:-1]+attrs+' decoding="async">'
+    source=re.sub(r'<img\b[^>]*>',photo,source)
+    additions = '<meta name="robots" content="noindex,nofollow"><link rel="icon" href="../assets/brand/favicon.svg?v=concept-01"><link rel="stylesheet" href="../assets/interactions.css?v=4">'
     additions += '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@700&amp;display=swap">'
     source = source.replace('</head>', additions+'</head>')
-    source = source.replace('</body>', f'<script type="module" src="../assets/screen.mjs?v=3" data-screen="{key}"></script></body>')
-    return source
+    source = source.replace('</body>', f'<script type="module" src="../assets/screen.mjs?v=4" data-screen="{key}"></script></body>')
+    return '\n'.join(line.rstrip() for line in source.splitlines())+'\n'
 
 (PUBLIC/'screens').mkdir(exist_ok=True)
 manifest = {'project': '9203023911380910135', 'version': 3, 'breakpoint': 767,
-            'method': 'Current Stitch v3 HTML, local compiled CSS and photos, approved concept-01 logo, interaction bridge',
+            'revision':4,'method': 'Stitch v3 with approved concept-01 branding, UX/copy refinements and interaction layer',
             'branding': {'concept':'01','node':'node_8158993208272685996'}, 'screens': {}}
 for key, (folder, title) in SCREENS.items():
     original = (SOURCE/folder/'code.html').read_bytes()
@@ -118,6 +149,7 @@ def recolor(markup,dark=True):
     return markup
 for name in ['conditions','review','documents']:components[name+'Dark']=recolor(components[name+'Light'])
 components['faqLight']=recolor(components['faqDark'],False)
+components['routeComposer']=(PUBLIC/'assets/route-composer.html').read_text(encoding='utf-8')
 (PUBLIC/'assets/components.json').write_text(json.dumps(components,ensure_ascii=False,indent=2),encoding='utf-8')
 (ROOT/'design-source.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 (PUBLIC/'assets/screens.json').write_text(json.dumps(manifest['screens'],ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

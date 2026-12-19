@@ -1,14 +1,22 @@
 /* Interaction layer for original Stitch screens. Contact data stays in memory. */
-import {validateTrip,validContact,tripSummary} from './model.mjs';
+import {validateTrip,validContact,tripSummary,localDateISO} from './model.mjs?v=4';
+import {setupMotion} from './motion.mjs?v=4';
 export async function initializeScreen(window){
  const {document,location,parent,navigator,DOMParser}=window;
  const matchMedia=window.matchMedia.bind(window),fetch=window.fetch.bind(window),addEventListener=window.addEventListener.bind(window),scrollTo=window.scrollTo.bind(window);
  const setTimeout=window.setTimeout.bind(window),clearTimeout=window.clearTimeout.bind(window);
  const screen=document.currentScript?.dataset.screen||document.querySelector('script[data-screen]')?.dataset.screen||'';
  const embedded=window.parent!==window;
- const reference=new URLSearchParams(location.search).has('reference')||!embedded;
+ const reference=new URLSearchParams(location.search).has('reference');
+ if(!embedded&&!reference){
+  const url=new URL('../index.html?v=4',location.href);
+  const page=screen.startsWith('route')?'route':screen.startsWith('menu')?'menu':'home';
+  const state=new URLSearchParams({page,theme:screen.endsWith('-dark')?'dark':'light'});
+  if(location.hash.length>1)state.set('section',location.hash.slice(1));
+  url.hash=state.toString();location.replace(url);return;
+ }
  let context={page:screen.startsWith('route')?'route':screen.startsWith('menu')?'menu':'home',theme:screen.endsWith('-dark')?'dark':'light',trip:{},contact:{method:'phone',phone:'',telegram:'',name:'',comment:''}};
- let components,dialog,activeMethod='phone',submitting=false,toastTimer,overlay=null;
+ let components,documents,dialog,activeMethod='phone',submitting=false,toastTimer,overlay=null;
  const form=document.querySelector('form');
  const fields=form?{
   from:form.querySelectorAll('input[type=text]')[0],to:form.querySelectorAll('input[type=text]')[1],
@@ -24,7 +32,7 @@ export async function initializeScreen(window){
  const footer=document.querySelector('footer');if(footer)footer.id='documents';
  function readTrip(){
   if(!form)return context.trip;
-  return {...context.trip,from:fields.from?.value||'',to:fields.to?.value||'',date:fields.date?.value||context.trip.date||'',soon:fields.soon?.checked??context.trip.soon??false,passengers:fields.passengers?String(Math.max(0,fields.passengers.selectedIndex)+1):context.trip.passengers||'1'};
+  return {...context.trip,from:fields.from?.value||'',to:fields.to?.value||'',date:fields.date?fields.date.value:context.trip.date||'',soon:fields.soon?.checked??context.trip.soon??false,passengers:fields.passengers?String(Math.max(0,fields.passengers.selectedIndex)+1):context.trip.passengers||'1'};
  }
  function send(type,extra={}){
   context.trip=readTrip();
@@ -33,13 +41,14 @@ export async function initializeScreen(window){
  }
  function navigate(page,anchor=''){send('navigate',{page,anchor})}
  function hydrate(){
+  if(context.trip.soon)context.trip.date=localDateISO(new window.Date());
   for(const [key,input] of Object.entries(fields)){
    if(!input||context.trip[key]===undefined)continue;
    if(key==='soon')input.checked=Boolean(context.trip[key]);
    else if(key==='passengers')input.selectedIndex=Math.min(input.options.length-1,Math.max(0,Number(context.trip[key])-1));
    else input.value=context.trip[key];
   }
-  if(fields.date){const now=new Date();fields.date.min=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;fields.date.disabled=Boolean(fields.soon?.checked)}
+  if(fields.date){fields.date.min=localDateISO(new window.Date());fields.date.disabled=false}
  }
  function toast(message){
   document.querySelector('.wt-toast')?.remove();
@@ -67,7 +76,7 @@ export async function initializeScreen(window){
   input.insertAdjacentElement('afterend',error);input.setAttribute('aria-describedby',error.id);input.focus();
  }
  async function getComponents(){
-  if(!components){const response=await fetch(new URL('./components.json?v=3',document.querySelector('script[data-screen]').src));if(!response.ok)throw new Error('Components unavailable');components=await response.json()}
+  if(!components){const response=await fetch(new URL('./components.json?v=4',document.querySelector('script[data-screen]').src));if(!response.ok)throw new Error('Components unavailable');components=await response.json()}
   return components;
  }
  function showDialog(markup,{label='Узнать стоимость',note=true,kind='form',args={}}={}){
@@ -76,7 +85,7 @@ export async function initializeScreen(window){
    dialog.addEventListener('close',()=>{overlay=null;send('draft')});
    dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close()});
   }
-  dialog.className='wt-dialog'+(['contact','theme'].includes(kind)?' wt-'+kind:'');
+  dialog.className='wt-dialog'+(['contact','theme','documents'].includes(kind)?' wt-'+kind:'');
   overlay={kind,args};
   dialog.setAttribute('aria-label',label);
   dialog.innerHTML=markup;
@@ -86,7 +95,38 @@ export async function initializeScreen(window){
   return dialog;
  }
  function parse(markup){const t=document.createElement('template');t.innerHTML=markup;return t.content.firstElementChild}
+ async function openDocument(id='documents'){
+  if(!documents){
+   const response=await fetch(new URL('./documents.json?v=4',document.querySelector('script[data-screen]').src));
+   if(!response.ok){toast('Документ не загрузился. Попробуйте открыть его ещё раз.');return}
+   documents=await response.json();
+  }
+  const entry=documents.documents[id],card=document.createElement('article');card.className='wt-panel wt-document';
+  const text=(tag,value,className='')=>{const el=document.createElement(tag);el.textContent=value;el.className=className;return el};
+  const header=document.createElement('header');header.className='wt-panel-header';
+  const title=text('h2',entry?.title||'Информация о сервисе');title.tabIndex=-1;
+  const close=text('button','×','wt-close');close.type='button';close.setAttribute('aria-label','Закрыть документ');close.addEventListener('click',()=>dialog.close());
+  header.append(title,close);card.append(header,text('p',documents.notice,'wt-document-notice'));
+  if(entry){
+   card.append(text('p',entry.intro,'wt-muted'));
+   for(const section of entry.sections){const block=document.createElement('section');block.append(text('h3',section.heading),text('p',section.text));card.append(block)}
+  }
+  const nav=document.createElement('nav');nav.className='wt-document-nav';nav.setAttribute('aria-label','Документы сервиса');
+  for(const [key,value]of Object.entries(documents.documents)){
+   if(key===id)continue;
+   const button=text('button',value.title);button.type='button';button.addEventListener('click',()=>openDocument(key));nav.append(button);
+  }
+  card.append(nav);
+  if(!entry){
+   const sources=document.createElement('section');sources.append(text('h3','Материалы для подготовки'));
+   for(const source of documents.sources){const link=text('a',source.title);link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';sources.append(link)}
+   card.append(sources);
+  }
+  showDialog(card.outerHTML,{label:entry?.title||'Документы сервиса',note:false,kind:'documents',args:{id}});
+  dialog.firstElementChild.replaceWith(card);dialog.scrollTop=0;title.focus({preventScroll:true});
+ }
  async function openOverlay(kind,args={}){
+  if(kind==='documents')return openDocument(args.id||'documents');
   const c=await getComponents(),theme=context.theme==='dark'?'Dark':'Light';
   const key=(kind==='source'?'review':kind)+theme;
   if(!c[key])return;
@@ -107,7 +147,6 @@ export async function initializeScreen(window){
    card.querySelector('p').textContent=kind==='source'?'Это пример наполнения макета. Ссылка на источник появится после замены демонстрационного отзыва реальным.':args.text||'';
    const hint=card.lastElementChild;hint.textContent='Пример отзыва — заменим реальным перед запуском.';
   }else if(kind==='conditions'&&args.title)card.querySelector('h2').textContent=args.title;
-  else if(kind==='documents'&&args.title)card.querySelector('h2').textContent=args.title;
   if(kind==='faq'){
    const groups=card.children[1]?.children;
    if(groups?.[1])groups[1].lastElementChild.textContent='Как проходит встреча и передаются контакты водителя? — Порядок связи, место встречи и данные автомобиля уточните с диспетчером при согласовании поездки.';
@@ -185,37 +224,36 @@ export async function initializeScreen(window){
   dialog.querySelector('a')?.addEventListener('click',e=>{e.preventDefault();dialog.close();navigate('home')});
   dialog.querySelector('a[href="#telegram"]')?.addEventListener('click',e=>{e.preventDefault();toast('Контакт диспетчера пока не предоставлен.')});
  }
- async function openGeography(){
-  // Use the source geography screen as a component, without a fabricated full directory.
-  const response=await fetch('geography.html');if(!response.ok){toast('Поиск временно недоступен. Город можно ввести вручную.');return}
-  const doc=new DOMParser().parseFromString(await response.text(),'text/html');
-  const container=document.createElement('div');container.className='bg-surface text-on-surface';
-  container.append(doc.querySelector('header'),doc.querySelector('main'));
-  showDialog(container.outerHTML,{label:'Поиск населённого пункта',kind:'geography'});
-  dialog.querySelector('[aria-label="Закрыть поиск"]').addEventListener('click',()=>dialog.close());
-  const sections=dialog.querySelectorAll('main>section');
-  const input=sections[0].querySelector('input');input.value='';input.setAttribute('aria-label','Название населённого пункта');
-  const options=sections[0].querySelector('div.overflow-hidden');options.hidden=true;
-  const manual=sections[1];manual.querySelector('input[type=search]').closest('div').remove();
-  sections.forEach(section=>section.querySelector(':scope>span')?.remove());
-  const region=manual.querySelector('input');region.setAttribute('aria-label','Регион или ориентир');
-  const use=manual.querySelector('button');use.textContent='Указать населённый пункт вручную';
-  input.addEventListener('input',()=>{options.hidden=!input.value.trim().toLowerCase().includes('донецк');manual.hidden=!options.hidden;use.textContent=input.value.trim()?`Указать «${input.value.trim()}» вручную`:'Указать населённый пункт вручную'});
-  options.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
-   context.trip.to=button.querySelector('div>div').textContent.trim();context.trip.toRegion=button.querySelectorAll('div>div')[1]?.textContent.trim()||'';hydrate();dialog.close();send('draft');focusForm();
-  }));
-  use.addEventListener('click',()=>{
-   if(!input.value.trim()){fieldError(input,'Укажите населённый пункт');return}
-   if(!region.value.trim()){fieldError(region,'Укажите регион или ориентир');return}
-   context.trip.to=input.value.trim();context.trip.toRegion=region.value.trim();hydrate();dialog.close();send('draft');focusForm();
-  });input.focus();
+ async function openGeography(args={}){
+  const c=await getComponents(),card=parse(c.routeComposer);
+  const routeForm=card.querySelector('form'),from=routeForm.elements.from,to=routeForm.elements.to;
+  from.value=args.from??readTrip().from??'';to.value=args.to??readTrip().to??'';
+  const state=()=>({from:from.value,to:to.value});
+  card.querySelector('[aria-label="Закрыть выбор маршрута"]').addEventListener('click',()=>dialog.close());
+  routeForm.addEventListener('input',()=>{overlay={kind:'geography',args:state()};send('draft')});
+  routeForm.addEventListener('submit',event=>{
+   event.preventDefault();
+   const trip={...readTrip(),from:from.value.trim(),to:to.value.trim()};
+   const error=validateTrip(trip,{hasDate:false});
+   if(error){fieldError(error.field==='from'?from:to,error.message);return}
+   context.trip={...trip,fromRegion:'',toRegion:''};hydrate();dialog.close();send('draft');
+   form?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+   (fields.date||fields.from)?.focus({preventScroll:true});
+  });
+  showDialog(card.outerHTML,{label:'Указать свой маршрут',note:false,kind:'geography',args:state()});
+  dialog.firstElementChild.replaceWith(card);(from.value?to:from).focus({preventScroll:true});
  }
  if(form&&!reference){
   form.noValidate=true;
   fields.from?.setAttribute('aria-label','Откуда');fields.to?.setAttribute('aria-label','Куда');
   fields.date?.setAttribute('aria-label','Дата поездки');fields.passengers?.setAttribute('aria-label','Число пассажиров');
-  form.addEventListener('input',()=>{context.trip=readTrip();send('draft')});
-  form.addEventListener('change',()=>{context.trip=readTrip();hydrate();send('draft')});
+  const updateTrip=event=>{
+   if(event.target===fields.soon&&fields.soon.checked&&fields.date)fields.date.value=localDateISO(new window.Date());
+   if(event.target===fields.date&&fields.soon)fields.soon.checked=false;
+   context.trip=readTrip();hydrate();send('draft');
+  };
+  form.addEventListener('input',updateTrip);
+  form.addEventListener('change',updateTrip);
   form.addEventListener('submit',event=>{
    event.preventDefault();context.trip=readTrip();
    const error=validateTrip(context.trip,{hasDate:Boolean(fields.date)});
@@ -226,6 +264,7 @@ export async function initializeScreen(window){
   swap?.addEventListener('click',()=>{[fields.from.value,fields.to.value]=[fields.to.value,fields.from.value];[context.trip.fromRegion,context.trip.toRegion]=[context.trip.toRegion,context.trip.fromRegion];context.trip=readTrip();send('draft')});
  }
  if(!reference){
+  setupMotion(window);
   for(const detail of document.querySelectorAll('details'))detail.addEventListener('toggle',()=>send('draft'));
   const editing=()=>{document.body.dataset.editing=String(matchMedia('(max-width: 767px)').matches&&/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName||''))};
   document.addEventListener('focusin',editing);document.addEventListener('focusout',()=>setTimeout(editing,0));
@@ -253,7 +292,7 @@ export async function initializeScreen(window){
    if(href==='#route-donetsk') {event.preventDefault();context.trip={...readTrip(),from:'Ростов-на-Дону',to:'Донецк'};hydrate();send('navigate',{page:'route'});return}
    if(['#route-lugansk','#route-mariupol','#route-taganrog'].includes(href)){event.preventDefault();if(fields.from){const pair=href==='#route-taganrog'?['Таганрог','Донецк']:['Ростов-на-Дону',href==='#route-lugansk'?'Луганск':'Мариуполь'];[fields.from.value,fields.to.value]=pair;send('draft');focusForm()}else navigate('home','form');return}
    if(['#geo-search','#geo','#other-towns'].includes(href)){event.preventDefault();openGeography().catch(()=>toast('Город можно ввести вручную в форме.'));return}
-   if(['#service-role','#legal-details','#privacy','#consent','#payment-cancel','#documents'].includes(href)){event.preventDefault();openOverlay('documents',{title:text});return}
+   if(['#service-role','#legal-details','#privacy','#consent','#payment-cancel','#documents'].includes(href)){event.preventDefault();openOverlay('documents',{id:href.slice(1)});return}
    if(href==='#'){
     event.preventDefault();
     if(/Узнать стоимость/.test(text)){if(context.page==='menu')send('close-menu',{anchor:'form'});else focusForm()}
@@ -288,10 +327,14 @@ export async function initializeScreen(window){
     }
    }
    const restore=context.view?.overlay;
-   if(restore&&!dialog?.open){if(restore.kind==='form')secondStep(restore.args?.method);else if(restore.kind==='geography')openGeography();else if(!['theme','success'].includes(restore.kind))openOverlay(restore.kind,restore.args)}
+   if(restore&&!dialog?.open){if(restore.kind==='form')secondStep(restore.args?.method);else if(restore.kind==='geography')openGeography(restore.args);else if(!['theme','success'].includes(restore.kind))openOverlay(restore.kind,restore.args)}
    const anchor=context.anchor;
    if(anchor==='form')focusForm();
-   else if(anchor){const target=document.getElementById(anchor);if(target)target.scrollIntoView({block:'start'});else openSection(anchor).catch(()=>{})}
+   else if(anchor){
+    if(['other-towns','geo','geo-search'].includes(anchor))openGeography();
+    else if(['service-role','legal-details','privacy','consent','payment-cancel','documents'].includes(anchor))openDocument(anchor);
+    else {const target=document.getElementById(anchor);if(target)target.scrollIntoView({block:'start'});else openSection(anchor).catch(()=>{})}
+   }
    else if(context.scroll)scrollTo({top:context.scroll,behavior:'instant'});
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&context.page==='menu')send('close-menu')});

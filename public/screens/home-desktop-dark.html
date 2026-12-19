@@ -2,8 +2,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>White Transfer — Такси из города в город (Тёмная схема)</title>
-  <link rel="stylesheet" href="../assets/stitch.css?v=3">
-  
+  <link rel="stylesheet" href="../assets/stitch.css?v=4">
+
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Mulish:wght@400;500;600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
@@ -13,7 +13,7 @@
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
   </style>
-<meta name="robots" content="noindex,nofollow"><link rel="icon" href="../assets/brand/favicon.svg?v=concept-01"><link rel="stylesheet" href="../assets/interactions.css?v=3"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@700&amp;display=swap"></head>
+<meta name="robots" content="noindex,nofollow"><link rel="icon" href="../assets/brand/favicon.svg?v=concept-01"><link rel="stylesheet" href="../assets/interactions.css?v=4"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@700&amp;display=swap"></head>
 <body class="bg-surface dark:bg-dark-surface text-on-surface dark:text-dark-on-surface font-body min-h-[1024px] flex flex-col transition-colors duration-theme-switch" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
   <!-- ШАПКА (ПК: логотип, короткая навигация и один компактный контрол «Оформление») -->
@@ -82,7 +82,7 @@
                   <span class="font-label text-label-md">Дата поездки</span>
                   <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
                     <input type="checkbox" class="rounded-sm bg-surface dark:bg-dark-surface-container-low border-outline dark:border-dark-outline text-primary dark:text-accent focus:ring-accent">
-                    <span class="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">Ближайший выезд</span>
+                    <span class="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">Ближайший выезд — сегодня</span>
                   </label>
                 </div>
                 <input type="date" class="min-h-[48px] px-gutter-md rounded-md bg-surface dark:bg-dark-surface-container-low border border-outline dark:border-dark-outline text-on-surface dark:text-dark-on-surface font-body text-body-md focus:border-primary dark:focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none">
@@ -111,21 +111,21 @@
 
         <div class="lg:col-span-5 flex flex-col gap-gutter-md">
           <div class="relative flex-1 min-h-[300px] rounded-lg overflow-hidden border border-outline-variant dark:border-dark-outline-variant bg-surface-container dark:bg-dark-surface-container">
-            <img src="../assets/media/2196c41c84c81615.png" alt="Спокойная междугородняя поездка на комфортном автомобиле" class="w-full h-full object-cover">
+            <img src="../assets/media/2196c41c84c81615.png" alt="Спокойная междугородняя поездка на комфортном автомобиле" class="w-full h-full object-cover" loading="eager" fetchpriority="high" decoding="async">
             <span class="absolute top-gutter-sm right-gutter-sm px-gutter-sm py-1 rounded-sm bg-surface-container/95 dark:bg-dark-surface-container/95 border border-outline-variant dark:border-dark-outline-variant text-on-surface dark:text-dark-on-surface font-label text-label-sm">Материал для замены</span>
           </div>
           <div class="grid grid-cols-3 gap-gutter-sm">
             <div class="bg-surface-container dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md">
-              <div class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Формат</div>
-              <div class="font-title text-title-md mt-0.5">От адреса</div>
+              <div class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Маршрут</div>
+              <div class="font-title text-title-md mt-0.5">Из города в город</div>
             </div>
             <div class="bg-surface-container dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md">
-              <div class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Назначение</div>
-              <div class="font-title text-title-md mt-0.5">К поезду и в отпуск</div>
+              <div class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Подача</div>
+              <div class="font-title text-title-md mt-0.5">Адрес согласуем заранее</div>
             </div>
             <div class="bg-surface-container dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md">
-              <div class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Согласование</div>
-              <div class="font-title text-title-md mt-0.5">С диспетчером</div>
+              <div class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Расчёт</div>
+              <div class="font-title text-title-md mt-0.5">Стоимость до поездки</div>
             </div>
           </div>
         </div>
@@ -137,13 +137,10 @@
       <div class="max-w-[1280px] mx-auto px-gutter-lg flex flex-col gap-gutter-lg">
         <div class="flex flex-wrap items-end justify-between gap-gutter-md">
           <div>
-            <h2 class="font-headline text-headline-lg" data-design-text-token="headline-lg">Приоритетные направления</h2>
+            <h2 class="font-headline text-headline-lg" data-design-text-token="headline-lg">Выберите маршрут</h2>
             <p class="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant mt-1">Поездки в обе стороны — фактическую доступность подтверждает диспетчер</p>
           </div>
-          <a href="#other-towns" class="min-h-[44px] px-gutter-md rounded-md bg-surface-container dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant hover:border-primary dark:hover:border-accent font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
-            <span>Найти другой населённый пункт</span>
-          </a>
+
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
@@ -183,7 +180,11 @@
             <span class="font-label text-label-md inline-flex items-center gap-1">Подробнее о маршруте <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></span>
           </a>
         </div>
-      </div>
+      <div class="wt-custom-route" data-route-banner>
+          <div class="wt-route-icon" aria-hidden="true"><span class="material-symbols-outlined">alt_route</span></div>
+          <div class="wt-route-description"><h3>Не нашли свой маршрут?</h3><p>Укажите откуда и куда поедем — подойдёт и небольшой населённый пункт.</p></div>
+          <a href="#other-towns" class="wt-primary">Указать свой маршрут <span aria-hidden="true">→</span></a>
+        </div></div>
     </section>
 
     <!-- 3. АВТОМОБИЛИ С ФОТОГРАФИЯМИ, ПАССАЖИРАМИ И БАГАЖОМ -->
@@ -197,7 +198,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
           <article class="bg-surface-container dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant rounded-lg overflow-hidden flex flex-col">
             <div class="relative h-44">
-              <img src="../assets/media/bd9875df6340c303.png" alt="Седан для междугородней поездки" class="w-full h-full object-cover">
+              <img src="../assets/media/bd9875df6340c303.png" alt="Седан для междугородней поездки" class="w-full h-full object-cover" loading="lazy" decoding="async">
               <span class="absolute top-gutter-sm right-gutter-sm px-gutter-sm py-0.5 rounded-sm bg-surface-container/95 dark:bg-dark-surface-container/95 border border-outline-variant dark:border-dark-outline-variant text-on-surface dark:text-dark-on-surface font-label text-label-sm">Материал для замены</span>
             </div>
             <div class="p-gutter-lg flex flex-col gap-gutter-xs">
@@ -208,7 +209,7 @@
 
           <article class="bg-surface-container dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant rounded-lg overflow-hidden flex flex-col">
             <div class="relative h-44">
-              <img src="../assets/media/16c1fedf4ee9a7d9.png" alt="Кроссовер для поездки с багажом" class="w-full h-full object-cover">
+              <img src="../assets/media/16c1fedf4ee9a7d9.png" alt="Кроссовер для поездки с багажом" class="w-full h-full object-cover" loading="lazy" decoding="async">
               <span class="absolute top-gutter-sm right-gutter-sm px-gutter-sm py-0.5 rounded-sm bg-surface-container/95 dark:bg-dark-surface-container/95 border border-outline-variant dark:border-dark-outline-variant text-on-surface dark:text-dark-on-surface font-label text-label-sm">Материал для замены</span>
             </div>
             <div class="p-gutter-lg flex flex-col gap-gutter-xs">
@@ -219,7 +220,7 @@
 
           <article class="bg-surface-container dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant rounded-lg overflow-hidden flex flex-col">
             <div class="relative h-44">
-              <img src="../assets/media/7b1378ca2b5de352.png" alt="Минивэн для семьи или компании" class="w-full h-full object-cover">
+              <img src="../assets/media/7b1378ca2b5de352.png" alt="Минивэн для семьи или компании" class="w-full h-full object-cover" loading="lazy" decoding="async">
               <span class="absolute top-gutter-sm right-gutter-sm px-gutter-sm py-0.5 rounded-sm bg-surface-container/95 dark:bg-dark-surface-container/95 border border-outline-variant dark:border-dark-outline-variant text-on-surface dark:text-dark-on-surface font-label text-label-sm">Материал для замены</span>
             </div>
             <div class="p-gutter-lg flex flex-col gap-gutter-xs">
@@ -522,7 +523,7 @@
         <a href="#reviews" class="font-body text-body-sm text-dark-on-surface-variant hover:text-accent">Отзывы</a>
         <a href="#faq" class="font-body text-body-sm text-dark-on-surface-variant hover:text-accent">Вопросы</a>
         <a href="#service-role" class="font-body text-body-sm text-dark-on-surface-variant hover:text-accent">Роль сервиса</a>
-        <a href="#legal-details" class="font-body text-body-sm text-dark-on-surface-variant hover:text-accent">Реквизиты [данные для замены]</a>
+        <a href="#legal-details" class="font-body text-body-sm text-dark-on-surface-variant hover:text-accent">Реквизиты</a>
       </div>
     </div>
 
@@ -533,7 +534,7 @@
           <a href="#consent" class="hover:text-dark-on-surface">Согласие на обработку данных</a>
           <a href="#payment-cancel" class="hover:text-dark-on-surface">Условия оплаты и отмены</a>
         </div>
-        <span>White Transfer • [год и правообладатель после подтверждения]</span>
+        <span>White Transfer · Демонстрационная версия, 2026</span>
       </div>
     </div>
   </footer>
@@ -545,4 +546,4 @@
 
 
 
-<script type="module" src="../assets/screen.mjs?v=3" data-screen="home-desktop-dark"></script></body></html>
+<script type="module" src="../assets/screen.mjs?v=4" data-screen="home-desktop-dark"></script></body></html>

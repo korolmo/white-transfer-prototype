@@ -10,7 +10,7 @@ const raw=await readFile(root+'design/stitch-v3/stitch_white_transfer_visual_ide
 const context={globalThis:{}};
 vm.runInNewContext(raw.match(/<script id="tailwind-config">([\s\S]*?)<\/script>/)[1],context,{timeout:1000});
 const config=context.globalThis.tailwind.config;
-config.content=[root+'public/screens/*.html',root+'public/assets/components.json'];
+config.content=[root+'public/screens/*.html',root+'public/assets/components.json',root+'public/assets/*.html'];
 config.plugins=[forms,containers];
 const result=await postcss([tailwindcss(config)]).process('@tailwind base;\n@tailwind components;\n@tailwind utilities;',{from:undefined});
 await writeFile(root+'public/assets/stitch.css',result.css);
