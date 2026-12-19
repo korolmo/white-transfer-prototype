@@ -1,11 +1,14 @@
 import {screenName,validPages} from './model.mjs';
 const frame=document.getElementById('screen');
 const viewport=matchMedia('(max-width: 767px)');
+const systemScheme=matchMedia('(prefers-color-scheme: dark)');
 let savedTheme;
 try{savedTheme=localStorage.getItem('wt-theme')}catch{}
 const initial=new URLSearchParams(location.hash.slice(1));
-let theme=['dark','light'].includes(initial.get('theme'))?initial.get('theme'):['dark','light'].includes(savedTheme)?savedTheme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+let preference=['dark','light'].includes(initial.get('theme'))?initial.get('theme'):['dark','light'].includes(savedTheme)?savedTheme:'system';
+let theme=preference==='system'?(systemScheme.matches?'dark':'light'):preference;
 let page='home',returnPage='home',anchor='',scroll=0;
+const views={};
 let transitionDuration=180;
 let trip={},contact={method:'phone',phone:'',telegram:'',name:'',comment:''};
 function render(){
@@ -13,13 +16,13 @@ function render(){
  page=validPages.has(query.get('page'))?query.get('page'):'home';
  const requested=query.get('theme');if(['dark','light'].includes(requested))theme=requested;
  document.documentElement.dataset.theme=theme;
- const next=`screens/${screenName(page,viewport.matches,theme)}.html`;
+ const next=`screens/${screenName(page,viewport.matches,theme)}.html?v=3`;
  if(frame.getAttribute('src')!==next){transitionDuration=page==='menu'?240:180;frame.src=next}else sendContext();
 }
 frame.addEventListener('load',()=>{
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)frame.animate([{opacity:0},{opacity:1}],{duration:transitionDuration,easing:'ease-out'});
 });
-function sendContext(){frame.contentWindow?.postMessage({whiteTransfer:true,type:'context',page,theme,trip,contact,anchor,scroll,returnPage},location.origin==='null'?'*':location.origin);anchor='';scroll=0}
+function sendContext(){frame.contentWindow?.postMessage({whiteTransfer:true,type:'context',page,theme,preference,trip,contact,view:views[page]||{},anchor,scroll,returnPage},location.origin==='null'?'*':location.origin);anchor='';scroll=0}
 function navigate(next,{target='',position=0}={}){
  anchor=target;scroll=position;
  const hash=new URLSearchParams({page:next,theme}).toString();
@@ -32,14 +35,17 @@ addEventListener('message',event=>{
  if(message.type==='ready'){sendContext();return}
  if(message.trip)trip=message.trip;
  if(message.contact)contact=message.contact;
+ if(message.view)views[page]=message.view;
  if(message.type==='theme'){
-  theme=message.theme==='dark'?'dark':'light';
-  try{localStorage.setItem('wt-theme',theme)}catch{}
+  preference=['light','dark'].includes(message.theme)?message.theme:'system';
+  theme=preference==='system'?(systemScheme.matches?'dark':'light'):preference;
+  try{localStorage.setItem('wt-theme',preference)}catch{}
   navigate(page,{position:message.scroll||0});
  }else if(message.type==='navigate'){
   if(message.page==='menu')returnPage=page==='route'?'route':'home';
   navigate(validPages.has(message.page)?message.page:'home',{target:message.anchor||''});
- }else if(message.type==='close-menu')navigate(returnPage,{target:message.anchor||''});
+ }else if(message.type==='close-menu')navigate(returnPage,{target:message.anchor||'',position:message.anchor?0:views[returnPage]?.scroll||0});
 });
-viewport.addEventListener('change',()=>{if(page==='menu'&&!viewport.matches)navigate(returnPage);else render()});
+viewport.addEventListener('change',()=>{scroll=views[page]?.scroll||0;if(page==='menu'&&!viewport.matches)navigate(returnPage);else render()});
+systemScheme.addEventListener('change',()=>{if(preference==='system'){theme=systemScheme.matches?'dark':'light';navigate(page,{position:views[page]?.scroll||0})}});
 addEventListener('hashchange',render);render();
