@@ -6,7 +6,7 @@ const args=process.argv.slice(2);
 const portIndex=args.indexOf('--port');
 const port=Number(portIndex>=0?args[portIndex+1]:(process.env.PORT||4173));
 if(!Number.isInteger(port)||port<1||port>65535)throw new Error('Invalid port');
-const allowed=new Map([['index.html','text/html; charset=utf-8']]);
+const allowed=new Map(['index.html','desktop.html','mobile.html'].map(name=>[name,'text/html; charset=utf-8']));
 http.createServer(async(req,res)=>{
   let pathname;
   try{pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname)}catch{res.writeHead(400);res.end('Bad request');return}

@@ -1,6 +1,6 @@
 {
   "name": "white-transfer-prototype",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Original selected White Transfer design exported from Google Stitch.",
   "engines": { "node": ">=20" },

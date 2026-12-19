@@ -4,4 +4,4 @@
 *.html text eol=lf
 *.md text eol=lf
 *.json text eol=lf
-public/index.html -text
+public/*.html -text

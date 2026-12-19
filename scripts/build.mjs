@@ -5,5 +5,5 @@ await mkdir(root+'dist',{recursive:true});
 for(const name of ['app.js','core.js']){
   if((await readdir(root+'dist')).includes(name))await unlink(root+'dist/'+name);
 }
-await cp(root+'public/index.html',root+'dist/index.html');
+for(const name of ['index.html','desktop.html','mobile.html'])await cp(root+'public/'+name,root+'dist/'+name);
 console.log('Static prototype built in dist/');
