@@ -1,14 +1,23 @@
 {
   "name": "white-transfer-prototype",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
-  "description": "Original selected White Transfer design exported from Google Stitch.",
-  "engines": { "node": ">=20" },
+  "description": "White Transfer Stitch v2 interactive static demonstration, prepared for WordPress.",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node scripts/serve.mjs",
     "dev": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
     "test": "node --test",
     "check": "npm test && npm run build"
+  },
+  "devDependencies": {
+    "@tailwindcss/container-queries": "0.1.1",
+    "@tailwindcss/forms": "0.5.10",
+    "jsdom": "26.0.0",
+    "tailwindcss": "3.4.17",
+    "postcss": "8.5.35"
   }
 }

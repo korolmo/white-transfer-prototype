@@ -1,0 +1,234 @@
+/* Interaction layer for original Stitch screens. Contact data stays in memory. */
+import {validateTrip,validContact,tripSummary} from './model.mjs';
+export async function initializeScreen(window){
+ const {document,location,parent,navigator,DOMParser}=window;
+ const matchMedia=window.matchMedia.bind(window),fetch=window.fetch.bind(window),addEventListener=window.addEventListener.bind(window),scrollTo=window.scrollTo.bind(window);
+ const screen=document.currentScript?.dataset.screen||document.querySelector('script[data-screen]')?.dataset.screen||'';
+ const embedded=window.parent!==window;
+ const reference=new URLSearchParams(location.search).has('reference')||!embedded;
+ let context={page:screen.startsWith('route')?'route':screen.startsWith('menu')?'menu':'home',theme:screen.endsWith('-dark')?'dark':'light',trip:{},contact:{method:'phone',phone:'',telegram:'',name:'',comment:''}};
+ let components,dialog,activeMethod='phone',submitting=false,toastTimer;
+ const form=document.querySelector('form');
+ const fields=form?{
+  from:form.querySelectorAll('input[type=text]')[0],to:form.querySelectorAll('input[type=text]')[1],
+  date:form.querySelector('input[type=date]'),soon:form.querySelector('input[type=checkbox]'),passengers:form.querySelector('select')
+ }:{};
+ // The mobile exports omit anchor IDs. Adding IDs does not affect layout.
+ for(const heading of document.querySelectorAll('h2')){
+  const text=heading.textContent.trim();
+  const id=/направлен|географ/i.test(text)?'routes':/Автомобил/.test(text)?'cars':/складывается стоимость/.test(text)?'pricing':/Частые вопросы|Вопросы по направлению/.test(text)?'faq':'';
+  const section=heading.closest('section');if(id&&section&&!section.id)section.id=id;
+ }
+ if(form)form.id='form';
+ const footer=document.querySelector('footer');if(footer)footer.id='documents';
+ function readTrip(){
+  if(!form)return context.trip;
+  return {...context.trip,from:fields.from?.value||'',to:fields.to?.value||'',date:fields.date?.value||context.trip.date||'',soon:fields.soon?.checked??context.trip.soon??false,passengers:fields.passengers?String(Math.max(0,fields.passengers.selectedIndex)+1):context.trip.passengers||'1'};
+ }
+ function send(type,extra={}){
+  context.trip=readTrip();
+  if(embedded)parent.postMessage({whiteTransfer:true,type,trip:context.trip,contact:context.contact,...extra},location.origin==='null'?'*':location.origin);
+ }
+ function navigate(page,anchor=''){send('navigate',{page,anchor})}
+ function hydrate(){
+  for(const [key,input] of Object.entries(fields)){
+   if(!input||context.trip[key]===undefined)continue;
+   if(key==='soon')input.checked=Boolean(context.trip[key]);
+   else if(key==='passengers')input.selectedIndex=Math.min(input.options.length-1,Math.max(0,Number(context.trip[key])-1));
+   else input.value=context.trip[key];
+  }
+  if(fields.date){const now=new Date();fields.date.min=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;fields.date.disabled=Boolean(fields.soon?.checked)}
+ }
+ function toast(message){
+  document.querySelector('.wt-toast')?.remove();
+  const el=document.createElement('div');el.className='wt-toast';el.setAttribute('role','status');el.textContent=message;
+  document.body.append(el);clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.remove(),6500);
+ }
+ function focusForm(){form?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});fields.from?.focus({preventScroll:true})}
+ async function openSection(id){
+  if(id==='documents'){toast('Условия сервиса и документы ожидают согласования с заказчицей.');return}
+  const response=await fetch('home-desktop-light.html');if(!response.ok)return;
+  const source=new DOMParser().parseFromString(await response.text(),'text/html');
+  const section=source.getElementById(id==='how'?'faq':id);if(!section)return;
+  const container=document.createElement('div');container.className='bg-surface dark:bg-dark-surface text-on-surface dark:text-dark-on-surface';
+  const close=document.createElement('button');close.type='button';close.className='min-h-[44px] px-gutter-lg font-label text-label-md';close.textContent='Закрыть';
+  container.append(close,section);showDialog(container.outerHTML,{label:section.querySelector('h2')?.textContent||'Условия поездки',note:false});
+  dialog.querySelector('button').addEventListener('click',()=>dialog.close());
+  dialog.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();dialog.close();focusForm()}));
+ }
+ function fieldError(input,message){
+  document.querySelectorAll('[data-field-error]').forEach(e=>e.remove());
+  document.querySelectorAll('[aria-invalid=true]').forEach(e=>e.removeAttribute('aria-invalid'));
+  input.setAttribute('aria-invalid','true');
+  const error=document.createElement('span');error.dataset.fieldError='';error.id='wt-field-error';error.setAttribute('role','alert');
+  error.className='font-body text-body-sm '+(context.theme==='dark'?'text-dark-error':'text-error');error.textContent=message;
+  input.insertAdjacentElement('afterend',error);input.setAttribute('aria-describedby',error.id);input.focus();
+ }
+ async function getComponents(){
+  if(!components){const response=await fetch(new URL('./components.json',document.querySelector('script[data-screen]').src));if(!response.ok)throw new Error('Components unavailable');components=await response.json()}
+  return components;
+ }
+ function showDialog(markup,{label='Узнать стоимость',note=true}={}){
+  if(!dialog){dialog=document.createElement('dialog');dialog.className='wt-dialog';document.body.append(dialog)}
+  dialog.setAttribute('aria-label',label);
+  dialog.innerHTML=markup;
+  if(note){const noteEl=document.createElement('p');noteEl.className='wt-demo-note';noteEl.textContent='Демонстрация — данные не отправляются диспетчеру.';dialog.append(noteEl)}
+  if(!dialog.open)dialog.showModal();
+  return dialog;
+ }
+ function parse(markup){const t=document.createElement('template');t.innerHTML=markup;return t.content.firstElementChild}
+ function saveContact(){
+  if(!dialog?.open)return;
+  const contact=dialog.querySelector('[data-contact]');
+  if(contact)context.contact[activeMethod]=contact.value;
+  const optional=dialog.querySelectorAll('[data-optional]');
+  optional.forEach(e=>context.contact[e.dataset.optional]=e.value);
+  context.contact.method=activeMethod;send('draft');
+ }
+ async function secondStep(method=context.contact.method||'phone'){
+  try{
+   saveContact();activeMethod=method;context.contact.method=method;
+   const c=await getComponents(),dark=context.theme==='dark';
+   const card=parse(c[(method==='phone'?'phone':'telegram')+(dark?'Dark':'Light')]);
+   const summary=card.children[1];
+   summary.children[0].textContent=`${context.trip.from} → ${context.trip.to}`;
+   summary.children[1].textContent=tripSummary(context.trip);
+   const buttons=[...card.querySelectorAll('button')];
+   buttons[0].addEventListener('click',()=>{saveContact();dialog.close();focusForm()});
+   buttons[1].classList.add('wt-method');buttons[2].classList.add('wt-method');
+   buttons[1].setAttribute('aria-pressed',String(method==='phone'));buttons[2].setAttribute('aria-pressed',String(method==='telegram'));
+   buttons[1].addEventListener('click',()=>secondStep('phone'));buttons[2].addEventListener('click',()=>secondStep('telegram'));
+   const inputs=card.querySelectorAll('input');
+   const contact=inputs[0];contact.dataset.contact='';contact.value=context.contact[method]||'';contact.required=true;
+   contact.autocomplete=method==='phone'?'tel':'off';contact.setAttribute('aria-label',method==='phone'?'Номер телефона':'Имя пользователя или ссылка Telegram');
+   inputs[1]?.setAttribute('data-optional','name');inputs[2]?.setAttribute('data-optional','comment');
+   for(const input of inputs){if(input.dataset.optional)input.value=context.contact[input.dataset.optional]||'';input.addEventListener('input',saveContact)}
+   buttons.at(-1).addEventListener('click',submitRequest);
+   showDialog(card.outerHTML,{label:'Шаг 2 — способ ответа'});
+   // outerHTML copies markup, so listeners are attached to the live card itself.
+   dialog.firstElementChild.replaceWith(card);
+   contact.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submitRequest()}});
+   card.querySelector('a')?.addEventListener('click',e=>{e.preventDefault();toast('Рабочий Telegram диспетчера будет подключён после получения контактов.')});
+   contact.focus({preventScroll:true});
+  }catch{toast('Не удалось загрузить следующий шаг. Попробуйте ещё раз.')}
+ }
+ async function submitRequest(){
+  if(submitting)return;
+  saveContact();
+  const input=dialog.querySelector('[data-contact]');
+  if(!validContact(activeMethod,input.value)){
+   fieldError(input,activeMethod==='phone'?'Проверьте формат номера, чтобы диспетчер смог дозвониться':'Укажите @username или ссылку t.me/username');return;
+  }
+  submitting=true;
+  const c=await getComponents(),dark=context.theme==='dark';
+  const button=[...dialog.querySelectorAll('button')].at(-1);
+  const original=button.cloneNode(true),loading=parse(c[dark?'loadingDark':'loadingLight']);
+  button.replaceWith(loading);dialog.setAttribute('aria-busy','true');
+  await new Promise(resolve=>setTimeout(resolve,650));
+  submitting=false;dialog.removeAttribute('aria-busy');
+  if(!dialog.open)return;
+  // Only a local demonstration. No fetch/POST, messaging service or lead endpoint.
+  if(!navigator.onLine){
+   const alert=parse(c[dark?'networkErrorDark':'networkErrorLight']);loading.before(alert);
+   original.textContent='Повторить отправку';original.addEventListener('click',()=>{alert.remove();submitRequest()});loading.replaceWith(original);return;
+  }
+  const success=parse(c[dark?'successDark':'successLight']);
+  const rows=success.querySelectorAll('div.flex.justify-between');
+  if(rows[0])rows[0].lastElementChild.textContent=`${context.trip.from} → ${context.trip.to}`;
+  if(rows.length===3)rows[1].lastElementChild.textContent=tripSummary(context.trip);
+  if(rows.length)rows[rows.length-1].lastElementChild.textContent=activeMethod==='phone'?`Позвонить мне (${input.value})`:`Telegram (${input.value})`;
+  showDialog(success.outerHTML,{label:'Демонстрация — запрос принят'});
+  dialog.querySelector('a')?.addEventListener('click',e=>{e.preventDefault();dialog.close();navigate('home')});
+  dialog.querySelector('a[href="#telegram"]')?.addEventListener('click',e=>{e.preventDefault();toast('Контакт диспетчера пока не предоставлен.')});
+ }
+ async function openGeography(){
+  // Use the source geography screen as a component, without a fabricated full directory.
+  const response=await fetch('geography.html');if(!response.ok){toast('Поиск временно недоступен. Город можно ввести вручную.');return}
+  const doc=new DOMParser().parseFromString(await response.text(),'text/html');
+  const container=document.createElement('div');container.className='bg-surface text-on-surface';
+  container.append(doc.querySelector('header'),doc.querySelector('main'));
+  showDialog(container.outerHTML,{label:'Поиск населённого пункта'});
+  dialog.querySelector('[aria-label="Закрыть поиск"]').addEventListener('click',()=>dialog.close());
+  const sections=dialog.querySelectorAll('main>section');
+  const input=sections[0].querySelector('input');input.value='';input.setAttribute('aria-label','Название населённого пункта');
+  const options=sections[0].querySelector('div.overflow-hidden');options.hidden=true;
+  const manual=sections[1];manual.querySelector('input[type=search]').closest('div').remove();
+  sections.forEach(section=>section.querySelector(':scope>span')?.remove());
+  const region=manual.querySelector('input');region.setAttribute('aria-label','Регион или ориентир');
+  const use=manual.querySelector('button');use.textContent='Указать населённый пункт вручную';
+  input.addEventListener('input',()=>{options.hidden=!input.value.trim().toLowerCase().includes('донецк');manual.hidden=!options.hidden;use.textContent=input.value.trim()?`Указать «${input.value.trim()}» вручную`:'Указать населённый пункт вручную'});
+  options.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
+   context.trip.to=button.querySelector('div>div').textContent.trim();context.trip.toRegion=button.querySelectorAll('div>div')[1]?.textContent.trim()||'';hydrate();dialog.close();send('draft');focusForm();
+  }));
+  use.addEventListener('click',()=>{
+   if(!input.value.trim()){fieldError(input,'Укажите населённый пункт');return}
+   if(!region.value.trim()){fieldError(region,'Укажите регион или ориентир');return}
+   context.trip.to=input.value.trim();context.trip.toRegion=region.value.trim();hydrate();dialog.close();send('draft');focusForm();
+  });input.focus();
+ }
+ if(form&&!reference){
+  form.noValidate=true;
+  fields.from?.setAttribute('aria-label','Откуда');fields.to?.setAttribute('aria-label','Куда');
+  fields.date?.setAttribute('aria-label','Дата поездки');fields.passengers?.setAttribute('aria-label','Число пассажиров');
+  form.addEventListener('input',()=>{context.trip=readTrip();send('draft')});
+  form.addEventListener('change',()=>{context.trip=readTrip();hydrate();send('draft')});
+  form.addEventListener('submit',event=>{
+   event.preventDefault();context.trip=readTrip();
+   const error=validateTrip(context.trip,{hasDate:Boolean(fields.date)});
+   if(error){fieldError(fields[error.field],error.message);return}
+   document.querySelectorAll('[data-field-error]').forEach(e=>e.remove());secondStep();
+  });
+  const swap=form.querySelector('button[type=button]');
+  swap?.addEventListener('click',()=>{[fields.from.value,fields.to.value]=[fields.to.value,fields.from.value];[context.trip.fromRegion,context.trip.toRegion]=[context.trip.toRegion,context.trip.fromRegion];context.trip=readTrip();send('draft')});
+ }
+ if(!reference){
+  document.addEventListener('click',event=>{
+   const button=event.target.closest('button'),link=event.target.closest('a');
+   if(button&&!button.closest('dialog')){
+    const label=button.getAttribute('aria-label')||'',text=button.textContent;
+    if(/Открыть меню/.test(label))navigate('menu');
+    else if(/Закрыть меню/.test(label))send('close-menu');
+    else if(/Переключить/.test(label))send('theme',{theme:context.theme==='dark'?'light':'dark',scroll:window.scrollY});
+    else if(/Светлая|Тёмная/.test(text))send('theme',{theme:/Тёмная/.test(text)?'dark':'light',scroll:window.scrollY});
+   }
+   if(!link||link.closest('dialog'))return;
+   const href=link.getAttribute('href')||'',text=link.textContent.trim();
+   if(href.startsWith('tel:')||href==='#telegram'||href==='#tg-direct'){
+    event.preventDefault();toast('Контакты диспетчера пока не предоставлены. В демонстрации звонки и сообщения отключены.');return;
+   }
+   if(href==='#route-donetsk') {event.preventDefault();context.trip={...readTrip(),from:'Ростов-на-Дону',to:'Донецк'};hydrate();send('navigate',{page:'route'});return}
+   if(href==='#route-lugansk'){event.preventDefault();if(fields.from){fields.from.value='Ростов-на-Дону';fields.to.value='Луганск';send('draft');focusForm()}else navigate('home','form');return}
+   if(['#geo-search','#geo'].includes(href)){event.preventDefault();openGeography().catch(()=>toast('Город можно ввести вручную в форме.'));return}
+   if(href==='#'){
+    event.preventDefault();
+    if(/Узнать стоимость/.test(text)){if(context.page==='menu')send('close-menu',{anchor:'form'});else focusForm()}
+    else if(link.querySelector('[data-brand-logo]'))navigate('home');
+    else toast('Документы и условия будут опубликованы после согласования с заказчицей.');
+    return;
+   }
+   if(/^#/.test(href)){
+    event.preventDefault();const id=href.slice(1);
+    if(context.page==='menu'){send('navigate',{page:'home',anchor:id});return}
+    const section=document.getElementById(id);
+    if(section)section.scrollIntoView({block:'start'});
+    else if(context.page==='home')openSection(id).catch(()=>toast('Раздел временно недоступен.'));
+    else navigate('home',id);
+   }
+  });
+  addEventListener('message',event=>{
+   if(event.source!==parent||!event.data?.whiteTransfer||event.data.type!=='context')return;
+   if(location.origin!=='null'&&event.origin!==location.origin)return;
+   context={...context,...event.data};hydrate();
+   const anchor=context.anchor;
+   if(anchor==='form')focusForm();
+   else if(anchor){const target=document.getElementById(anchor);if(target)target.scrollIntoView({block:'start'});else openSection(anchor).catch(()=>{})}
+   else if(context.scroll)scrollTo({top:context.scroll,behavior:'instant'});
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&context.page==='menu')send('close-menu')});
+  send('ready');
+ }else {
+  document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>e.preventDefault()));
+  document.addEventListener('click',event=>{const link=event.target.closest('a');if(link&&/^(tel:|#telegram|#tg-direct)/.test(link.getAttribute('href')||'')){event.preventDefault();toast('Контакты диспетчера пока не предоставлены.')}});
+ }
+}
+if(typeof window!=='undefined')initializeScreen(window);

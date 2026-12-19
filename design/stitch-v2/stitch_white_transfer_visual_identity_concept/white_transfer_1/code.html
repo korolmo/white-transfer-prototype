@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>White Transfer — Концепции визуальной идентичности</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Mulish:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --graphite: #1E2022;
+      --graphite-soft: #2A2D31;
+      --graphite-muted: #5D6066;
+      --warm-white: #F5F3EE;
+      --warm-white-pure: #FAF8F4;
+      --paper: #FFFFFF;
+      --border: #E2DFD7;
+      --border-dark: #32353A;
+      --yellow: #F6B800;
+      --mono-black: #111111;
+      --mono-white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Mulish', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--warm-white);
+      color: var(--graphite);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px;
+    }
+
+    .sheet {
+      max-width: 1304px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .mono {
+      font-family: 'Spline Sans Mono', monospace;
+    }
+
+    .brand-font {
+      font-family: 'Instrument Sans', 'Mulish', sans-serif;
+    }
+
+    /* Header */
+    .sheet-header {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 40px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--graphite-muted);
+      margin-bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--yellow);
+      display: inline-block;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--graphite);
+      margin-bottom: 10px;
+    }
+
+    .lead {
+      font-size: 15px;
+      color: var(--graphite-muted);
+      max-width: 580px;
+    }
+
+    .palette-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .swatch-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--warm-white-pure);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .swatch-color {
+      height: 44px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .swatch-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--graphite);
+    }
+
+    .swatch-hex {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 11px;
+      color: var(--graphite-muted);
+    }
+
+    /* Concept Card */
+    .concept-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .concept-card.priority {
+      border: 2px solid var(--graphite);
+      box-shadow: 0 12px 32px rgba(30, 32, 34, 0.06);
+    }
+
+    .concept-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .concept-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .concept-num {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--warm-white);
+      color: var(--graphite);
+      border: 1px solid var(--border);
+    }
+
+    .priority-badge {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--yellow);
+      color: var(--graphite);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .concept-head h2 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--graphite);
+    }
+
+    .concept-desc {
+      font-size: 14px;
+      color: var(--graphite-muted);
+      max-width: 760px;
+    }
+
+    /* Grid sections inside concept */
+    .block-label {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--graphite-muted);
+      margin-bottom: 10px;
+    }
+
+    .row-primary {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr 0.85fr;
+      gap: 16px;
+    }
+
+    .row-secondary {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.25fr;
+      gap: 16px;
+    }
+
+    .panel {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--warm-white-pure);
+    }
+
+    .panel.dark {
+      background: var(--graphite);
+      border-color: var(--border-dark);
+      color: var(--warm-white);
+    }
+
+    .panel.dark .block-label {
+      color: #9CA0A6;
+    }
+
+    .panel-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .surface-box {
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      min-height: 120px;
+    }
+
+    .surface-light {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+    }
+
+    .surface-dark {
+      background: var(--graphite);
+    }
+
+    .surface-mono-light {
+      background: var(--mono-white);
+      border: 1px solid #DCDCDC;
+    }
+
+    .surface-mono-dark {
+      background: var(--mono-black);
+    }
+
+    /* Lockup */
+    .lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lockup-text {
+      font-family: 'Instrument Sans', 'Mulish', sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .lockup-text.light {
+      color: var(--graphite);
+    }
+
+    .lockup-text.dark {
+      color: var(--warm-white);
+    }
+
+    /* Compact versions */
+    .compact-grid {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      min-height: 120px;
+    }
+
+    .compact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--graphite);
+      color: var(--warm-white);
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .compact-square {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .compact-square-dark {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--graphite);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Scale test 16 / 24 / 32 */
+    .scale-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .scale-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+    }
+
+    .scale-row.dark-row {
+      background: var(--graphite);
+      border-color: var(--border-dark);
+      color: var(--warm-white);
+    }
+
+    .scale-icons {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .scale-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .scale-px {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 10px;
+      color: var(--graphite-muted);
+    }
+
+    .dark-row .scale-px {
+      color: #9CA0A6;
+    }
+
+    /* Digital applications */
+    .digital-grid {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .mobile-header-mock {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .mobile-header-mock.dark-hdr {
+      background: var(--graphite);
+      border-color: var(--border-dark);
+    }
+
+    .mobile-menu-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-menu-lines span {
+      display: block;
+      width: 16px;
+      height: 1.5px;
+      background: var(--graphite);
+      border-radius: 1px;
+    }
+
+    .mobile-header-mock.dark-hdr .mobile-menu-lines span {
+      background: var(--warm-white);
+    }
+
+    .app-mini-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .favicon-frame {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .favicon-inner {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      background: var(--graphite);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tg-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--graphite);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--paper);
+      box-shadow: 0 0 0 1px var(--border);
+    }
+
+    .mini-caption {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 10px;
+      color: var(--graphite-muted);
+    }
+
+    /* Concept 3 Anatomy strip */
+    .anatomy-strip {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .anatomy-step {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .anatomy-arrow {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 14px;
+      color: var(--graphite-muted);
+    }
+
+    /* Recommendation Section */
+    .recommendation {
+      background: var(--graphite);
+      color: var(--warm-white);
+      border-radius: 18px;
+      padding: 36px 40px;
+      display: grid;
+      grid-template-columns: 1.1fr 1.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .rec-left {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .rec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--yellow);
+      color: var(--graphite);
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+
+    .rec-left h2 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--warm-white);
+    }
+
+    .rec-left p {
+      font-size: 14px;
+      color: #C4C6CA;
+    }
+
+    .rec-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .pillar {
+      background: var(--graphite-soft);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pillar-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--yellow);
+    }
+
+    .pillar-text {
+      font-size: 13px;
+      color: #D5D7DB;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+
+    <!-- SHEET HEADER -->
+    <header class="sheet-header">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Исследование визуальной идентичности • Лист концепций</span>
+        </div>
+        <h1>White Transfer</h1>
+        <p class="lead">
+          Три самостоятельные концепции знака для сервиса междугородних пассажирских поездок.
+          Характер: собранность, спокойствие, понятность и внимание к человеку в дороге.
+          Плоская геометрия, без транспортных клише, градиентов и 3D.
+        </p>
+      </div>
+      <div class="palette-strip">
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: #1E2022;"></div>
+          <div>
+            <div class="swatch-name">Графит</div>
+            <div class="swatch-hex">#1E2022</div>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: #F5F3EE;"></div>
+          <div>
+            <div class="swatch-name">Тёплый белый</div>
+            <div class="swatch-hex">#F5F3EE</div>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: #F6B800;"></div>
+          <div>
+            <div class="swatch-name">Жёлтый акцент</div>
+            <div class="swatch-hex">#F6B800</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- CONCEPT 01: WT MONOGRAM WITH CONTINUOUS PATH (PRIORITY)   -->
+    <!-- ========================================================= -->
+    <section class="concept-card priority">
+      <div class="concept-head">
+        <div>
+          <div class="concept-title-row">
+            <span class="concept-num">КОНЦЕПЦИЯ 01</span>
+            <span class="priority-badge">Приоритетное направление</span>
+            <h2>Монограмма WT с непрерывной линией пути</h2>
+          </div>
+          <p class="concept-desc">
+            Принцип: единая плавная линия формирует букву W и без разрыва переходит в перекладину буквы T,
+            соединяя две части монограммы в спокойный непрерывный маршрут. Жёлтая точка обозначает пункт прибытия,
+            не нарушая читаемости букв в монохроме.
+          </p>
+        </div>
+      </div>
+
+      <!-- Row 1: Standalone, Horizontal Lockup, Compact -->
+      <div class="row-primary">
+        <!-- Standalone Mark -->
+        <div class="panel">
+          <div class="block-label">Знак отдельно</div>
+          <div class="panel-split">
+            <div class="surface-box surface-light">
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-label="WT знак на светлом">
+                <path d="M9 19 L16 45 L23.5 26 L31 45 L38 19 L49 19" stroke="#1E2022" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M46 19 L46 45" stroke="#1E2022" stroke-width="5.5" stroke-linecap="round"/>
+                <circle cx="54" cy="19" r="3.8" fill="#F6B800"/>
+              </svg>
+            </div>
+            <div class="surface-box surface-dark">
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-label="WT знак на тёмном">
+                <path d="M9 19 L16 45 L23.5 26 L31 45 L38 19 L49 19" stroke="#F5F3EE" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M46 19 L46 45" stroke="#F5F3EE" stroke-width="5.5" stroke-linecap="round"/>
+                <circle cx="54" cy="19" r="3.8" fill="#F6B800"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horizontal Lockup -->
+        <div class="panel">
+          <div class="block-label">Горизонтальное сочетание</div>
+          <div class="panel-split">
+            <div class="surface-box surface-light">
+              <div class="lockup">
+                <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+                  <path d="M9 19 L16 45 L23.5 26 L31 45 L38 19 L49 19" stroke="#1E2022" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M46 19 L46 45" stroke="#1E2022" stroke-width="5.8" stroke-linecap="round"/>
+                  <circle cx="54" cy="19" r="4" fill="#F6B800"/>
+                </svg>
+                <span class="lockup-text light">White Transfer</span>
+              </div>
+            </div>
+            <div class="surface-box surface-dark">
+              <div class="lockup">
+                <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+                  <path d="M9 19 L16 45 L23.5 26 L31 45 L38 19 L49 19" stroke="#F5F3EE" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M46 19 L46 45" stroke="#F5F3EE" stroke-width="5.8" stroke-linecap="round"/>
+                  <circle cx="54" cy="19" r="4" fill="#F6B800"/>
+                </svg>
+                <span class="lockup-text dark">White Transfer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Version -->
+        <div class="panel">
+          <div class="block-label">Компактная версия</div>
+          <div class="compact-grid">
+            <div class="compact-square">
+              <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+                <path d="M9 19 L16 45 L23.5 26 L31 45 L38 19 L49 19" stroke="#1E2022" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M46 19 L46 45" stroke="#1E2022" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="54" cy="19" r="4" fill="#F6B800"/>
+              </svg>
+            </div>
+            <div class="compact-square-dark">
+              <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+                <path d="M9 19 L16 45 L23.5 26 L31 45 L38 19 L49 19" stroke="#F5F3EE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M46 19 L46 45" stroke="#F5F3EE" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="54" cy="19" r="4" fill="#F6B800"/>
+              </svg>
+            </div>
+            <div class="compact-pill">
+              <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+                <path d="M9 19 L16 45 L23.5 26 L31 45 L38 19 L49 19" stroke="#F5F3EE" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M46 19 L46 45" stroke="#F5F3EE" stroke-width="6.5" stroke-linecap="round"/>
+                <circle cx="54" cy="19" r="4.2" fill="#F6B800"/>
+              </svg>
+              <span>WT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Monochrome/Inverse, 16/24/32 Scale Check, Digital Applications -->
+      <div class="row-secondary">
+        <!-- Monochrome & Inverse -->
+        <div class="panel">
+          <div class="block-label">Монохром и инверсия (Ч/Б)</div>
+          <div class="panel-split">
+            <div class="surface-box surface-mono-light">
+              <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+                <path d="M9 19 L16 45 L23.5 26 L31 45 L38 19 L54 19" stroke="#111111" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M46 19 L46 45" stroke="#111111" stroke-width="5.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="surface-box surface-mono-dark">
+              <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+                <path d="M9 19 L16 45 L23.5 26 L31 45 L38 19 L54 19" stroke="#FFFFFF" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M46 19 L46 45" stroke="#FFFFFF" stroke-width="5.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 16 / 24 / 32 px Scale Check -->
+        <div class="panel">
+          <div class="block-label">Проверка различимости: 16 / 24 / 32 px</div>
+          <div class="scale-list">
+            <div class="scale-row">
+              <span class="mono" style="font-size: 11px; color: #5D6066;">Светлый</span>
+              <div class="scale-icons">
+                <div class="scale-item">
+                  <svg width="16" height="16" viewBox="0 0 64 64" fill="none">
+                    <path d="M9 19 L16 45 L23.5 26 L31 45 L38 19 L49 19" stroke="#1E2022" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M46 19 L46 45" stroke="#1E2022" stroke-width="6.5" stroke-linecap="round"/>
+                    <circle cx="54" cy="19" r="4.5" fill="#F6B800"/>
+                  </svg>
+                  <span class="scale-px">16px</span>
+                </div>
+                <div class="scale-item">
+                  <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+                    <path d="M9 19 L16 45 L23.5 26 L31 45 L38 19 L49 19" stroke="#1E2022" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M46 19 L46 45" stroke="#1E2022" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="54" cy="19" r="4.2" fill="#F6B800"/>
+                  </svg>
+                  <span class="scale-px">24px</span>
+                </div>
+                <div class="scale-item">
+                  <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+                    <path d="M9 19 L16 45 L23.5 26 L31 45 L38 19 L49 19" stroke="#1E2022" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M46 19 L46 45" stroke="#1E2022" stroke-width="5.8" stroke-linecap="round"/>
+                    <circle cx="54" cy="19" r="4" fill="#F6B800"/>
+                  </svg>
+                  <span class="scale-px">32px</span>
+                </div>
+              </div>
+            </div>
+            <div class="scale-row dark-row">
+              <span class="mono" style="font-size: 11px; color: #9CA0A6;">Тёмный</span>
+              <div class="scale-icons">
+                <div class="scale-item">
+                  <svg width="16" height="16" viewBox="0 0 64 64" fill="none">
+                    <path d="M9 19 L16 45 L23.5 26 L31 45 L38 19 L49 19" stroke="#F5F3EE" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M46 19 L46 45" stroke="#F5F3EE" stroke-width="6.5" stroke-linecap="round"/>
+                    <circle cx="54" cy="19" r="4.5" fill="#F6B800"/>
+                  </svg>
+                  <span class="scale-px">16px</span>
+                </div>
+                <div class="scale-item">
+                  <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+                    <path d="M9 19 L16 45 L23.5 26 L31 45 L38 19 L49 19" stroke="#F5F3EE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M46 19 L46 45" stroke="#F5F3EE" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="54" cy="19" r="4.2" fill="#F6B800"/>
+                  </svg>
+                  <span class="scale-px">24px</span>
+                </div>
+                <div class="scale-item">
+                  <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+                    <path d="M9 19 L16 45 L23.5 26 L31 45 L38 19 L49 19" stroke="#F5F3EE" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M46 19 L46 45" stroke="#F5F3EE" stroke-width="5.8" stroke-linecap="round"/>
+                    <circle cx="54" cy="19" r="4" fill="#F6B800"/>
+                  </svg>
+                  <span class="scale-px">32px</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Digital Applications -->
+        <div class="panel">
+          <div class="block-label">Мобильная шапка, Favicon, Аватар Telegram</div>
+          <div class="digital-grid">
+            <div style="display: flex; flex-direction: column; gap: 8px; width: 100%;">
+              <div class="mobile-header-mock">
+                <div class="lockup" style="gap: 8px;">
+                  <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+                    <path d="M9 19 L16 45 L23.5 26 L31 45 L38 19 L49 19" stroke="#1E2022" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M46 19 L46 45" stroke="#1E2022" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="54" cy="19" r="4" fill="#F6B800"/>
+                  </svg>
+                  <span class="lockup-text light" style="font-size: 13px;">White Transfer</span>
+                </div>
+                <div class="mobile-menu-lines">
+                  <span></span><span></span>
+                </div>
+              </div>
+              <div class="mobile-header-mock dark-hdr">
+                <div class="lockup" style="gap: 8px;">
+                  <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+                    <path d="M9 19 L16 45 L23.5 26 L31 45 L38 19 L49 19" stroke="#F5F3EE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M46 19 L46 45" stroke="#F5F3EE" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="54" cy="19" r="4" fill="#F6B800"/>
+                  </svg>
+                  <span class="lockup-text dark" style="font-size: 13px;">White Transfer</span>
+                </div>
+                <div class="mobile-menu-lines">
+                  <span></span><span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="app-mini-col">
+              <div class="favicon-frame">
+                <div class="favicon-inner">
+                  <svg width="16" height="16" viewBox="0 0 64 64" fill="none">
+                    <path d="M9 19 L16 45 L23.5 26 L31 45 L38 19 L49 19" stroke="#F5F3EE" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M46 19 L46 45" stroke="#F5F3EE" stroke-width="6.5" stroke-linecap="round"/>
+                    <circle cx="54" cy="19" r="4.5" fill="#F6B800"/>
+                  </svg>
+                </div>
+              </div>
+              <span class="mini-caption">Favicon</span>
+            </div>
+
+            <div class="app-mini-col">
+              <div class="tg-avatar">
+                <svg width="30" height="30" viewBox="0 0 64 64" fill="none">
+                  <path d="M9 19 L16 45 L23.5 26 L31 45 L38 19 L49 19" stroke="#F5F3EE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M46 19 L46 45" stroke="#F5F3EE" stroke-width="6" stroke-linecap="round"/>
+                  <circle cx="54" cy="19" r="4.2" fill="#F6B800"/>
+                </svg>
+              </div>
+              <span class="mini-caption">Telegram</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CONCEPT 02: ABSTRACT TWO-POINT CONNECTION (NEGATIVE SPACE) -->
+    <!-- ========================================================= -->
+    <section class="concept-card">
+      <div class="concept-head">
+        <div>
+          <div class="concept-title-row">
+            <span class="concept-num">КОНЦЕПЦИЯ 02</span>
+            <h2>Абстрактный знак связи двух точек (отрицательное пространство)</h2>
+          </div>
+          <p class="concept-desc">
+            Принцип: две уравновешенные геометрические формы образуют цельный квадратный силуэт, разделённый плавным
+            коридором отрицательного пространства. S-образный просвет передаёт спокойное движение между точкой отправления
+            и точкой прибытия без стрелок, пинов и навигационных клише.
+          </p>
+        </div>
+      </div>
+
+      <!-- Row 1 -->
+      <div class="row-primary">
+        <!-- Standalone Mark -->
+        <div class="panel">
+          <div class="block-label">Знак отдельно</div>
+          <div class="panel-split">
+            <div class="surface-box surface-light">
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-label="Знак связи на светлом">
+                <!-- Top-left form -->
+                <path d="M10 20 C10 14.477 14.477 10 20 10 H41 C37 22 25 24 21 36 C19 42 14 44 10 44 V20 Z" fill="#1E2022"/>
+                <!-- Bottom-right form -->
+                <path d="M54 44 C54 49.523 49.523 54 44 54 H23 C27 42 39 40 43 28 C45 22 50 20 54 20 V44 Z" fill="#1E2022"/>
+                <!-- Destination & Origin nodes -->
+                <circle cx="49" cy="15" r="4.5" fill="#F6B800"/>
+                <circle cx="15" cy="49" r="3.5" fill="#1E2022"/>
+              </svg>
+            </div>
+            <div class="surface-box surface-dark">
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-label="Знак связи на тёмном">
+                <path d="M10 20 C10 14.477 14.477 10 20 10 H41 C37 22 25 24 21 36 C19 42 14 44 10 44 V20 Z" fill="#F5F3EE"/>
+                <path d="M54 44 C54 49.523 49.523 54 44 54 H23 C27 42 39 40 43 28 C45 22 50 20 54 20 V44 Z" fill="#F5F3EE"/>
+                <circle cx="49" cy="15" r="4.5" fill="#F6B800"/>
+                <circle cx="15" cy="49" r="3.5" fill="#F5F3EE"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horizontal Lockup -->
+        <div class="panel">
+          <div class="block-label">Горизонтальное сочетание</div>
+          <div class="panel-split">
+            <div class="surface-box surface-light">
+              <div class="lockup">
+                <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+                  <path d="M10 20 C10 14.477 14.477 10 20 10 H41 C37 22 25 24 21 36 C19 42 14 44 10 44 V20 Z" fill="#1E2022"/>
+                  <path d="M54 44 C54 49.523 49.523 54 44 54 H23 C27 42 39 40 43 28 C45 22 50 20 54 20 V44 Z" fill="#1E2022"/>
+                  <circle cx="49" cy="15" r="4.5" fill="#F6B800"/>
+                  <circle cx="15" cy="49" r="3.5" fill="#1E2022"/>
+                </svg>
+                <span class="lockup-text light">White Transfer</span>
+              </div>
+            </div>
+            <div class="surface-box surface-dark">
+              <div class="lockup">
+                <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+                  <path d="M10 20 C10 14.477 14.477 10 20 10 H41 C37 22 25 24 21 36 C19 42 14 44 10 44 V20 Z" fill="#F5F3EE"/>
+                  <path d="M54 44 C54 49.523 49.523 54 44 54 H23 C27 42 39 40 43 28 C45 22 50 20 54 20 V44 Z" fill="#F5F3EE"/>
+                  <circle cx="49" cy="15" r="4.5" fill="#F6B800"/>
+                  <circle cx="15" cy="49" r="3.5" fill="#F5F3EE"/>
+                </svg>
+                <span class="lockup-text dark">White Transfer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Version -->
+        <div class="panel">
+          <div class="block-label">Компактная версия</div>
+          <div class="compact-grid">
+            <div class="compact-square">
+              <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+                <path d="M10 20 C10 14.477 14.477 10 20 10 H41 C37 22 25 24 21 36 C19 42 14 44 10 44 V20 Z" fill="#1E2022"/>
+                <path d="M54 44 C54 49.523 49.523 54 44 54 H23 C27 42 39 40 43 28 C45 22 50 20 54 20 V44 Z" fill="#1E2022"/>
+                <circle cx="49" cy="15" r="4.5" fill="#F6B800"/>
+                <circle cx="15" cy="49" r="3.5" fill="#1E2022"/>
+              </svg>
+            </div>
+            <div class="compact-square-dark">
+              <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+                <path d="M10 20 C10 14.477 14.477 10 20 10 H41 C37 22 25 24 21 36 C19 42 14 44 10 44 V20 Z" fill="#F5F3EE"/>
+                <path d="M54 44 C54 49.523 49.523 54 44 54 H23 C27 42 39 40 43 28 C45 22 50 20 54 20 V44 Z" fill="#F5F3EE"/>
+                <circle cx="49" cy="15" r="4.5" fill="#F6B800"/>
+                <circle cx="15" cy="49" r="3.5" fill="#F5F3EE"/>
+              </svg>
+            </div>
+            <div class="compact-pill">
+              <svg width="18" height="18" viewBox="0 0 64 64" fill="none">
+                <path d="M10 20 C10 14.477 14.477 10 20 10 H41 C37 22 25 24 21 36 C19 42 14 44 10 44 V20 Z" fill="#F5F3EE"/>
+                <path d="M54 44 C54 49.523 49.523 54 44 54 H23 C27 42 39 40 43 28 C45 22 50 20 54 20 V44 Z" fill="#F5F3EE"/>
+                <circle cx="49" cy="15" r="4.8" fill="#F6B800"/>
+                <circle cx="15" cy="49" r="3.8" fill="#F5F3EE"/>
+              </svg>
+              <span>WT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="row-secondary">
+        <!-- Monochrome & Inverse -->
+        <div class="panel">
+          <div class="block-label">Монохром и инверсия (Ч/Б)</div>
+          <div class="panel-split">
+            <div class="surface-box surface-mono-light">
+              <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+                <path d="M10 20 C10 14.477 14.477 10 20 10 H41 C37 22 25 24 21 36 C19 42 14 44 10 44 V20 Z" fill="#111111"/>
+                <path d="M54 44 C54 49.523 49.523 54 44 54 H23 C27 42 39 40 43 28 C45 22 50 20 54 20 V44 Z" fill="#111111"/>
+                <circle cx="49" cy="15" r="4.5" fill="#111111"/>
+                <circle cx="15" cy="49" r="3.5" fill="#111111"/>
+              </svg>
+            </div>
+            <div class="surface-box surface-mono-dark">
+              <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+                <path d="M10 20 C10 14.477 14.477 10 20 10 H41 C37 22 25 24 21 36 C19 42 14 44 10 44 V20 Z" fill="#FFFFFF"/>
+                <path d="M54 44 C54 49.523 49.523 54 44 54 H23 C27 42 39 40 43 28 C45 22 50 20 54 20 V44 Z" fill="#FFFFFF"/>
+                <circle cx="49" cy="15" r="4.5" fill="#FFFFFF"/>
+                <circle cx="15" cy="49" r="3.5" fill="#FFFFFF"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 16 / 24 / 32 px Scale Check -->
+        <div class="panel">
+          <div class="block-label">Проверка различимости: 16 / 24 / 32 px</div>
+          <div class="scale-list">
+            <div class="scale-row">
+              <span class="mono" style="font-size: 11px; color: #5D6066;">Светлый</span>
+              <div class="scale-icons">
+                <div class="scale-item">
+                  <svg width="16" height="16" viewBox="0 0 64 64" fill="none">
+                    <path d="M10 20 C10 14.477 14.477 10 20 10 H41 C37 22 25 24 21 36 C19 42 14 44 10 44 V20 Z" fill="#1E2022"/>
+                    <path d="M54 44 C54 49.523 49.523 54 44 54 H23 C27 42 39 40 43 28 C45 22 50 20 54 20 V44 Z" fill="#1E2022"/>
+                    <circle cx="49" cy="15" r="5" fill="#F6B800"/>
+                    <circle cx="15" cy="49" r="4" fill="#1E2022"/>
+                  </svg>
+                  <span class="scale-px">16px</span>
+                </div>
+                <div class="scale-item">
+                  <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+                    <path d="M10 20 C10 14.477 14.477 10 20 10 H41 C37 22 25 24 21 36 C19 42 14 44 10 44 V20 Z" fill="#1E2022"/>
+                    <path d="M54 44 C54 49.523 49.523 54 44 54 H23 C27 42 39 40 43 28 C45 22 50 20 54 20 V44 Z" fill="#1E2022"/>
+                    <circle cx="49" cy="15" r="4.5" fill="#F6B800"/>
+                    <circle cx="15" cy="49" r="3.5" fill="#1E2022"/>
+                  </svg>
+                  <span class="scale-px">24px</span>
+                </div>
+                <div class="scale-item">
+                  <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+                    <path d="M10 20 C10 14.477 14.477 10 20 10 H41 C37 22 25 24 21 36 C19 42 14 44 10 44 V20 Z" fill="#1E2022"/>
+                    <path d="M54 44 C54 49.523 49.523 54 44 54 H23 C27 42 39 40 43 28 C45 22 50 20 54 20 V44 Z" fill="#1E2022"/>
+                    <circle cx="49" cy="15" r="4.5" fill="#F6B800"/>
+                    <circle cx="15" cy="49" r="3.5" fill="#1E2022"/>
+                  </svg>
+                  <span class="scale-px">32px</span>
+                </div>
+              </div>
+            </div>
+            <div class="scale-row dark-row">
+              <span class="mono" style="font-size: 11px; color: #9CA0A6;">Тёмный</span>
+              <div class="scale-icons">
+                <div class="scale-item">
+                  <svg width="16" height="16" viewBox="0 0 64 64" fill="none">
+                    <path d="M10 20 C10 14.477 14.477 10 20 10 H41 C37 22 25 24 21 36 C19 42 14 44 10 44 V20 Z" fill="#F5F3EE"/>
+                    <path d="M54 44 C54 49.523 49.523 54 44 54 H23 C27 42 39 40 43 28 C45 22 50 20 54 20 V44 Z" fill="#F5F3EE"/>
+                    <circle cx="49" cy="15" r="5" fill="#F6B800"/>
+                    <circle cx="15" cy="49" r="4" fill="#F5F3EE"/>
+                  </svg>
+                  <span class="scale-px">16px</span>
+                </div>
+                <div class="scale-item">
+                  <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+                    <path d="M10 20 C10 14.477 14.477 10 20 10 H41 C37 22 25 24 21 36 C19 42 14 44 10 44 V20 Z" fill="#F5F3EE"/>
+                    <path d="M54 44 C54 49.523 49.523 54 44 54 H23 C27 42 39 40 43 28 C45 22 50 20 54 20 V44 Z" fill="#F5F3EE"/>
+                    <circle cx="49" cy="15" r="4.5" fill="#F6B800"/>
+                    <circle cx="15" cy="49" r="3.5" fill="#F5F3EE"/>
+                  </svg>
+                  <span class="scale-px">24px</span>
+                </div>
+                <div class="scale-item">
+                  <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+                    <path d="M10 20 C10 14.477 14.477 10 20 10 H41 C37 22 25 24 21 36 C19 42 14 44 10 44 V20 Z" fill="#F5F3EE"/>
+                    <path d="M54 44 C54 49.523 49.523 54 44 54 H23 C27 42 39 40 43 28 C45 22 50 20 54 20 V44 Z" fill="#F5F3EE"/>
+                    <circle cx="49" cy="15" r="4.5" fill="#F6B800"/>
+                    <circle cx="15" cy="49" r="3.5" fill="#F5F3EE"/>
+                  </svg>
+                  <span class="scale-px">32px</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Digital Applications -->
+        <div class="panel">
+          <div class="block-label">Мобильная шапка, Favicon, Аватар Telegram</div>
+          <div class="digital-grid">
+            <div style="display: flex; flex-direction: column; gap: 8px; width: 100%;">
+              <div class="mobile-header-mock">
+                <div class="lockup" style="gap: 8px;">
+                  <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+                    <path d="M10 20 C10 14.477 14.477 10 20 10 H41 C37 22 25 24 21 36 C19 42 14 44 10 44 V20 Z" fill="#1E2022"/>
+                    <path d="M54 44 C54 49.523 49.523 54 44 54 H23 C27 42 39 40 43 28 C45 22 50 20 54 20 V44 Z" fill="#1E2022"/>
+                    <circle cx="49" cy="15" r="4.5" fill="#F6B800"/>
+                    <circle cx="15" cy="49" r="3.5" fill="#1E2022"/>
+                  </svg>
+                  <span class="lockup-text light" style="font-size: 13px;">White Transfer</span>
+                </div>
+                <div class="mobile-menu-lines">
+                  <span></span><span></span>
+                </div>
+              </div>
+              <div class="mobile-header-mock dark-hdr">
+                <div class="lockup" style="gap: 8px;">
+                  <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+                    <path d="M10 20 C10 14.477 14.477 10 20 10 H41 C37 22 25 24 21 36 C19 42 14 44 10 44 V20 Z" fill="#F5F3EE"/>
+                    <path d="M54 44 C54 49.523 49.523 54 44 54 H23 C27 42 39 40 43 28 C45 22 50 20 54 20 V44 Z" fill="#F5F3EE"/>
+                    <circle cx="49" cy="15" r="4.5" fill="#F6B800"/>
+                    <circle cx="15" cy="49" r="3.5" fill="#F5F3EE"/>
+                  </svg>
+                  <span class="lockup-text dark" style="font-size: 13px;">White Transfer</span>
+                </div>
+                <div class="mobile-menu-lines">
+                  <span></span><span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="app-mini-col">
+              <div class="favicon-frame">
+                <div class="favicon-inner">
+                  <svg width="16" height="16" viewBox="0 0 64 64" fill="none">
+                    <path d="M10 20 C10 14.477 14.477 10 20 10 H41 C37 22 25 24 21 36 C19 42 14 44 10 44 V20 Z" fill="#F5F3EE"/>
+                    <path d="M54 44 C54 49.523 49.523 54 44 54 H23 C27 42 39 40 43 28 C45 22 50 20 54 20 V44 Z" fill="#F5F3EE"/>
+                    <circle cx="49" cy="15" r="5" fill="#F6B800"/>
+                    <circle cx="15" cy="49" r="4" fill="#F5F3EE"/>
+                  </svg>
+                </div>
+              </div>
+              <span class="mini-caption">Favicon</span>
+            </div>
+
+            <div class="app-mini-col">
+              <div class="tg-avatar">
+                <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+                  <path d="M10 20 C10 14.477 14.477 10 20 10 H41 C37 22 25 24 21 36 C19 42 14 44 10 44 V20 Z" fill="#F5F3EE"/>
+                  <path d="M54 44 C54 49.523 49.523 54 44 54 H23 C27 42 39 40 43 28 C45 22 50 20 54 20 V44 Z" fill="#F5F3EE"/>
+                  <circle cx="49" cy="15" r="4.5" fill="#F6B800"/>
+                  <circle cx="15" cy="49" r="3.5" fill="#F5F3EE"/>
+                </svg>
+              </div>
+              <span class="mini-caption">Telegram</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CONCEPT 03: EXPRESSIVE WORDMARK + EXTRACTED SIGN          -->
+    <!-- ========================================================= -->
+    <section class="concept-card">
+      <div class="concept-head">
+        <div>
+          <div class="concept-title-row">
+            <span class="concept-num">КОНЦЕПЦИЯ 03</span>
+            <h2>Выразительное типографическое написание White Transfer + выделенный знак</h2>
+          </div>
+          <p class="concept-desc">
+            Принцип: строгий геометрический гротеск с одной характерной деталью — буква T в слове Transfer имеет
+            раздельную перекладину-маршрут с жёлтым акцентом слева. Эта деталь легко извлекается из слова
+            и работает как самостоятельный компактный знак.
+          </p>
+        </div>
+      </div>
+
+      <!-- Anatomy strip showing how the detail becomes a standalone mark -->
+      <div class="anatomy-strip">
+        <div class="anatomy-step">
+          <div>
+            <div class="block-label" style="margin-bottom: 4px;">1. Акцент в написании</div>
+            <div style="display: inline-flex; align-items: center; gap: 1px;">
+              <span class="brand-font" style="font-size: 28px; font-weight: 700; letter-spacing: -0.03em; color: #1E2022;">White&nbsp;</span>
+              <!-- Custom T inside wordmark -->
+              <svg width="22" height="26" viewBox="0 0 24 28" fill="none" style="margin-right: -2px; transform: translateY(1px);">
+                <rect x="2" y="3" width="7" height="4.5" rx="2.25" fill="#F6B800"/>
+                <path d="M12 5.25 H21 M14.5 5.25 V24" stroke="#1E2022" stroke-width="4.5" stroke-linecap="round"/>
+              </svg>
+              <span class="brand-font" style="font-size: 28px; font-weight: 700; letter-spacing: -0.03em; color: #1E2022;">ransfer</span>
+            </div>
+          </div>
+        </div>
+        <span class="anatomy-arrow">→ выделение детали →</span>
+        <div class="anatomy-step">
+          <div>
+            <div class="block-label" style="margin-bottom: 4px;">2. Извлечённая буква T</div>
+            <svg width="40" height="40" viewBox="0 0 64 64" fill="none">
+              <rect x="10" y="14" width="16" height="8" rx="4" fill="#F6B800"/>
+              <path d="M33 18 H53 M38 18 V50" stroke="#1E2022" stroke-width="8" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <span class="anatomy-arrow">→ сборка знака →</span>
+        <div class="anatomy-step">
+          <div>
+            <div class="block-label" style="margin-bottom: 4px;">3. Самостоятельный малый знак</div>
+            <div class="compact-square-dark" style="width: 44px; height: 44px;">
+              <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+                <rect x="10" y="14" width="16" height="8" rx="4" fill="#F6B800"/>
+                <path d="M33 18 H53 M38 18 V50" stroke="#F5F3EE" stroke-width="8.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 1 -->
+      <div class="row-primary">
+        <!-- Standalone Mark -->
+        <div class="panel">
+          <div class="block-label">Выделенный знак отдельно</div>
+          <div class="panel-split">
+            <div class="surface-box surface-light">
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-label="Знак T на светлом">
+                <rect x="10" y="14" width="16" height="8" rx="4" fill="#F6B800"/>
+                <path d="M33 18 H53 M38 18 V50" stroke="#1E2022" stroke-width="8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="surface-box surface-dark">
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-label="Знак T на тёмном">
+                <rect x="10" y="14" width="16" height="8" rx="4" fill="#F6B800"/>
+                <path d="M33 18 H53 M38 18 V50" stroke="#F5F3EE" stroke-width="8" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horizontal Lockup (Typographic wordmark) -->
+        <div class="panel">
+          <div class="block-label">Горизонтальное написание</div>
+          <div class="panel-split">
+            <div class="surface-box surface-light">
+              <div style="display: inline-flex; align-items: center;">
+                <span class="brand-font" style="font-size: 21px; font-weight: 700; letter-spacing: -0.025em; color: #1E2022;">White&nbsp;</span>
+                <svg width="17" height="20" viewBox="0 0 24 28" fill="none" style="margin-right: -1px; transform: translateY(1px);">
+                  <rect x="2" y="3" width="7" height="4.5" rx="2.25" fill="#F6B800"/>
+                  <path d="M12 5.25 H21 M14.5 5.25 V24" stroke="#1E2022" stroke-width="4.5" stroke-linecap="round"/>
+                </svg>
+                <span class="brand-font" style="font-size: 21px; font-weight: 700; letter-spacing: -0.025em; color: #1E2022;">ransfer</span>
+              </div>
+            </div>
+            <div class="surface-box surface-dark">
+              <div style="display: inline-flex; align-items: center;">
+                <span class="brand-font" style="font-size: 21px; font-weight: 700; letter-spacing: -0.025em; color: #F5F3EE;">White&nbsp;</span>
+                <svg width="17" height="20" viewBox="0 0 24 28" fill="none" style="margin-right: -1px; transform: translateY(1px);">
+                  <rect x="2" y="3" width="7" height="4.5" rx="2.25" fill="#F6B800"/>
+                  <path d="M12 5.25 H21 M14.5 5.25 V24" stroke="#F5F3EE" stroke-width="4.5" stroke-linecap="round"/>
+                </svg>
+                <span class="brand-font" style="font-size: 21px; font-weight: 700; letter-spacing: -0.025em; color: #F5F3EE;">ransfer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Version -->
+        <div class="panel">
+          <div class="block-label">Компактная версия</div>
+          <div class="compact-grid">
+            <div class="compact-square">
+              <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+                <rect x="10" y="14" width="16" height="8" rx="4" fill="#F6B800"/>
+                <path d="M33 18 H53 M38 18 V50" stroke="#1E2022" stroke-width="8.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="compact-square-dark">
+              <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+                <rect x="10" y="14" width="16" height="8" rx="4" fill="#F6B800"/>
+                <path d="M33 18 H53 M38 18 V50" stroke="#F5F3EE" stroke-width="8.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="compact-pill">
+              <svg width="16" height="16" viewBox="0 0 64 64" fill="none">
+                <rect x="10" y="14" width="16" height="8" rx="4" fill="#F6B800"/>
+                <path d="M33 18 H53 M38 18 V50" stroke="#F5F3EE" stroke-width="9" stroke-linecap="round"/>
+              </svg>
+              <span>WT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="row-secondary">
+        <!-- Monochrome & Inverse -->
+        <div class="panel">
+          <div class="block-label">Монохром и инверсия (Ч/Б)</div>
+          <div class="panel-split">
+            <div class="surface-box surface-mono-light">
+              <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+                <rect x="10" y="14" width="16" height="8" rx="4" fill="#111111"/>
+                <path d="M33 18 H53 M38 18 V50" stroke="#111111" stroke-width="8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="surface-box surface-mono-dark">
+              <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+                <rect x="10" y="14" width="16" height="8" rx="4" fill="#FFFFFF"/>
+                <path d="M33 18 H53 M38 18 V50" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 16 / 24 / 32 px Scale Check -->
+        <div class="panel">
+          <div class="block-label">Проверка различимости: 16 / 24 / 32 px</div>
+          <div class="scale-list">
+            <div class="scale-row">
+              <span class="mono" style="font-size: 11px; color: #5D6066;">Светлый</span>
+              <div class="scale-icons">
+                <div class="scale-item">
+                  <svg width="16" height="16" viewBox="0 0 64 64" fill="none">
+                    <rect x="10" y="14" width="16" height="8.5" rx="4.25" fill="#F6B800"/>
+                    <path d="M33 18 H53 M38 18 V50" stroke="#1E2022" stroke-width="9" stroke-linecap="round"/>
+                  </svg>
+                  <span class="scale-px">16px</span>
+                </div>
+                <div class="scale-item">
+                  <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+                    <rect x="10" y="14" width="16" height="8" rx="4" fill="#F6B800"/>
+                    <path d="M33 18 H53 M38 18 V50" stroke="#1E2022" stroke-width="8.5" stroke-linecap="round"/>
+                  </svg>
+                  <span class="scale-px">24px</span>
+                </div>
+                <div class="scale-item">
+                  <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+                    <rect x="10" y="14" width="16" height="8" rx="4" fill="#F6B800"/>
+                    <path d="M33 18 H53 M38 18 V50" stroke="#1E2022" stroke-width="8" stroke-linecap="round"/>
+                  </svg>
+                  <span class="scale-px">32px</span>
+                </div>
+              </div>
+            </div>
+            <div class="scale-row dark-row">
+              <span class="mono" style="font-size: 11px; color: #9CA0A6;">Тёмный</span>
+              <div class="scale-icons">
+                <div class="scale-item">
+                  <svg width="16" height="16" viewBox="0 0 64 64" fill="none">
+                    <rect x="10" y="14" width="16" height="8.5" rx="4.25" fill="#F6B800"/>
+                    <path d="M33 18 H53 M38 18 V50" stroke="#F5F3EE" stroke-width="9" stroke-linecap="round"/>
+                  </svg>
+                  <span class="scale-px">16px</span>
+                </div>
+                <div class="scale-item">
+                  <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+                    <rect x="10" y="14" width="16" height="8" rx="4" fill="#F6B800"/>
+                    <path d="M33 18 H53 M38 18 V50" stroke="#F5F3EE" stroke-width="8.5" stroke-linecap="round"/>
+                  </svg>
+                  <span class="scale-px">24px</span>
+                </div>
+                <div class="scale-item">
+                  <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+                    <rect x="10" y="14" width="16" height="8" rx="4" fill="#F6B800"/>
+                    <path d="M33 18 H53 M38 18 V50" stroke="#F5F3EE" stroke-width="8" stroke-linecap="round"/>
+                  </svg>
+                  <span class="scale-px">32px</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Digital Applications -->
+        <div class="panel">
+          <div class="block-label">Мобильная шапка, Favicon, Аватар Telegram</div>
+          <div class="digital-grid">
+            <div style="display: flex; flex-direction: column; gap: 8px; width: 100%;">
+              <div class="mobile-header-mock">
+                <div style="display: inline-flex; align-items: center;">
+                  <span class="brand-font" style="font-size: 13px; font-weight: 700; letter-spacing: -0.02em; color: #1E2022;">White&nbsp;</span>
+                  <svg width="11" height="13" viewBox="0 0 24 28" fill="none" style="transform: translateY(0.5px);">
+                    <rect x="2" y="3" width="7" height="4.5" rx="2.25" fill="#F6B800"/>
+                    <path d="M12 5.25 H21 M14.5 5.25 V24" stroke="#1E2022" stroke-width="4.5" stroke-linecap="round"/>
+                  </svg>
+                  <span class="brand-font" style="font-size: 13px; font-weight: 700; letter-spacing: -0.02em; color: #1E2022;">ransfer</span>
+                </div>
+                <div class="mobile-menu-lines">
+                  <span></span><span></span>
+                </div>
+              </div>
+              <div class="mobile-header-mock dark-hdr">
+                <div style="display: inline-flex; align-items: center;">
+                  <span class="brand-font" style="font-size: 13px; font-weight: 700; letter-spacing: -0.02em; color: #F5F3EE;">White&nbsp;</span>
+                  <svg width="11" height="13" viewBox="0 0 24 28" fill="none" style="transform: translateY(0.5px);">
+                    <rect x="2" y="3" width="7" height="4.5" rx="2.25" fill="#F6B800"/>
+                    <path d="M12 5.25 H21 M14.5 5.25 V24" stroke="#F5F3EE" stroke-width="4.5" stroke-linecap="round"/>
+                  </svg>
+                  <span class="brand-font" style="font-size: 13px; font-weight: 700; letter-spacing: -0.02em; color: #F5F3EE;">ransfer</span>
+                </div>
+                <div class="mobile-menu-lines">
+                  <span></span><span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="app-mini-col">
+              <div class="favicon-frame">
+                <div class="favicon-inner">
+                  <svg width="16" height="16" viewBox="0 0 64 64" fill="none">
+                    <rect x="10" y="14" width="16" height="8.5" rx="4.25" fill="#F6B800"/>
+                    <path d="M33 18 H53 M38 18 V50" stroke="#F5F3EE" stroke-width="9" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+              <span class="mini-caption">Favicon</span>
+            </div>
+
+            <div class="app-mini-col">
+              <div class="tg-avatar">
+                <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+                  <rect x="10" y="14" width="16" height="8" rx="4" fill="#F6B800"/>
+                  <path d="M33 18 H53 M38 18 V50" stroke="#F5F3EE" stroke-width="8.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="mini-caption">Telegram</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- RECOMMENDATION & RATIONALE                                -->
+    <!-- ========================================================= -->
+    <footer class="recommendation">
+      <div class="rec-left">
+        <span class="rec-badge">Рекомендованная концепция • 01</span>
+        <h2>Монограмма WT с линией пути</h2>
+        <p>
+          Концепция 01 лучше остальных решает задачу бренда: она сразу закрепляет инициалы White Transfer
+          и метафору спокойной междугородней дороги без единого лишнего элемента.
+        </p>
+      </div>
+      <div class="rec-pillars">
+        <div class="pillar">
+          <div class="pillar-title">1. Узнаваемость</div>
+          <div class="pillar-text">
+            Знак работает без подписи: в отличие от абстрактной геометрии (02) и одиночной буквы T (03),
+            монограмма WT напрямую привязана к имени бренда и считывается с первого взгляда.
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">2. Читаемость</div>
+          <div class="pillar-text">
+            Равномерный толстый штрих и открытые контуры не сливаются даже на 16 px. В чистом Ч/Б
+            знак сохраняет целостность без зависимости от жёлтого акцента.
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">3. Цифровые носители</div>
+          <div class="pillar-text">
+            Компактная квадратная пропорция идеально ложится в favicon 16×16, круглый аватар Telegram
+            и узкую шапку мобильного сайта с высокой контрастностью на графите и тёплом белом.
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

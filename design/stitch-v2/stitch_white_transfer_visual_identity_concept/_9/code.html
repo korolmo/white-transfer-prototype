@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="ru" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>White Transfer — Ростов-на-Дону ↔ Донецк (Тёмная схема)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#18201E',
+        'on-primary': '#F7F7F2',
+        'primary-container': '#2A3230',
+        'on-primary-container': '#F7F7F2',
+        'accent': '#F3D84C',
+        'on-accent': '#18201E',
+        'accent-container': '#FFF1B9',
+        'on-accent-container': '#211B00',
+        'surface': '#F7F7F2',
+        'surface-container-low': '#F1F1EC',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#E2E3DE',
+        'on-surface': '#18201E',
+        'on-surface-variant': '#58605E',
+        'outline': '#737876',
+        'outline-variant': '#E2E3DE',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#410002',
+        'success': '#1E6B47',
+        'on-success': '#FFFFFF',
+        'success-container': '#EAF3EF',
+        'on-success-container': '#151D1B',
+        'dark-surface': '#121615',
+        'dark-surface-container-low': '#171C1B',
+        'dark-surface-container': '#1B2220',
+        'dark-surface-container-high': '#232B29',
+        'dark-on-surface': '#F7F7F2',
+        'dark-on-surface-variant': '#B8C0BD',
+        'dark-outline': '#7D8683',
+        'dark-outline-variant': '#2F3835',
+        'dark-primary': '#F7F7F2',
+        'dark-on-primary': '#18201E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-success': '#7FD4A6',
+        'dark-on-success': '#0D2B1C',
+        'dark-success-container': '#173D2B',
+        'dark-on-success-container': '#D3F4E1',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-sm': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Mulish"', 'sans-serif'],
+        'label': ['"Mulish"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.96px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.48px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'step-transition': '200ms',
+        'theme-switch': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'step-transition': '0ms',
+        'theme-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'step-transition': 'cubic-bezier(0.2, 0, 0, 1)',
+        'theme-switch': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body min-h-[1024px] flex flex-col transition-colors duration-theme-switch" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- ШАПКА -->
+  <header class="bg-dark-surface border-b border-dark-outline-variant sticky top-0 z-30">
+    <div class="max-w-[1280px] mx-auto px-gutter-lg min-h-[72px] flex items-center justify-between gap-gutter-md">
+      <a href="#" class="inline-flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+        <svg width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M9 19 L16 45 L23.5 26 L31 45 L38 19 L49 19" stroke="#F7F7F2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M46 19 L46 45" stroke="#F7F7F2" stroke-width="6" stroke-linecap="round"></path>
+          <circle cx="54" cy="19" r="4.2" fill="#F3D84C"></circle>
+        </svg>
+        <span class="font-headline text-title-lg tracking-tight">White Transfer</span>
+      </a>
+
+      <nav aria-label="Основная навигация" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="#routes" class="font-label text-label-md text-dark-on-surface transition-colors duration-state-change">Направления</a>
+        <a href="#cars" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Автомобили</a>
+        <a href="#pricing" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Стоимость</a>
+        <a href="#faq" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Вопросы</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <!-- Переключатель цветовой схемы (активна тёмная) -->
+        <div role="group" aria-label="Цветовая схема" class="hidden sm:inline-flex items-center p-1 rounded-md bg-dark-surface-container border border-dark-outline-variant">
+          <button type="button" aria-pressed="false" class="min-h-8 px-gutter-sm rounded-sm text-dark-on-surface-variant font-label text-label-sm inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">light_mode</span>
+            <span>Светлая</span>
+          </button>
+          <button type="button" aria-pressed="true" class="min-h-8 px-gutter-sm rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">dark_mode</span>
+            <span>Тёмная</span>
+          </button>
+        </div>
+
+        <a href="tel:+70000000000" aria-label="Позвонить" class="min-h-[44px] px-gutter-sm sm:px-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant hover:border-accent inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+          <span class="hidden md:inline font-label text-label-md">Телефон (подстановка)</span>
+        </a>
+        <a href="#telegram" class="min-h-[44px] px-gutter-sm sm:px-gutter-md rounded-md bg-dark-primary text-dark-on-primary inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+          <span class="font-label text-label-md">Telegram</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- 1. ЗАГОЛОВОК НАПРАВЛЕНИЯ + ФОРМА -->
+    <section class="py-section-sm border-b border-dark-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+          <div class="font-label text-label-sm text-dark-on-surface-variant uppercase">Направление (пример макета)</div>
+          <h1 class="font-display text-display-lg text-dark-on-surface" data-design-text-token="display-lg">Ростов-на-Дону ↔ Донецк</h1>
+          <p class="font-body text-body-lg text-dark-on-surface-variant">
+            Индивидуальные поездки в обе стороны: от адреса до адреса или встреча у поезда. Доступность подтверждает диспетчер.
+          </p>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md">
+              <div class="font-label text-label-sm text-dark-on-surface-variant">Туда</div>
+              <div class="font-title text-title-md text-dark-on-surface">Ростов-на-Дону → Донецк</div>
+            </div>
+            <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md">
+              <div class="font-label text-label-sm text-dark-on-surface-variant">Обратно</div>
+              <div class="font-title text-title-md text-dark-on-surface">Донецк → Ростов-на-Дону</div>
+            </div>
+          </div>
+
+          <figure class="relative overflow-hidden rounded-lg border border-dark-outline-variant bg-dark-surface-container">
+            <img src="images/image_1.png" alt="Седан для междугородних поездок" class="w-full h-[200px] object-cover">
+            <figcaption class="px-gutter-md py-gutter-xs flex items-center justify-between bg-dark-surface-container-low border-t border-dark-outline-variant">
+              <span class="font-body text-body-sm text-dark-on-surface-variant">Седан / кроссовер / минивэн под маршрут</span>
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Материал для замены</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <form class="lg:col-span-6 bg-dark-surface-container border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md" aria-label="Запрос расчёта по маршруту">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-dark-on-surface-variant uppercase">Шаг 1 из 2 • Маршрут и дата</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant">Без регистрации</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-gutter-sm items-end">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-dark-on-surface">Откуда</span>
+              <input type="text" value="Ростов-на-Дону" class="min-h-[48px] px-gutter-md rounded-md bg-dark-surface-container-low border border-dark-outline text-dark-on-surface font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none">
+            </label>
+            <button type="button" aria-label="Поменять направление" class="w-11 h-11 mb-0.5 rounded-full bg-dark-surface-container-high border border-dark-outline-variant hover:border-accent inline-flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">swap_horiz</span>
+            </button>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-dark-on-surface">Куда</span>
+              <input type="text" value="Донецк" class="min-h-[48px] px-gutter-md rounded-md bg-dark-surface-container-low border border-dark-outline text-dark-on-surface font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none">
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-dark-on-surface">Дата</span>
+              <input type="date" class="min-h-[48px] px-gutter-md rounded-md bg-dark-surface-container-low border border-dark-outline text-dark-on-surface font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-dark-on-surface">Пассажиры</span>
+              <select class="min-h-[48px] px-gutter-md rounded-md bg-dark-surface-container-low border border-dark-outline text-dark-on-surface font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none">
+                <option>1 пассажир</option>
+                <option>2 пассажира</option>
+                <option>3 пассажира</option>
+                <option>4 пассажира</option>
+              </select>
+            </label>
+          </div>
+
+          <button type="submit" class="min-h-[48px] rounded-md bg-accent text-on-accent font-label text-label-lg hover:bg-accent/90 transition-colors duration-state-change">Узнать стоимость</button>
+          <p class="font-body text-body-sm text-dark-on-surface-variant text-center">Диспетчер уточнит стоимость и доступность автомобиля</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. УСЛОВИЯ И ПАРАМЕТРЫ ПОЕЗДКИ -->
+    <section class="py-section-sm border-b border-dark-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-md text-dark-on-surface">Условия расчёта</h2>
+          <p class="font-body text-body-sm text-dark-on-surface-variant">Зависит от адресов, класса машины, числа пассажиров и ожидания.</p>
+        </div>
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-md text-dark-on-surface">Автомобиль и багаж</h2>
+          <p class="font-body text-body-sm text-dark-on-surface-variant">Подбор седана, кроссовера или минивэна под чемоданы.</p>
+        </div>
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-md text-dark-on-surface">Встреча в дороге</h2>
+          <p class="font-body text-body-sm text-dark-on-surface-variant">Встреча у вокзала или по точному адресу отправления.</p>
+        </div>
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-md text-dark-on-surface">Перенос и отмена</h2>
+          <p class="font-body text-body-sm text-dark-on-surface-variant">Согласование переноса даты или отмены с диспетчером.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ВОПРОСЫ ПО НАПРАВЛЕНИЮ -->
+    <section class="py-section-sm">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-dark-on-surface">Вопросы по направлению</h2>
+        <details open class="bg-dark-surface-container border border-dark-outline-variant rounded-md">
+          <summary class="min-h-[52px] px-gutter-lg py-gutter-md flex items-center justify-between cursor-pointer list-none font-title text-title-md text-dark-on-surface">
+            <span>Можно ли поехать в обратную сторону тем же сервисом?</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_more</span>
+          </summary>
+          <div class="px-gutter-lg pb-gutter-md font-body text-body-md text-dark-on-surface-variant">Да, направление работает в обе стороны — выберите нужное направление кнопкой обмена в форме.</div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-dark-surface-container-low border-t border-dark-outline-variant py-gutter-xl">
+    <div class="max-w-[1280px] mx-auto px-gutter-lg flex flex-wrap justify-between gap-gutter-md font-body text-body-sm text-dark-on-surface-variant">
+      <span>White Transfer • Контакты и часы ответа: [для подстановки]</span>
+      <span>Документы сервиса</span>
+    </div>
+  </footer>
+
+
+
+</body></html>

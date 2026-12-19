@@ -1,6 +1,4 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>White Transfer — Такси из города в город</title>
-<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#F7F7F2}iframe{display:block;width:100%;height:100%;height:100dvh;border:0}</style></head>
-<body><iframe id="screen" title="White Transfer — междугородние поездки"></iframe><script>
-(()=>{const frame=document.getElementById('screen');const query=window.matchMedia('(max-width: 767px)');function update(){const next=query.matches?'mobile.html':'desktop.html';if(frame.getAttribute('src')!==next)frame.setAttribute('src',next)}query.addEventListener('change',update);update()})();
-</script><noscript>Открыть <a href="mobile.html">мобильный макет</a> или <a href="desktop.html">настольный макет</a>.</noscript></body></html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>White Transfer — Такси из города в город</title>
+<link rel="icon" href="assets/brand/favicon.svg"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#F7F7F2}html[data-theme=dark]{background:#121615}iframe{display:block;width:100%;height:100%;height:100dvh;border:0}</style></head>
+<body><iframe id="screen" title="White Transfer — междугородние поездки"></iframe><script type="module" src="assets/preview.js"></script><noscript><a href="screens/home-mobile-light.html">Мобильный макет</a> · <a href="screens/home-desktop-light.html">Настольный макет</a></noscript></body></html>

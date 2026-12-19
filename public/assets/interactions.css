@@ -1,0 +1,16 @@
+a:has(>[data-brand-logo])>span{font-family:"Instrument Sans","Mulish",sans-serif;font-weight:700;letter-spacing:-.025em}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body:has(dialog[open]){overflow:hidden}
+button,a,input,select{touch-action:manipulation}
+:focus-visible{outline:2px solid #F3D84C;outline-offset:3px}
+.wt-dialog{padding:0;border:0;background:transparent;color:inherit;width:min(624px,calc(100% - 32px));max-width:624px;max-height:calc(100dvh - 32px);overflow:auto;border-radius:16px;box-shadow:0 24px 80px #0005;font-family:Mulish,sans-serif}
+.wt-dialog::backdrop{background:#12161599}
+.wt-dialog[open]{animation:wt-enter 200ms cubic-bezier(.2,0,0,1)}
+.wt-dialog .wt-demo-note{padding:12px 24px;background:#F7F7F2;color:#58605E;font-size:12px;line-height:18px;border-radius:0 0 16px 16px}
+.dark .wt-dialog .wt-demo-note{background:#171C1B;color:#B8C0BD}
+.wt-dialog .wt-method{min-width:0;white-space:normal}
+.wt-dialog [data-field-error]{margin-top:4px}
+.wt-toast{position:fixed;left:16px;right:16px;bottom:20px;max-width:600px;margin:auto;padding:16px 20px;border:1px solid #737876;border-radius:12px;background:#fff;color:#18201E;z-index:100;font:500 14px/20px Mulish,sans-serif;box-shadow:0 8px 32px #0002}
+.dark .wt-toast{background:#1B2220;color:#F7F7F2;border-color:#7D8683}
+@keyframes wt-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important}}
