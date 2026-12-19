@@ -1,0 +1,100 @@
+{
+  "home-desktop-light": {
+    "title": "Главная — Компьютер (1440 px)",
+    "source": "design/stitch-v2/stitch_white_transfer_visual_identity_concept/1440_px/code.html",
+    "sha256": "b525d5103171cc61e879fe3427578e892e38d1edc7f16ce52cfdecdb06daec1d",
+    "publishedSha256": "d1fcdca58194f2dc817e6781660a63852ccc0aa2eb66fdfa331976f52034c094",
+    "publishedBytes": 29274
+  },
+  "home-mobile-light": {
+    "title": "Главная — Телефон (390 px)",
+    "source": "design/stitch-v2/stitch_white_transfer_visual_identity_concept/390_px/code.html",
+    "sha256": "03e593d5660c26b52e86abbae71f5a4a01f71f51441abda48ac83de0408ff780",
+    "publishedSha256": "d3fe6b4a90ab4eb7a16edc50f34d2390b502e62f522a7749565011e123139789",
+    "publishedBytes": 11638
+  },
+  "home-desktop-dark": {
+    "title": "Главная — Компьютер (Тёмная схема)",
+    "source": "design/stitch-v2/stitch_white_transfer_visual_identity_concept/_7/code.html",
+    "sha256": "82b6033b227ce449efce24dc50d5f4b86b233daee0f73e881818766c95b8ba96",
+    "publishedSha256": "3845b22768612d24ae9199c25632811affcd37d425167b4dc445fcaa4dc682c1",
+    "publishedBytes": 19781
+  },
+  "home-mobile-dark": {
+    "title": "Главная — Телефон (Тёмная схема)",
+    "source": "design/stitch-v2/stitch_white_transfer_visual_identity_concept/_8/code.html",
+    "sha256": "5e42ab3c9285547fd1c691b45fc90a8955dacebcfa63fe80103ecc69a8718e65",
+    "publishedSha256": "d64319e996a014bbcb5dbecdbf02a13da4971e4e02402af396f3b3adc7d41e8f",
+    "publishedBytes": 10718
+  },
+  "route-desktop-light": {
+    "title": "Направление Ростов-на-Дону ↔ Донецк (ПК)",
+    "source": "design/stitch-v2/stitch_white_transfer_visual_identity_concept/_4/code.html",
+    "sha256": "36393a7c75e574e72e008484733ad4173703f31f04ae794c6e878a06658f8597",
+    "publishedSha256": "f930d21812afc79ff1644faa6d29cb3f79cf7a73ddbad58eb278cbde54312c00",
+    "publishedBytes": 14221
+  },
+  "route-mobile-light": {
+    "title": "Направление Ростов-на-Дону ↔ Донецк (Телефон)",
+    "source": "design/stitch-v2/stitch_white_transfer_visual_identity_concept/_5/code.html",
+    "sha256": "9ac0a7c6c9b01eadaf34bb37c37ab68b3b29712a10fe066e47d7e6e99b772258",
+    "publishedSha256": "e091f1aee4b430b30ad6a3ab448de436dd8e017c5330d94c2a65006f9364675f",
+    "publishedBytes": 7088
+  },
+  "route-desktop-dark": {
+    "title": "Направление Ростов-на-Дону ↔ Донецк (Тёмная схема, ПК)",
+    "source": "design/stitch-v2/stitch_white_transfer_visual_identity_concept/_9/code.html",
+    "sha256": "4da7d7fbdd150e4094e5ad3d3459de8ff381954866d8bab6b47a268688d60a45",
+    "publishedSha256": "6fa0edaf0704bebeb77954b04bbf83ccbf947f472fc5e220be8cda3d951bedbe",
+    "publishedBytes": 14825
+  },
+  "route-mobile-dark": {
+    "title": "Направление Ростов-на-Дону ↔ Донецк (Тёмная схема, Телефон)",
+    "source": "design/stitch-v2/stitch_white_transfer_visual_identity_concept/_10/code.html",
+    "sha256": "60c31232e7c5de8f77955c80f6146bff3ae4e00ba497f8e379ee554a48712fb4",
+    "publishedSha256": "75a3fa7d9615ba2cb226c63bea1f5379d8d61db2fa7eef88c5bc3e54f5225aac",
+    "publishedBytes": 7355
+  },
+  "menu-light": {
+    "title": "Мобильное меню",
+    "source": "design/stitch-v2/stitch_white_transfer_visual_identity_concept/_6/code.html",
+    "sha256": "2de0f6a22928800d04826329f7b07d9b0803565d02b505107b9a49a334cd600e",
+    "publishedSha256": "cc7582e6786b1d05f623046f5bedd56b1339a7f149c38af7ae64c0a6252cadad",
+    "publishedBytes": 6852
+  },
+  "menu-dark": {
+    "title": "Мобильное меню (Тёмная схема)",
+    "source": "design/stitch-v2/stitch_white_transfer_visual_identity_concept/_11/code.html",
+    "sha256": "da6b8f020ed28b2f8e823d72ddb55ff0429bb1d265b526294003cf849334fb3e",
+    "publishedSha256": "05431f84a5eca07543793df4ce6aa126fd61613b8e3325aa51fcabcb3e14e38d",
+    "publishedBytes": 7269
+  },
+  "form-states": {
+    "title": "Двухшаговая форма и состояния",
+    "source": "design/stitch-v2/stitch_white_transfer_visual_identity_concept/_1/code.html",
+    "sha256": "57b29b5acd19173f5392790b153270780cf79c133169db488a15a6b627e67899",
+    "publishedSha256": "dc88df5be5598ba3d3128b2bdab8e6d762e545e307802c34506357ac214260ee",
+    "publishedBytes": 17208
+  },
+  "request-states": {
+    "title": "Запрос принят и ошибки",
+    "source": "design/stitch-v2/stitch_white_transfer_visual_identity_concept/_2/code.html",
+    "sha256": "50815b2e13df60c8ef0a603a24b1e934feaffa386b8ce7a54d2ae6f67256f251",
+    "publishedSha256": "46f957c9f7b40b573496ac52c949391fb164ec4f3bb3323fe810e007720198e4",
+    "publishedBytes": 8249
+  },
+  "geography": {
+    "title": "Поиск географии",
+    "source": "design/stitch-v2/stitch_white_transfer_visual_identity_concept/_3/code.html",
+    "sha256": "c0ab1f47abd93daead443b79865b3054b72d75e8c92e1640dc43e2a69bda02c1",
+    "publishedSha256": "e56f96e06bdad151daa27362eb70fb7823c4742c566aff8107b7c1b127be66d6",
+    "publishedBytes": 6880
+  },
+  "motion-spec": {
+    "title": "Спецификация движения и адаптации (WordPress)",
+    "source": "design/stitch-v2/stitch_white_transfer_visual_identity_concept/wordpress/code.html",
+    "sha256": "f9802cfb9cd8557670397ad8c787215e301769a542223cb8c92b106e05ebe377",
+    "publishedSha256": "0f4f3ec57f197487453bc720111a99016f242668631710d57e6ad9d39a67e1a6",
+    "publishedBytes": 9673
+  }
+}

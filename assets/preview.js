@@ -1,0 +1,41 @@
+import {screenName,validPages} from './model.mjs';
+const frame=document.getElementById('screen');
+const viewport=matchMedia('(max-width: 767px)');
+let savedTheme;
+try{savedTheme=localStorage.getItem('wt-theme')}catch{}
+const initial=new URLSearchParams(location.hash.slice(1));
+let theme=['dark','light'].includes(initial.get('theme'))?initial.get('theme'):['dark','light'].includes(savedTheme)?savedTheme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+let page='home',returnPage='home',anchor='',scroll=0;
+let trip={},contact={method:'phone',phone:'',telegram:'',name:'',comment:''};
+function render(){
+ const query=new URLSearchParams(location.hash.slice(1));
+ page=validPages.has(query.get('page'))?query.get('page'):'home';
+ const requested=query.get('theme');if(['dark','light'].includes(requested))theme=requested;
+ document.documentElement.dataset.theme=theme;
+ const next=`screens/${screenName(page,viewport.matches,theme)}.html`;
+ if(frame.getAttribute('src')!==next)frame.src=next;else sendContext();
+}
+function sendContext(){frame.contentWindow?.postMessage({whiteTransfer:true,type:'context',page,theme,trip,contact,anchor,scroll,returnPage},location.origin==='null'?'*':location.origin);anchor='';scroll=0}
+function navigate(next,{target='',position=0}={}){
+ anchor=target;scroll=position;
+ const hash=new URLSearchParams({page:next,theme}).toString();
+ if(location.hash.slice(1)===hash)render();else location.hash=hash;
+}
+addEventListener('message',event=>{
+ if(event.source!==frame.contentWindow||!event.data?.whiteTransfer)return;
+ if(location.origin!=='null'&&event.origin!==location.origin)return;
+ const message=event.data;
+ if(message.type==='ready'){sendContext();return}
+ if(message.trip)trip=message.trip;
+ if(message.contact)contact=message.contact;
+ if(message.type==='theme'){
+  theme=message.theme==='dark'?'dark':'light';
+  try{localStorage.setItem('wt-theme',theme)}catch{}
+  navigate(page,{position:message.scroll||0});
+ }else if(message.type==='navigate'){
+  if(message.page==='menu')returnPage=page==='route'?'route':'home';
+  navigate(validPages.has(message.page)?message.page:'home',{target:message.anchor||''});
+ }else if(message.type==='close-menu')navigate(returnPage,{target:message.anchor||''});
+});
+viewport.addEventListener('change',()=>{if(page==='menu'&&!viewport.matches)navigate(returnPage);else render()});
+addEventListener('hashchange',render);render();
