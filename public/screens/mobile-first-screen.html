@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="ru"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>White Transfer — Первый экран 390×844</title>
+  <link rel="stylesheet" href="../assets/stitch.css?v=3">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Mulish:wght@400;500;600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<meta name="robots" content="noindex,nofollow"><link rel="icon" href="../assets/brand/favicon.svg?v=concept-01"><link rel="stylesheet" href="../assets/interactions.css?v=3"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@700&amp;display=swap"></head>
+<body class="bg-surface text-on-surface font-body h-[844px] overflow-hidden flex flex-col">
+
+  <!-- МОБИЛЬНАЯ ШАПКА -->
+  <header class="bg-surface border-b border-outline-variant shrink-0">
+    <div class="px-page-margin min-h-[60px] flex items-center justify-between gap-gutter-sm">
+      <a href="#" class="inline-flex items-center gap-gutter-xs shrink-0">
+        <img data-brand-logo="concept-01" src="../assets/brand/logo-on-light.svg?v=concept-01" width="26" height="26" alt="" aria-hidden="true">
+        <span class="font-brand font-bold text-title-md">White Transfer</span>
+      </a>
+
+      <button type="button" aria-label="Открыть меню" class="w-11 h-11 rounded-md bg-surface-container border border-outline-variant inline-flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 px-page-margin py-gutter-md flex flex-col gap-gutter-md overflow-hidden">
+    <div class="flex flex-col gap-gutter-xs">
+      <h1 class="font-display text-display-lg-mobile text-balance">Такси из города в город</h1>
+      <p class="font-body text-body-md text-on-surface-variant">
+        Узнайте стоимость поездки на вашу дату. Сообщите города и число пассажиров
+      </p>
+    </div>
+
+    <form class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm" aria-label="Расчёт стоимости поездки">
+      <div class="flex items-center justify-between">
+        <span class="font-label text-label-sm text-on-surface-variant uppercase">Шаг 1 из 2 • Маршрут</span>
+        <span class="font-body text-body-sm text-on-surface-variant">Без регистрации</span>
+      </div>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md">Откуда</span>
+        <input type="text" placeholder="Город или населённый пункт" class="min-h-[48px] px-gutter-md rounded-md bg-surface border border-outline text-on-surface font-body text-body-md">
+      </label>
+
+      <div class="flex justify-end -my-3 z-10 pr-gutter-sm">
+        <button type="button" aria-label="Поменять пункты местами" class="w-11 h-11 rounded-full bg-surface-container-low border border-outline-variant inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">swap_vert</span>
+        </button>
+      </div>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md">Куда</span>
+        <input type="text" placeholder="Город или населённый пункт" class="min-h-[48px] px-gutter-md rounded-md bg-surface border border-outline text-on-surface font-body text-body-md">
+      </label>
+
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md">Дата</span>
+          <input type="date" class="min-h-[48px] px-gutter-sm rounded-md bg-surface border border-outline text-on-surface font-body text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md">Пассажиры</span>
+          <select class="min-h-[48px] px-gutter-sm rounded-md bg-surface border border-outline text-on-surface font-body text-body-md">
+            <option>1 пассажир</option>
+            <option>2 пассажира</option>
+            <option>3 пассажира</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+        <input type="checkbox" class="rounded-sm bg-surface border-outline text-primary focus:ring-accent">
+        <span class="font-body text-body-sm text-on-surface-variant">Ближайший выезд</span>
+      </label>
+
+      <button type="submit" class="w-full min-h-[48px] rounded-md bg-accent text-on-accent font-label text-label-lg">
+        Узнать стоимость
+      </button>
+    </form>
+
+    <div class="relative rounded-lg overflow-hidden border border-outline-variant bg-surface-container flex-1 min-h-[96px]">
+      <img src="../assets/media/2196c41c84c81615.png" alt="Комфортный автомобиль для междугородних поездок" class="w-full h-full object-cover">
+      <span class="absolute top-gutter-xs right-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-surface-container/95 border border-outline-variant text-on-surface font-label text-label-sm">Материал для замены</span>
+    </div>
+  </main>
+
+  <!-- ПЛАВАЮЩАЯ КНОПКА СВЯЗИ 56x56 PX -->
+  <button type="button" aria-label="Связаться с White Transfer" title="Связаться" class="fixed bottom-4 right-4 z-40 w-14 h-14 rounded-full bg-accent text-on-accent border border-primary/20 shadow-lg inline-flex items-center justify-center">
+    <span class="material-symbols-outlined text-[24px]" aria-hidden="true">chat_bubble_outline</span>
+  </button>
+
+
+
+<script type="module" src="../assets/screen.mjs?v=3" data-screen="mobile-first-screen"></script></body></html>

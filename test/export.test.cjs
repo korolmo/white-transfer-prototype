@@ -9,20 +9,25 @@ for(const [key,entry] of Object.entries(source.screens))test(key+' preserves the
  assert.equal(hash(readFileSync(entry.source)),entry.sha256);
  const file='public/screens/'+key+'.html',bytes=readFileSync(file),html=bytes.toString('utf8');
  assert.equal(hash(bytes),entry.publishedSha256);
- assert.doesNotMatch(html,/cdn.tailwindcss.com|M9 19 L16 45 L23\.5 26/);
+ assert.doesNotMatch(html,/cdn.tailwindcss.com|M10 20 C10 14\.477/);
  for(const match of html.matchAll(/(?:src|href)="([^"#]+)"/g)){
   const ref=match[1];if(/^(https?:|tel:)/.test(ref))continue;
-  assert.ok(existsSync(path.resolve(path.dirname(file),ref)),key+' missing '+ref);
+  assert.ok(existsSync(path.resolve(path.dirname(file),ref.split('?')[0])),key+' missing '+ref);
  }
- if(/^(home|route|menu)-/.test(key))assert.match(html,/data-brand-logo="concept-02"/);
+ if(/^(home|route|menu)-/.test(key))assert.match(html,/data-brand-logo="concept-01"/);
  if(key.endsWith('-dark'))assert.match(html,/logo-on-dark.svg/);
 });
-test('all 14 current screens and 4 original image files are represented',()=>{
- assert.equal(Object.keys(source.screens).length,14);
+test('all 17 current screens use concept 01 and reusable overlay components',()=>{
+ assert.equal(Object.keys(source.screens).length,17);
  const components=JSON.parse(readFileSync('public/assets/components.json','utf8'));
  for(const key of ['phoneLight','phoneDark','telegramLight','telegramDark','successLight','successDark','networkErrorLight','networkErrorDark'])assert.ok(components[key]);
  assert.equal(existsSync('public/app.js'),false);
  assert.equal(existsSync('public/core.js'),false);
+ for(const name of ['logo-on-light.svg','logo-on-dark.svg','favicon.svg']){
+  const svg=readFileSync('public/assets/brand/'+name,'utf8');
+  assert.match(svg,/M9 19 L16 45 L23\.5 26/);assert.doesNotMatch(svg,/M10 20 C10 14\.477/);
+ }
+ for(const key of ['themeLight','themeDark','contactLight','contactDark','documentsLight','documentsDark','reviewLight','reviewDark','faqLight','faqDark'])assert.ok(components[key]);
 });
 test('viewport and theme select every real page, rejecting unknown paths',async()=>{
  const {screenName}=await import('../public/assets/model.mjs');

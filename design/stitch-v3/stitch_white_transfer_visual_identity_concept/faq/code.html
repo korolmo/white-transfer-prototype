@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="ru"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>White Transfer — Поповеры, модалки и документы</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#18201E',
+        'on-primary': '#F7F7F2',
+        'primary-container': '#2A3230',
+        'on-primary-container': '#F7F7F2',
+        'accent': '#F3D84C',
+        'on-accent': '#18201E',
+        'accent-container': '#FFF1B9',
+        'on-accent-container': '#211B00',
+        'surface': '#F7F7F2',
+        'surface-container-low': '#F1F1EC',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#E2E3DE',
+        'on-surface': '#18201E',
+        'on-surface-variant': '#58605E',
+        'outline': '#737876',
+        'outline-variant': '#E2E3DE',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#410002',
+        'success': '#1E6B47',
+        'on-success': '#FFFFFF',
+        'success-container': '#EAF3EF',
+        'on-success-container': '#151D1B',
+        'dark-surface': '#121615',
+        'dark-surface-container-low': '#171C1B',
+        'dark-surface-container': '#1B2220',
+        'dark-surface-container-high': '#232B29',
+        'dark-on-surface': '#F7F7F2',
+        'dark-on-surface-variant': '#B8C0BD',
+        'dark-outline': '#7D8683',
+        'dark-outline-variant': '#2F3835',
+        'dark-primary': '#F7F7F2',
+        'dark-on-primary': '#18201E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-success': '#7FD4A6',
+        'dark-on-success': '#0D2B1C',
+        'dark-success-container': '#173D2B',
+        'dark-on-success-container': '#D3F4E1',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-sm': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'brand': ['"Instrument Sans"', 'sans-serif'],
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Mulish"', 'sans-serif'],
+        'label': ['"Mulish"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.96px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.48px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'step-transition': '200ms',
+        'theme-switch': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'step-transition': '0ms',
+        'theme-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'step-transition': 'cubic-bezier(0.2, 0, 0, 1)',
+        'theme-switch': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Mulish:wght@400;500;600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="max-w-[1240px] mx-auto flex flex-col gap-gutter-2xl">
+    <header class="border-b border-outline-variant pb-gutter-lg flex flex-wrap items-end justify-between gap-gutter-md">
+      <div>
+        <span class="font-label text-label-sm text-on-surface-variant uppercase">Слой оверлеев и раскрытий • Светлая и Тёмная схемы</span>
+        <h1 class="font-headline text-headline-lg text-on-surface mt-1">Поповеры, раскрытые условия, отзывы, FAQ и документы</h1>
+      </div>
+      <span class="font-body text-body-sm text-on-surface-variant">Поверхности без размытия фона • 200–240ms</span>
+    </header>
+
+    <!-- 1. ПОПОВЕРЫ: «ОФОРМЛЕНИЕ» И ПЛАВАЮЩАЯ СВЯЗЬ (СВЕТЛАЯ + ТЁМНАЯ) -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+      <!-- Светлая: Поповер оформления + Поповер связи -->
+      <div class="bg-surface-container-low border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-lg">
+        <span class="font-label text-label-sm text-on-surface-variant uppercase">Светлая схема • Поповеры шапки и связи</span>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
+          <!-- Поповер «Оформление» -->
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-sm shadow-elevated flex flex-col gap-1" role="menu" aria-label="Оформление">
+            <div class="px-gutter-sm py-1 font-label text-label-sm text-on-surface-variant">Оформление</div>
+            <button type="button" role="menuitemradio" aria-checked="true" class="min-h-[40px] px-gutter-sm rounded-md bg-accent-container/60 text-on-surface font-label text-label-md flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">devices</span>
+                <span>Как на устройстве</span>
+              </span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" class="min-h-[40px] px-gutter-sm rounded-md hover:bg-surface-container-low text-on-surface font-label text-label-md flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+              <span>Светлая</span>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" class="min-h-[40px] px-gutter-sm rounded-md hover:bg-surface-container-low text-on-surface font-label text-label-md flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+              <span>Тёмная</span>
+            </button>
+          </div>
+
+          <!-- Поповер плавающей связи -->
+          <div class="bg-surface-container border border-outline-variant rounded-xl p-gutter-md shadow-elevated flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-2">
+              <h2 class="font-title text-title-md text-on-surface">Как вам удобнее связаться?</h2>
+              <button type="button" aria-label="Закрыть" class="w-8 h-8 rounded-md bg-surface-container-low border border-outline-variant inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+              </button>
+            </div>
+            <a href="tel:+70000000000" class="min-h-[44px] px-gutter-md rounded-md bg-accent text-on-accent font-label text-label-md inline-flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+              <span>Позвонить диспетчеру</span>
+            </a>
+            <a href="#telegram" class="min-h-[44px] px-gutter-md rounded-md bg-primary text-on-primary font-label text-label-md inline-flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+              <span>Написать в Telegram</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Тёмная: Поповер оформления + Поповер связи -->
+      <div class="bg-dark-surface text-dark-on-surface border border-dark-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-lg">
+        <span class="font-label text-label-sm text-dark-on-surface-variant uppercase">Тёмная схема • Поповеры шапки и связи</span>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
+          <div class="bg-dark-surface-container border border-dark-outline-variant rounded-lg p-gutter-sm flex flex-col gap-1" role="menu" aria-label="Оформление">
+            <div class="px-gutter-sm py-1 font-label text-label-sm text-dark-on-surface-variant">Оформление</div>
+            <button type="button" role="menuitemradio" aria-checked="false" class="min-h-[40px] px-gutter-sm rounded-md hover:bg-dark-surface-container-high text-dark-on-surface font-label text-label-md flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">devices</span>
+              <span>Как на устройстве</span>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" class="min-h-[40px] px-gutter-sm rounded-md hover:bg-dark-surface-container-high text-dark-on-surface font-label text-label-md flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+              <span>Светлая</span>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="true" class="min-h-[40px] px-gutter-sm rounded-md bg-dark-surface-container-high text-dark-on-surface font-label text-label-md flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+                <span>Тёмная</span>
+              </span>
+              <span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">check</span>
+            </button>
+          </div>
+
+          <div class="bg-dark-surface-container border border-dark-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-2">
+              <h2 class="font-title text-title-md text-dark-on-surface">Как вам удобнее связаться?</h2>
+              <button type="button" aria-label="Закрыть" class="w-8 h-8 rounded-md bg-dark-surface-container-low border border-dark-outline-variant inline-flex items-center justify-center shrink-0 text-dark-on-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+              </button>
+            </div>
+            <a href="tel:+70000000000" class="min-h-[44px] px-gutter-md rounded-md bg-accent text-on-accent font-label text-label-md inline-flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+              <span>Позвонить диспетчеру</span>
+            </a>
+            <a href="#telegram" class="min-h-[44px] px-gutter-md rounded-md bg-dark-primary text-dark-on-primary font-label text-label-md inline-flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+              <span>Написать в Telegram</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. РАСКРЫТЫЕ УСЛОВИЯ И ПОЛНЫЙ ОТЗЫВ -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+      <!-- Раскрытая панель «Что согласуем до поездки» -->
+      <div class="bg-surface-container border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+          <div>
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">Раскрытая панель условий</span>
+            <h2 class="font-headline text-headline-md text-on-surface mt-1">Что согласуем до поездки</h2>
+          </div>
+          <button type="button" aria-label="Закрыть" class="w-10 h-10 rounded-md bg-surface-container-low border border-outline-variant inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="p-gutter-sm rounded-md bg-accent-container/40 border border-outline-variant font-label text-label-sm text-on-surface">
+          Демонстрационные условия — требуют подтверждения
+        </div>
+
+        <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-surface">
+          <li class="flex items-start gap-2">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant mt-0.5" aria-hidden="true">payments</span>
+            <span>Полная стоимость по вашему маршруту и форма оплаты</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant mt-0.5" aria-hidden="true">schedule</span>
+            <span>Точный адрес и время подачи автомобиля</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant mt-0.5" aria-hidden="true">luggage</span>
+            <span>Класс автомобиля под количество пассажиров и багажа</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant mt-0.5" aria-hidden="true">event_repeat</span>
+            <span>Условия ожидания, переноса и отмены поездки</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Раскрытый отзыв + демо-источник -->
+      <div class="bg-surface-container border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+          <div>
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">Раскрытый отзыв («Читать полностью»)</span>
+            <h2 class="font-headline text-headline-md text-on-surface mt-1">Елена, маршрут Ростов → Донецк</h2>
+          </div>
+          <button type="button" aria-label="Закрыть" class="w-10 h-10 rounded-md bg-surface-container-low border border-outline-variant inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <p class="font-body text-body-md text-on-surface leading-relaxed">
+          «Ехала с ребёнком и двумя чемоданами к поезду. Диспетчер заранее подтвердил сумму и время подачи, водитель приехал за 10 минут до выхода и помог с вещами. Спокойная поездка без лишних звонков.»
+        </p>
+
+        <div class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface">Открыть источник (демонстрация)</span>
+          <span class="font-body text-body-sm text-on-surface-variant">В рабочей версии WordPress ссылка ведёт на оригинальную публикацию отзыва на внешней площадке.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. МОДАЛКА «ВСЕ ВОПРОСЫ» (3 ГРУППЫ) + ДОКУМЕНТЫ СЕРВИСА -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+      <!-- Все вопросы (Тёмная схема для демонстрации) -->
+      <div class="bg-dark-surface text-dark-on-surface border border-dark-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm border-b border-dark-outline-variant pb-gutter-sm">
+          <div>
+            <span class="font-label text-label-sm text-dark-on-surface-variant uppercase">Модалка «Все вопросы» (Тёмная)</span>
+            <h2 class="font-headline text-headline-md text-dark-on-surface mt-1">Частые вопросы по группам</h2>
+          </div>
+          <button type="button" aria-label="Закрыть" class="w-10 h-10 rounded-md bg-dark-surface-container border border-dark-outline-variant inline-flex items-center justify-center shrink-0 text-dark-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div>
+            <div class="font-label text-label-sm text-accent uppercase mb-2">Стоимость</div>
+            <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-sm font-body text-body-sm text-dark-on-surface">
+              Как рассчитывается поездка и когда вносится оплата? — Сумма и способ оплаты согласуются диспетчером до выезда.
+            </div>
+          </div>
+          <div>
+            <div class="font-label text-label-sm text-accent uppercase mb-2">Организация</div>
+            <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-sm font-body text-body-sm text-dark-on-surface">
+              Когда придут контакты водителя и как проходит встреча? — Данные автомобиля и водителя передаются заранее, точка встречи уточняется по адресу или вокзалу.
+            </div>
+          </div>
+          <div>
+            <div class="font-label text-label-sm text-accent uppercase mb-2">Изменения</div>
+            <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-sm font-body text-body-sm text-dark-on-surface">
+              Что делать при задержке рейса, переносе времени или отмене? — Сообщите диспетчеру как можно раньше, чтобы скорректировать подачу или отменить заявку.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Демо-экран документов -->
+      <div class="bg-surface-container border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="border-b border-outline-variant pb-gutter-sm">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase">Документы сервиса (демонстрация)</span>
+          <h2 class="font-headline text-headline-md text-on-surface mt-1">Правовая информация White Transfer</h2>
+        </div>
+
+        <div class="p-gutter-sm rounded-md bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface-variant">
+          Демонстрационные шаблоны документов — перед публикацией подставьте актуальные реквизиты и юридический текст.
+        </div>
+
+        <div class="flex flex-col divide-y divide-outline-variant">
+          <div class="py-gutter-sm flex items-center justify-between gap-2">
+            <span class="font-title text-title-md text-on-surface">Политика конфиденциальности и обработка данных</span>
+            <span class="font-label text-label-sm text-on-surface-variant">Раздел 1</span>
+          </div>
+          <div class="py-gutter-sm flex items-center justify-between gap-2">
+            <span class="font-title text-title-md text-on-surface">Порядок оформления и согласования поездки</span>
+            <span class="font-label text-label-sm text-on-surface-variant">Раздел 2</span>
+          </div>
+          <div class="py-gutter-sm flex items-center justify-between gap-2">
+            <span class="font-title text-title-md text-on-surface">Реквизиты сервиса и контакты диспетчерской</span>
+            <span class="font-label text-label-sm text-on-surface-variant">[данные для подстановки]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+
+</body></html>

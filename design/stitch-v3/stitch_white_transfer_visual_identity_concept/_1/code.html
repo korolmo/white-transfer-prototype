@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="ru"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>White Transfer — Двухшаговая форма и состояния</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#18201E',
+        'on-primary': '#F7F7F2',
+        'primary-container': '#2A3230',
+        'on-primary-container': '#F7F7F2',
+        'accent': '#F3D84C',
+        'on-accent': '#18201E',
+        'accent-container': '#FFF1B9',
+        'on-accent-container': '#211B00',
+        'surface': '#F7F7F2',
+        'surface-container-low': '#F1F1EC',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#E2E3DE',
+        'on-surface': '#18201E',
+        'on-surface-variant': '#58605E',
+        'outline': '#737876',
+        'outline-variant': '#E2E3DE',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#410002',
+        'success': '#1E6B47',
+        'on-success': '#FFFFFF',
+        'success-container': '#EAF3EF',
+        'on-success-container': '#151D1B',
+        'dark-surface': '#121615',
+        'dark-surface-container-low': '#171C1B',
+        'dark-surface-container': '#1B2220',
+        'dark-surface-container-high': '#232B29',
+        'dark-on-surface': '#F7F7F2',
+        'dark-on-surface-variant': '#B8C0BD',
+        'dark-outline': '#7D8683',
+        'dark-outline-variant': '#2F3835',
+        'dark-primary': '#F7F7F2',
+        'dark-on-primary': '#18201E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-success': '#7FD4A6',
+        'dark-on-success': '#0D2B1C',
+        'dark-success-container': '#173D2B',
+        'dark-on-success-container': '#D3F4E1',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-sm': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'brand': ['"Instrument Sans"', 'sans-serif'],
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Mulish"', 'sans-serif'],
+        'label': ['"Mulish"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.96px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.48px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'step-transition': '200ms',
+        'theme-switch': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'step-transition': '0ms',
+        'theme-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'step-transition': 'cubic-bezier(0.2, 0, 0, 1)',
+        'theme-switch': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="max-w-[1240px] mx-auto flex flex-col gap-gutter-xl">
+    <header class="border-b border-outline-variant pb-gutter-lg flex flex-wrap items-end justify-between gap-gutter-md">
+      <div>
+        <span class="font-label text-label-sm text-on-surface-variant uppercase">Спецификация состояний формы</span>
+        <h1 class="font-headline text-headline-lg text-on-surface mt-1">Двухшаговая форма заказа</h1>
+      </div>
+      <span class="font-body text-body-sm text-on-surface-variant">Поля не менее 16 px • Возврат на Шаг 1 сохраняет маршрут</span>
+    </header>
+
+    <!-- Шаг 2: Телефон vs Telegram -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+      <!-- Вариант А: Позвонить мне -->
+      <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase">Шаг 2 из 2 • Выбран телефон</span>
+          <button type="button" class="font-label text-label-md text-on-surface underline underline-offset-4 inline-flex items-center gap-1 cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span>Изменить маршрут</span>
+          </button>
+        </div>
+
+        <!-- Краткий маршрут -->
+        <div class="bg-surface-container-low rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="font-title text-title-md text-on-surface">Ростов-на-Дону → Донецк</div>
+          <div class="font-body text-body-sm text-on-surface-variant">Ближайший выезд • 2 пассажира</div>
+        </div>
+
+        <!-- Переключатель способа ответа -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="min-h-[48px] px-gutter-md rounded-md bg-primary text-on-primary font-label text-label-md inline-flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+            <span>Позвонить мне</span>
+          </button>
+          <button type="button" class="min-h-[48px] px-gutter-md rounded-md bg-surface border border-outline-variant text-on-surface font-label text-label-md inline-flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+            <span>Написать в Telegram</span>
+          </button>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Номер телефона</span>
+          <input type="tel" inputmode="tel" value="+7 (900) 000-00-00" class="min-h-[48px] px-gutter-md py-gutter-sm rounded-md bg-surface border border-outline text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-accent focus:outline-none">
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Имя (необязательно)</span>
+            <input type="text" placeholder="Как к вам обращаться" class="min-h-[48px] px-gutter-md py-gutter-sm rounded-md bg-surface border border-outline text-on-surface font-body text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Комментарий (необязательно)</span>
+            <input type="text" placeholder="Багаж, кресло, адрес" class="min-h-[48px] px-gutter-md py-gutter-sm rounded-md bg-surface border border-outline text-on-surface font-body text-body-md">
+          </label>
+        </div>
+
+        <button type="button" class="min-h-[48px] px-gutter-lg rounded-md bg-accent text-on-accent font-label text-label-lg inline-flex items-center justify-center">
+          Узнать стоимость
+        </button>
+      </div>
+
+      <!-- Вариант Б: Написать в Telegram -->
+      <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase">Шаг 2 из 2 • Выбран Telegram</span>
+          <button type="button" class="font-label text-label-md text-on-surface underline underline-offset-4 inline-flex items-center gap-1 cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span>Изменить маршрут</span>
+          </button>
+        </div>
+
+        <div class="bg-surface-container-low rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="font-title text-title-md text-on-surface">Ростов-на-Дону → Луганск</div>
+          <div class="font-body text-body-sm text-on-surface-variant">24.12.2026 • 1 пассажир</div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="min-h-[48px] px-gutter-md rounded-md bg-surface border border-outline-variant text-on-surface font-label text-label-md inline-flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+            <span>Позвонить мне</span>
+          </button>
+          <button type="button" class="min-h-[48px] px-gutter-md rounded-md bg-primary text-on-primary font-label text-label-md inline-flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+            <span>Написать в Telegram</span>
+          </button>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Имя пользователя или ссылка на профиль</span>
+          <input type="text" placeholder="@username или t.me/username" class="min-h-[48px] px-gutter-md py-gutter-sm rounded-md bg-surface border border-outline text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-accent focus:outline-none">
+        </label>
+
+        <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <span class="font-body text-body-sm text-on-surface-variant">Если имени пользователя нет — начните переписку с диспетчером сами.</span>
+          <a href="#tg-direct" class="min-h-[44px] px-gutter-md rounded-md bg-surface-container border border-outline text-on-surface font-label text-label-md inline-flex items-center shrink-0">Перейти в чат</a>
+        </div>
+
+        <button type="button" class="min-h-[48px] px-gutter-lg rounded-md bg-accent text-on-accent font-label text-label-lg inline-flex items-center justify-center">
+          Узнать стоимость
+        </button>
+      </div>
+    </section>
+
+    <!-- Состояния загрузки, ошибки полей и ошибки связи -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+      <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-sm text-on-surface-variant uppercase">Состояние: Ошибка поля</span>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Номер телефона</span>
+          <input type="tel" value="8900" aria-invalid="true" class="min-h-[48px] px-gutter-md rounded-md bg-surface border-2 border-error text-on-surface font-body text-body-md">
+          <span role="alert" class="font-body text-body-sm text-error">Проверьте формат номера, чтобы диспетчер смог дозвониться</span>
+        </label>
+      </div>
+
+      <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+        <span class="font-label text-label-sm text-on-surface-variant uppercase">Состояние: Загрузка отправки</span>
+        <p class="font-body text-body-sm text-on-surface-variant">Кнопка блокируется на время отправки, чтобы избежать дублирования заявки.</p>
+        <button type="button" disabled class="min-h-[48px] px-gutter-lg rounded-md bg-surface-container-high text-on-surface-variant font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm cursor-not-allowed">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hourglass_empty</span>
+          <span>Отправляем запрос…</span>
+        </button>
+      </div>
+
+      <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+        <span class="font-label text-label-sm text-on-surface-variant uppercase">Состояние: Ошибка связи</span>
+        <div role="alert" class="p-gutter-md rounded-md bg-error-container text-on-error-container font-body text-body-sm">
+          Сбой соединения. Введённые данные сохранены.
+        </div>
+        <button type="button" class="min-h-[48px] px-gutter-lg rounded-md bg-primary text-on-primary font-label text-label-lg">
+          Повторить отправку
+        </button>
+      </div>
+    </section>
+
+    <!-- Тёмная схема: Шаг 2 и состояния ошибок/загрузки -->
+    <section class="bg-dark-surface text-dark-on-surface border border-dark-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-dark-outline-variant pb-gutter-md">
+        <h2 class="font-headline text-headline-md text-dark-on-surface">Тёмная схема — Шаг 2, ошибки и загрузка</h2>
+        <span class="font-label text-label-sm text-dark-on-surface-variant uppercase">Контрастный фокус #F3D84C</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+        <!-- Тёмная: Позвонить мне -->
+        <div class="bg-dark-surface-container border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-dark-outline-variant pb-gutter-sm">
+            <span class="font-label text-label-sm text-dark-on-surface-variant uppercase">Шаг 2 из 2 • Выбран телефон</span>
+            <button type="button" class="font-label text-label-md text-dark-on-surface underline underline-offset-4 inline-flex items-center gap-1 cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+              <span>Изменить маршрут</span>
+            </button>
+          </div>
+          <div class="bg-dark-surface-container-low rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="font-title text-title-md text-dark-on-surface">Ростов-на-Дону → Донецк</div>
+            <div class="font-body text-body-sm text-dark-on-surface-variant">Ближайший выезд • 2 пассажира</div>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" class="min-h-[48px] px-gutter-md rounded-md bg-dark-primary text-dark-on-primary font-label text-label-md inline-flex items-center justify-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+              <span>Позвонить мне</span>
+            </button>
+            <button type="button" class="min-h-[48px] px-gutter-md rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-label text-label-md inline-flex items-center justify-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+              <span>Написать в Telegram</span>
+            </button>
+          </div>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-dark-on-surface">Номер телефона</span>
+            <input type="tel" inputmode="tel" value="+7 (900) 000-00-00" class="min-h-[48px] px-gutter-md py-gutter-sm rounded-md bg-dark-surface-container-low border border-dark-outline text-dark-on-surface font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none">
+          </label>
+          <button type="button" class="min-h-[48px] px-gutter-lg rounded-md bg-accent text-on-accent font-label text-label-lg inline-flex items-center justify-center">
+            Узнать стоимость
+          </button>
+        </div>
+
+        <!-- Тёмная: Ошибка, загрузка и ошибка связи -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="bg-dark-surface-container border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-on-surface-variant uppercase">Ошибка поля (Тёмная)</span>
+            <input type="tel" value="8900" aria-invalid="true" class="min-h-[48px] px-gutter-md rounded-md bg-dark-surface-container-low border-2 border-dark-error text-dark-on-surface font-body text-body-md">
+            <span role="alert" class="font-body text-body-sm text-dark-error">Проверьте формат номера, чтобы диспетчер смог дозвониться</span>
+          </div>
+
+          <div class="bg-dark-surface-container border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-dark-on-surface-variant uppercase">Загрузка и ошибка связи (Тёмная)</span>
+            <button type="button" disabled class="min-h-[48px] px-gutter-lg rounded-md bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm cursor-not-allowed">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hourglass_empty</span>
+              <span>Отправляем запрос…</span>
+            </button>
+            <div role="alert" class="p-gutter-md rounded-md bg-dark-error-container text-dark-on-error-container font-body text-body-sm">
+              Сбой соединения. Введённые данные сохранены.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+
+</body></html>

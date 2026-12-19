@@ -2,10 +2,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>White Transfer — Мобильное меню (Тёмная схема)</title>
-  <link rel="stylesheet" href="../assets/stitch.css">
+  <link rel="stylesheet" href="../assets/stitch.css?v=3">
   
-  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Mulish:wght@400;500;600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
@@ -14,32 +13,36 @@
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
   </style>
-<meta name="robots" content="noindex,nofollow"><link rel="icon" href="../assets/brand/favicon.svg"><link rel="stylesheet" href="../assets/interactions.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@700&amp;display=swap"></head>
+<meta name="robots" content="noindex,nofollow"><link rel="icon" href="../assets/brand/favicon.svg?v=concept-01"><link rel="stylesheet" href="../assets/interactions.css?v=3"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@700&amp;display=swap"></head>
 <body class="bg-dark-surface text-dark-on-surface font-body min-h-[884px] flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
 
   <div>
-    <!-- Шапка открытого меню с явной кнопкой закрытия -->
+    <!-- Шапка открытого меню с явной кнопкой закрытия (44×44) -->
     <header class="bg-dark-surface border-b border-dark-outline-variant px-page-margin min-h-[60px] flex items-center justify-between">
       <a href="#" class="inline-flex items-center gap-gutter-xs">
-        <img data-brand-logo="concept-02" src="../assets/brand/logo-on-dark.svg" width="26" height="26" alt="" aria-hidden="true">
-        <span class="font-headline text-title-md text-dark-on-surface">White Transfer</span>
+        <img data-brand-logo="concept-01" src="../assets/brand/logo-on-dark.svg?v=concept-01" width="28" height="28" alt="" aria-hidden="true">
+        <span class="font-brand font-bold text-title-lg tracking-tight text-dark-on-surface">White Transfer</span>
       </a>
       <button type="button" aria-label="Закрыть меню" class="w-11 h-11 rounded-md bg-dark-surface-container border border-dark-outline-variant inline-flex items-center justify-center text-dark-on-surface">
         <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
       </button>
     </header>
 
-    <!-- Переключатель темы внутри меню -->
+    <!-- Переключатель темы внутри меню (3 режима) -->
     <div class="px-page-margin pt-gutter-md">
-      <div class="p-gutter-sm rounded-lg bg-dark-surface-container border border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
-        <span class="font-label text-label-md text-dark-on-surface">Оформление</span>
-        <div role="group" aria-label="Цветовая схема" class="inline-flex items-center p-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant">
-          <button type="button" aria-pressed="false" class="min-h-8 px-gutter-sm rounded-sm text-dark-on-surface-variant font-label text-label-sm inline-flex items-center gap-1">
-            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">light_mode</span>
+      <div class="p-gutter-sm rounded-lg bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-dark-on-surface-variant">Оформление</span>
+        <div role="group" aria-label="Цветовая схема" class="grid grid-cols-3 p-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant gap-1">
+          <button type="button" aria-pressed="false" class="min-h-9 px-1.5 rounded-sm text-dark-on-surface-variant font-label text-label-sm inline-flex items-center justify-center gap-1">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">devices</span>
+            <span class="truncate">Устройство</span>
+          </button>
+          <button type="button" aria-pressed="false" class="min-h-9 px-1.5 rounded-sm text-dark-on-surface-variant font-label text-label-sm inline-flex items-center justify-center gap-1">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">light_mode</span>
             <span>Светлая</span>
           </button>
-          <button type="button" aria-pressed="true" class="min-h-8 px-gutter-sm rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm inline-flex items-center gap-1">
-            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">dark_mode</span>
+          <button type="button" aria-pressed="true" class="min-h-9 px-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm inline-flex items-center justify-center gap-1">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">dark_mode</span>
             <span>Тёмная</span>
           </button>
         </div>
@@ -49,23 +52,23 @@
     <!-- Навигация -->
     <nav aria-label="Мобильная навигация" class="px-page-margin py-gutter-md flex flex-col divide-y divide-dark-outline-variant">
       <a href="#routes" class="min-h-[52px] flex items-center justify-between font-title text-title-lg text-dark-on-surface">
-        <span>Направления и поиск</span>
+        <span>Направления</span>
         <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
       </a>
       <a href="#cars" class="min-h-[52px] flex items-center justify-between font-title text-title-lg text-dark-on-surface">
-        <span>Автомобили и багаж</span>
+        <span>Автомобили</span>
         <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
       </a>
-      <a href="#pricing" class="min-h-[52px] flex items-center justify-between font-title text-title-lg text-dark-on-surface">
-        <span>Из чего складывается стоимость</span>
+      <a href="#conditions" class="min-h-[52px] flex items-center justify-between font-title text-title-lg text-dark-on-surface">
+        <span>Условия</span>
         <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
       </a>
-      <a href="#how" class="min-h-[52px] flex items-center justify-between font-title text-title-lg text-dark-on-surface">
-        <span>Как оформить и перенос</span>
+      <a href="#reviews" class="min-h-[52px] flex items-center justify-between font-title text-title-lg text-dark-on-surface">
+        <span>Отзывы</span>
         <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
       </a>
       <a href="#faq" class="min-h-[52px] flex items-center justify-between font-title text-title-lg text-dark-on-surface">
-        <span>Частые вопросы</span>
+        <span>Вопросы</span>
         <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
       </a>
       <a href="#documents" class="min-h-[52px] flex items-center justify-between font-title text-title-lg text-dark-on-surface">
@@ -93,4 +96,4 @@
 
 
 
-<script type="module" src="../assets/screen.mjs" data-screen="menu-dark"></script></body></html>
+<script type="module" src="../assets/screen.mjs?v=3" data-screen="menu-dark"></script></body></html>

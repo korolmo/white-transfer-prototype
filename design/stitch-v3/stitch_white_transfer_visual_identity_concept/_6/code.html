@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="ru"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>White Transfer — Мобильное меню</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#18201E',
+        'on-primary': '#F7F7F2',
+        'primary-container': '#2A3230',
+        'on-primary-container': '#F7F7F2',
+        'accent': '#F3D84C',
+        'on-accent': '#18201E',
+        'accent-container': '#FFF1B9',
+        'on-accent-container': '#211B00',
+        'surface': '#F7F7F2',
+        'surface-container-low': '#F1F1EC',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#E2E3DE',
+        'on-surface': '#18201E',
+        'on-surface-variant': '#58605E',
+        'outline': '#737876',
+        'outline-variant': '#E2E3DE',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#410002',
+        'success': '#1E6B47',
+        'on-success': '#FFFFFF',
+        'success-container': '#EAF3EF',
+        'on-success-container': '#151D1B',
+        'dark-surface': '#121615',
+        'dark-surface-container-low': '#171C1B',
+        'dark-surface-container': '#1B2220',
+        'dark-surface-container-high': '#232B29',
+        'dark-on-surface': '#F7F7F2',
+        'dark-on-surface-variant': '#B8C0BD',
+        'dark-outline': '#7D8683',
+        'dark-outline-variant': '#2F3835',
+        'dark-primary': '#F7F7F2',
+        'dark-on-primary': '#18201E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-success': '#7FD4A6',
+        'dark-on-success': '#0D2B1C',
+        'dark-success-container': '#173D2B',
+        'dark-on-success-container': '#D3F4E1',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-sm': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'brand': ['"Instrument Sans"', 'sans-serif'],
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Mulish"', 'sans-serif'],
+        'label': ['"Mulish"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.96px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.48px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'step-transition': '200ms',
+        'theme-switch': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'step-transition': '0ms',
+        'theme-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'step-transition': 'cubic-bezier(0.2, 0, 0, 1)',
+        'theme-switch': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Mulish:wght@400;500;600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[884px] flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div>
+    <!-- Шапка открытого меню с явной кнопкой закрытия (44×44) -->
+    <header class="bg-surface border-b border-outline-variant px-page-margin min-h-[60px] flex items-center justify-between">
+      <a href="#" class="inline-flex items-center gap-gutter-xs">
+        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M10 20 C10 14.477 14.477 10 20 10 H41 C37 22 25 24 21 36 C19 42 14 44 10 44 V20 Z" fill="#1E2022"></path>
+          <path d="M54 44 C54 49.523 49.523 54 44 54 H23 C27 42 39 40 43 28 C45 22 50 20 54 20 V44 Z" fill="#1E2022"></path>
+          <circle cx="49" cy="15" r="4.5" fill="#F6B800"></circle>
+          <circle cx="15" cy="49" r="3.5" fill="#1E2022"></circle>
+        </svg>
+        <span class="font-brand font-bold text-title-lg tracking-tight text-on-surface">White Transfer</span>
+      </a>
+      <button type="button" aria-label="Закрыть меню" class="w-11 h-11 rounded-md bg-surface-container border border-outline-variant inline-flex items-center justify-center text-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <!-- Переключатель темы внутри меню (3 режима) -->
+    <div class="px-page-margin pt-gutter-md">
+      <div class="p-gutter-sm rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface-variant">Оформление</span>
+        <div role="group" aria-label="Цветовая схема" class="grid grid-cols-3 p-1 rounded-md bg-surface-container-low border border-outline-variant gap-1">
+          <button type="button" aria-pressed="false" class="min-h-9 px-1.5 rounded-sm text-on-surface-variant font-label text-label-sm inline-flex items-center justify-center gap-1">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">devices</span>
+            <span class="truncate">Устройство</span>
+          </button>
+          <button type="button" aria-pressed="true" class="min-h-9 px-1.5 rounded-sm bg-surface-container text-on-surface font-label text-label-sm inline-flex items-center justify-center gap-1 shadow-xs">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">light_mode</span>
+            <span>Светлая</span>
+          </button>
+          <button type="button" aria-pressed="false" class="min-h-9 px-1.5 rounded-sm text-on-surface-variant font-label text-label-sm inline-flex items-center justify-center gap-1">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">dark_mode</span>
+            <span>Тёмная</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Навигация -->
+    <nav aria-label="Мобильная навигация" class="px-page-margin py-gutter-md flex flex-col divide-y divide-outline-variant">
+      <a href="#routes" class="min-h-[52px] flex items-center justify-between font-title text-title-lg text-on-surface">
+        <span>Направления</span>
+        <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+      </a>
+      <a href="#cars" class="min-h-[52px] flex items-center justify-between font-title text-title-lg text-on-surface">
+        <span>Автомобили</span>
+        <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+      </a>
+      <a href="#conditions" class="min-h-[52px] flex items-center justify-between font-title text-title-lg text-on-surface">
+        <span>Условия</span>
+        <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+      </a>
+      <a href="#reviews" class="min-h-[52px] flex items-center justify-between font-title text-title-lg text-on-surface">
+        <span>Отзывы</span>
+        <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+      </a>
+      <a href="#faq" class="min-h-[52px] flex items-center justify-between font-title text-title-lg text-on-surface">
+        <span>Вопросы</span>
+        <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+      </a>
+      <a href="#documents" class="min-h-[52px] flex items-center justify-between font-title text-title-lg text-on-surface">
+        <span>Документы сервиса</span>
+        <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Нижний блок действий -->
+  <div class="px-page-margin py-gutter-lg border-t border-outline-variant bg-surface-container flex flex-col gap-gutter-sm">
+    <a href="#" class="w-full min-h-[48px] rounded-md bg-accent text-on-accent font-label text-label-lg inline-flex items-center justify-center">Узнать стоимость</a>
+    <div class="grid grid-cols-2 gap-gutter-sm">
+      <a href="tel:+70000000000" class="min-h-[48px] rounded-md bg-surface border border-outline-variant text-on-surface font-label text-label-md inline-flex items-center justify-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+        <span>Позвонить</span>
+      </a>
+      <a href="#telegram" class="min-h-[48px] rounded-md bg-primary text-on-primary font-label text-label-md inline-flex items-center justify-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+        <span>Telegram</span>
+      </a>
+    </div>
+    <p class="font-body text-body-sm text-on-surface-variant text-center pt-gutter-xs">Контакты и часы ответа: [данные для подстановки]</p>
+  </div>
+
+
+
+</body></html>

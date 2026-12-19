@@ -2,10 +2,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>White Transfer — Ростов-на-Дону ↔ Донецк (Телефон)</title>
-  <link rel="stylesheet" href="../assets/stitch.css">
+  <link rel="stylesheet" href="../assets/stitch.css?v=3">
   
-  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Mulish:wght@400;500;600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
@@ -14,78 +13,225 @@
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
   </style>
-<meta name="robots" content="noindex,nofollow"><link rel="icon" href="../assets/brand/favicon.svg"><link rel="stylesheet" href="../assets/interactions.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@700&amp;display=swap"></head>
-<body class="bg-surface text-on-surface font-body min-h-[884px] flex flex-col transition-colors duration-theme-switch" data-stitch-vh="min-h-[884px]===min-h-screen">
+<meta name="robots" content="noindex,nofollow"><link rel="icon" href="../assets/brand/favicon.svg?v=concept-01"><link rel="stylesheet" href="../assets/interactions.css?v=3"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@700&amp;display=swap"></head>
+<body class="bg-surface dark:bg-dark-surface text-on-surface dark:text-dark-on-surface font-body min-h-[884px] flex flex-col transition-colors duration-theme-switch" data-stitch-vh="min-h-[884px]===min-h-screen">
 
-  <!-- Мобильная шапка с переключателем темы -->
-  <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
-    <div class="px-page-margin min-h-[60px] flex items-center justify-between gap-gutter-xs">
+  <!-- МОБИЛЬНАЯ ШАПКА: только логотип и одна кнопка меню >= 44x44 -->
+  <header class="bg-surface dark:bg-dark-surface border-b border-outline-variant dark:border-dark-outline-variant sticky top-0 z-30">
+    <div class="px-page-margin min-h-[60px] flex items-center justify-between gap-gutter-sm">
       <a href="#" class="inline-flex items-center gap-gutter-xs shrink-0">
-        <img data-brand-logo="concept-02" src="../assets/brand/logo-on-light.svg" width="24" height="24" alt="" aria-hidden="true">
-        <span class="font-headline text-title-md">White Transfer</span>
+        <img data-brand-logo="concept-01" src="../assets/brand/logo-on-light.svg?v=concept-01" width="26" height="26" class="dark:hidden" alt="" aria-hidden="true">
+        <img data-brand-logo="concept-01" src="../assets/brand/logo-on-dark.svg?v=concept-01" width="26" height="26" class="hidden dark:block" alt="" aria-hidden="true">
+        <span class="font-brand font-bold text-title-md">White Transfer</span>
       </a>
-
-      <div class="flex items-center gap-gutter-xs">
-        <button type="button" aria-label="Переключить тему" class="w-11 h-11 rounded-md bg-surface-container border border-outline-variant inline-flex items-center justify-center">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
-        </button>
-        <a href="tel:+70000000000" aria-label="Позвонить" class="w-11 h-11 rounded-md bg-surface-container border border-outline-variant inline-flex items-center justify-center">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span>
-        </a>
-        <a href="#telegram" aria-label="Telegram" class="w-11 h-11 rounded-md bg-primary text-on-primary inline-flex items-center justify-center">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
-        </a>
-        <button type="button" aria-label="Открыть меню" class="w-11 h-11 rounded-md bg-surface-container border border-outline-variant inline-flex items-center justify-center">
-          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
-        </button>
-      </div>
+      <button type="button" aria-label="Открыть меню" class="w-11 h-11 rounded-md bg-surface-container dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant inline-flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+      </button>
     </div>
   </header>
 
-  <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
-    <section class="flex flex-col gap-gutter-xs">
-      <span class="font-label text-label-sm text-on-surface-variant uppercase">Направление (пример макета)</span>
-      <h1 class="font-display text-display-lg-mobile text-on-surface" data-design-text-token="display-lg-mobile">Ростов-на-Дону ↔ Донецк</h1>
-      <p class="font-body text-body-md text-on-surface-variant">Поездки в обе стороны. Доступность подтверждает диспетчер.</p>
+  <main class="flex-1 flex flex-col">
+    <!-- 1. ЗАГОЛОВОК, ОБЕ СТОРОНЫ И ФОРМА -->
+    <section class="px-page-margin py-gutter-lg border-b border-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant uppercase">Направление (пример макета)</span>
+        <h1 class="font-display text-display-lg-mobile" data-design-text-token="display-lg-mobile">Ростов-на-Дону ↔ Донецк</h1>
+        <p class="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">Поездки в обе стороны. Доступность подтверждает диспетчер.</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-gutter-xs">
+        <div class="bg-surface-container dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-sm flex justify-between">
+          <span class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Туда</span>
+          <span class="font-title text-title-md">Ростов-на-Дону → Донецк</span>
+        </div>
+        <div class="bg-surface-container dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-sm flex justify-between">
+          <span class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Обратно</span>
+          <span class="font-title text-title-md">Донецк → Ростов-на-Дону</span>
+        </div>
+      </div>
+
+      <form class="bg-surface-container dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md">Откуда</span>
+          <input type="text" value="Ростов-на-Дону" class="min-h-[48px] px-gutter-md rounded-md bg-surface dark:bg-dark-surface-container-low border border-outline dark:border-dark-outline text-on-surface dark:text-dark-on-surface font-body text-body-md">
+        </label>
+        <div class="flex justify-end -my-3 z-10 pr-gutter-sm">
+          <button type="button" aria-label="Поменять местами" class="w-11 h-11 rounded-full bg-surface-container-low dark:bg-dark-surface-container-high border border-outline-variant dark:border-dark-outline-variant inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">swap_vert</span>
+          </button>
+        </div>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md">Куда</span>
+          <input type="text" value="Донецк" class="min-h-[48px] px-gutter-md rounded-md bg-surface dark:bg-dark-surface-container-low border border-outline dark:border-dark-outline text-on-surface dark:text-dark-on-surface font-body text-body-md">
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md">Дата</span>
+            <input type="date" class="min-h-[48px] px-gutter-sm rounded-md bg-surface dark:bg-dark-surface-container-low border border-outline dark:border-dark-outline text-on-surface dark:text-dark-on-surface font-body text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md">Пассажиры</span>
+            <select class="min-h-[48px] px-gutter-sm rounded-md bg-surface dark:bg-dark-surface-container-low border border-outline dark:border-dark-outline text-on-surface dark:text-dark-on-surface font-body text-body-md">
+              <option>1 пассажир</option>
+              <option>2 пассажира</option>
+              <option>3 пассажира</option>
+            </select>
+          </label>
+        </div>
+        <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+          <input type="checkbox" class="rounded-sm bg-surface dark:bg-dark-surface-container-low border-outline dark:border-dark-outline text-primary dark:text-accent">
+          <span class="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">Ближайший выезд</span>
+        </label>
+        <button type="submit" class="w-full min-h-[48px] rounded-md bg-accent text-on-accent font-label text-label-lg">Узнать стоимость</button>
+      </form>
     </section>
 
-    <form class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
-      <label class="flex flex-col gap-gutter-xs">
-        <span class="font-label text-label-md text-on-surface">Откуда</span>
-        <input type="text" value="Ростов-на-Дону" class="min-h-[48px] px-gutter-md rounded-md bg-surface border border-outline text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-accent focus:outline-none">
-      </label>
-      <div class="flex justify-end -my-3 z-10 pr-gutter-sm">
-        <button type="button" aria-label="Поменять местами" class="w-11 h-11 rounded-full bg-surface-container border border-outline-variant inline-flex items-center justify-center">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">swap_vert</span>
-        </button>
+    <!-- 2. УСЛОВИЯ И 3. АВТОМОБИЛЬ -->
+    <section id="route-conditions" class="px-page-margin py-section-sm border-b border-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 class="font-headline text-headline-lg-mobile">Условия поездки по направлению</h2>
+        <span class="self-start px-gutter-sm py-0.5 rounded-sm bg-surface-container-low dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Демонстрационные условия — требуют подтверждения</span>
       </div>
-      <label class="flex flex-col gap-gutter-xs">
-        <span class="font-label text-label-md text-on-surface">Куда</span>
-        <input type="text" value="Донецк" class="min-h-[48px] px-gutter-md rounded-md bg-surface border border-outline text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-accent focus:outline-none">
-      </label>
-      <button type="submit" class="w-full min-h-[48px] mt-gutter-xs rounded-md bg-accent text-on-accent font-label text-label-lg">Узнать стоимость</button>
-    </form>
-
-    <figure class="overflow-hidden rounded-lg border border-outline-variant bg-surface-container">
-      <img src="../assets/media/bd9875df6340c303.png" alt="Седан для междугородней поездки" class="w-full h-[140px] object-cover">
-      <figcaption class="px-gutter-md py-gutter-xs flex items-center justify-between bg-surface-container-low border-t border-outline-variant">
-        <span class="font-body text-body-sm text-on-surface-variant">Автомобиль под маршрут</span>
-        <span class="font-label text-label-sm text-on-surface-variant">Материал для замены</span>
-      </figcaption>
-    </figure>
-
-    <section class="flex flex-col gap-gutter-sm">
-      <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md">
-        <h2 class="font-title text-title-md text-on-surface mb-1">Автомобиль и багаж</h2>
-        <p class="font-body text-body-sm text-on-surface-variant">Подбор класса машины под число пассажиров и чемоданы.</p>
+      <div class="bg-surface-container dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md">
+        <h3 class="font-title text-title-md">Условия расчёта</h3>
+        <p class="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant mt-1">Зависит от адресов, класса машины, числа пассажиров и ожидания. Тариф уточняет диспетчер.</p>
       </div>
-      <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md">
-        <h2 class="font-title text-title-md text-on-surface mb-1">Встреча и перенос</h2>
-        <p class="font-body text-body-sm text-on-surface-variant">Встреча у вокзала или по адресу; перенос согласуется с диспетчером.</p>
+      <div id="route-car" class="bg-surface-container dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant rounded-lg overflow-hidden">
+        <div class="relative h-[140px]">
+          <img src="../assets/media/bd9875df6340c303.png" alt="Седан для междугородней поездки" class="w-full h-full object-cover">
+          <span class="absolute top-gutter-xs right-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-surface-container/95 dark:bg-dark-surface-container/95 border border-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Материал для замены</span>
+        </div>
+        <div class="p-gutter-md">
+          <h3 class="font-title text-title-md">Автомобиль и багаж</h3>
+          <p class="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant mt-1">Подбор седана, кроссовера или минивэна под чемоданы и детское кресло (по подтверждению).</p>
+        </div>
+      </div>
+      <div class="bg-surface-container dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md">
+        <h3 class="font-title text-title-md">Встреча</h3>
+        <p class="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant mt-1">Встреча у вокзала, автостанции или по точному адресу отправления.</p>
+      </div>
+      <div class="bg-surface-container dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md">
+        <h3 class="font-title text-title-md">Перенос и отмена</h3>
+        <p class="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant mt-1">Условия переноса даты или отмены согласуются с диспетчером до выезда.</p>
+      </div>
+    </section>
+
+    <!-- 4. ПОРЯДОК СОГЛАСОВАНИЯ ПОЕЗДКИ -->
+    <section id="route-order" class="px-page-margin py-section-sm border-b border-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-lg-mobile">Порядок согласования поездки</h2>
+      <ol class="relative pl-gutter-lg flex flex-col gap-gutter-md border-l-2 border-outline-variant dark:border-dark-outline-variant ml-3">
+        <li class="relative">
+          <span class="absolute -left-[25px] top-1 w-3.5 h-3.5 rounded-full bg-accent border-2 border-surface dark:border-dark-surface"></span>
+          <h3 class="font-title text-title-md">1. Укажите маршрут</h3>
+          <p class="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">Города, дата или ближайший выезд, пассажиры.</p>
+        </li>
+        <li class="relative">
+          <span class="absolute -left-[25px] top-1 w-3.5 h-3.5 rounded-full bg-outline dark:bg-dark-outline border-2 border-surface dark:border-dark-surface"></span>
+          <h3 class="font-title text-title-md">2. Получите расчёт</h3>
+          <p class="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">Один выбранный способ ответа, уточнение условий с диспетчером.</p>
+        </li>
+        <li class="relative">
+          <span class="absolute -left-[25px] top-1 w-3.5 h-3.5 rounded-full bg-primary dark:bg-dark-primary border-2 border-surface dark:border-dark-surface"></span>
+          <h3 class="font-title text-title-md">3. Согласуйте поездку</h3>
+          <p class="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">Итоговая стоимость, время и автомобиль подтверждаются отдельно.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 5. ОТЗЫВЫ О СЕРВИСЕ -->
+    <section id="route-reviews" class="px-page-margin py-section-sm border-b border-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+      <h2 class="font-headline text-headline-lg-mobile">Отзывы о сервисе</h2>
+      <span class="self-start px-gutter-sm py-0.5 rounded-sm bg-accent-container text-on-accent-container font-label text-label-sm">Демонстрационные отзывы — заменим реальными перед запуском</span>
+      <article class="bg-surface-container dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+        <div class="font-title text-title-md">Анна К. · Пример · ноябрь 2026</div>
+        <div class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Отзыв о сервисе • Ростов-на-Дону → Донецк</div>
+        <p class="font-body text-body-sm">«Сначала уточнили адрес подачи, дату и два чемодана. После расчёта я понимала, какую поездку мы согласовали и как связаться с диспетчером».</p>
+      </article>
+      <article class="bg-surface-container dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+        <div class="font-title text-title-md">Михаил С. · Пример · ноябрь 2026</div>
+        <div class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Отзыв о сервисе • Луганск → Ростов-на-Дону</div>
+        <p class="font-body text-body-sm">«Заказывал поездку для мамы. Для меня было важно заранее обсудить место встречи и оставить контакт для связи. Всё необходимое удалось уточнить в одном разговоре».</p>
+      </article>
+      <article class="bg-surface-container dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+        <div class="font-title text-title-md">Елена П. · Пример · декабрь 2026</div>
+        <div class="font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Отзыв о сервисе • Междугородняя поездка с багажом</div>
+        <p class="font-body text-body-sm">«Перед выездом обсудили автомобиль, багаж и остановку по пути. Понравилось, что условия можно уточнить заранее, а не разбираться с ними уже в дороге».</p>
+      </article>
+    </section>
+
+    <!-- 6. ВОПРОСЫ ПО НАПРАВЛЕНИЮ -->
+    <section id="route-faq" class="px-page-margin py-section-sm flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-lg-mobile">Вопросы по направлению</h2>
+      <div class="divide-y divide-outline-variant dark:divide-dark-outline-variant border-y border-outline-variant dark:border-dark-outline-variant">
+        <details open>
+          <summary class="min-h-[52px] py-gutter-sm flex items-center justify-between gap-gutter-sm cursor-pointer list-none font-title text-title-md">
+            <span>Можно ли поехать в обратную сторону тем же сервисом?</span>
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">expand_more</span>
+          </summary>
+          <div class="pb-gutter-md font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">Да, направление работает в обе стороны — выберите нужное направление кнопкой обмена в форме.</div>
+        </details>
+        <details>
+          <summary class="min-h-[52px] py-gutter-sm flex items-center justify-between gap-gutter-sm cursor-pointer list-none font-title text-title-md">
+            <span>Отправка формы уже бронирует машину?</span>
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">expand_more</span>
+          </summary>
+          <div class="pb-gutter-md font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">Форма отправляет запрос на расчёт. Стоимость, время и автомобиль согласуются с диспетчером отдельно.</div>
+        </details>
+        <details>
+          <summary class="min-h-[52px] py-gutter-sm flex items-center justify-between gap-gutter-sm cursor-pointer list-none font-title text-title-md">
+            <span>Как сообщить о багаже или встрече у поезда?</span>
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">expand_more</span>
+          </summary>
+          <div class="pb-gutter-md font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">Укажите пожелания в комментарии на втором шаге или обсудите с диспетчером при расчёте.</div>
+        </details>
       </div>
     </section>
   </main>
 
+  <!-- ПОЛНЫЙ ПОДВАЛ -->
+  <footer class="bg-primary dark:bg-dark-surface-container-low text-on-primary dark:text-dark-on-surface border-t border-dark-outline-variant">
+    <div class="px-page-margin py-section-sm flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <a href="#" class="inline-flex items-center gap-gutter-xs">
+          <img data-brand-logo="concept-01" src="../assets/brand/logo-on-dark.svg?v=concept-01" width="24" height="24" alt="" aria-hidden="true">
+          <span class="font-brand font-bold text-title-md text-on-primary">White Transfer</span>
+        </a>
+        <p class="font-body text-body-sm text-on-primary/80">Организация междугородних пассажирских поездок</p>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="font-label text-label-md">Связаться</div>
+        <a href="tel:+70000000000" class="font-body text-body-sm text-on-primary/85">Телефон: [действующий номер для замены]</a>
+        <a href="#telegram" class="font-body text-body-sm text-on-primary/85">Telegram: [адрес для замены]</a>
+        <span class="font-body text-body-sm text-on-primary/65">Часы ответа: [после подтверждения бизнесом]</span>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="font-label text-label-md">Поездки</div>
+        <a href="#routes" class="font-body text-body-sm text-on-primary/85">Направления</a>
+        <a href="#route-car" class="font-body text-body-sm text-on-primary/85">Автомобили и багаж</a>
+        <a href="#route-order" class="font-body text-body-sm text-on-primary/85">Как получить расчёт</a>
+        <a href="#route-conditions" class="font-body text-body-sm text-on-primary/85">Условия поездки</a>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="font-label text-label-md">Информация</div>
+        <a href="#route-reviews" class="font-body text-body-sm text-on-primary/85">Отзывы</a>
+        <a href="#route-faq" class="font-body text-body-sm text-on-primary/85">Вопросы</a>
+        <a href="#service-role" class="font-body text-body-sm text-on-primary/85">Роль сервиса</a>
+        <a href="#legal-details" class="font-body text-body-sm text-on-primary/85">Реквизиты [данные для замены]</a>
+      </div>
+    </div>
+    <div class="bg-dark-surface border-t border-dark-outline-variant px-page-margin py-gutter-md flex flex-col gap-gutter-xs font-body text-body-sm text-dark-on-surface-variant">
+      <a href="#privacy">Политика обработки персональных данных</a>
+      <a href="#consent">Согласие на обработку данных</a>
+      <a href="#payment-cancel">Условия оплаты и отмены</a>
+      <span class="pt-1">White Transfer • [год и правообладатель после подтверждения]</span>
+    </div>
+  </footer>
+
+  <!-- ПЛАВАЮЩАЯ КНОПКА СВЯЗИ 56x56 PX -->
+  <button type="button" aria-label="Связаться с White Transfer" title="Связаться" class="fixed bottom-4 right-4 z-40 w-14 h-14 rounded-full bg-accent text-on-accent border border-primary/20 shadow-lg inline-flex items-center justify-center">
+    <span class="material-symbols-outlined text-[24px]" aria-hidden="true">chat_bubble_outline</span>
+  </button>
 
 
-<script type="module" src="../assets/screen.mjs" data-screen="route-mobile-light"></script></body></html>
+
+<script type="module" src="../assets/screen.mjs?v=3" data-screen="route-mobile-light"></script></body></html>

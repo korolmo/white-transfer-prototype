@@ -1,8 +1,8 @@
 {
   "name": "white-transfer-prototype",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
-  "description": "White Transfer Stitch v2 interactive static demonstration, prepared for WordPress.",
+  "description": "White Transfer Stitch v3 demonstration with concept-01 branding and complete themes.",
   "engines": {
     "node": ">=20"
   },

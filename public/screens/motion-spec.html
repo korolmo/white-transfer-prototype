@@ -2,22 +2,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>White Transfer — Спецификация анимаций и CSS-токенов WordPress</title>
-  <link rel="stylesheet" href="../assets/stitch.css">
+  <link rel="stylesheet" href="../assets/stitch.css?v=3">
   
-  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Mulish:wght@400;500;600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
   <style>
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
   </style>
-<meta name="robots" content="noindex,nofollow"><link rel="icon" href="../assets/brand/favicon.svg"><link rel="stylesheet" href="../assets/interactions.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@700&amp;display=swap"></head>
+<meta name="robots" content="noindex,nofollow"><link rel="icon" href="../assets/brand/favicon.svg?v=concept-01"><link rel="stylesheet" href="../assets/interactions.css?v=3"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@700&amp;display=swap"></head>
 <body class="bg-surface text-on-surface font-body p-gutter-xl">
   <div class="max-w-[1220px] mx-auto flex flex-col gap-gutter-xl">
     <header class="border-b border-outline-variant pb-gutter-lg flex flex-wrap items-end justify-between gap-gutter-md">
-      <div>
-        <span class="font-label text-label-sm text-on-surface-variant uppercase">White Transfer • Версия 2</span>
-        <h1 class="font-headline text-headline-lg mt-1">Спецификация переходов, тем и CSS-переменных WordPress</h1>
+      <div class="flex items-center gap-gutter-md">
+        <img data-brand-logo="concept-01" src="../assets/brand/logo-on-light.svg?v=concept-01" width="36" height="36" alt="" aria-hidden="true">
+        <div>
+          <span class="font-label text-label-sm text-on-surface-variant uppercase"><span class="font-brand font-bold">White Transfer</span> • Версия 3</span>
+          <h1 class="font-headline text-headline-lg mt-1">Спецификация переходов, тем и CSS-переменных WordPress</h1>
+        </div>
       </div>
       <span class="font-body text-body-sm text-on-surface-variant">Сдержанный ритм • Поддержка prefers-reduced-motion</span>
     </header>
@@ -39,12 +41,12 @@
         <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
           <span class="font-mono text-label-sm text-on-surface-variant">surface-enter</span>
           <div class="font-title text-title-md">240ms cubic-bezier(0.2, 0, 0, 1)</div>
-          <p class="font-body text-body-sm text-on-surface-variant">Открытие мобильного меню и раскрытие ответов в частых вопросах.</p>
+          <p class="font-body text-body-sm text-on-surface-variant">Открытие мобильного меню, шторки связи и модальных окон.</p>
         </div>
         <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
           <span class="font-mono text-label-sm text-on-surface-variant">theme-switch</span>
           <div class="font-title text-title-md">180ms ease-out</div>
-          <p class="font-body text-body-sm text-on-surface-variant">Переключение между светлой и тёмной схемой на уровне корневого класса.</p>
+          <p class="font-body text-body-sm text-on-surface-variant">Переключение между светлой, тёмной и системной схемой.</p>
         </div>
       </div>
 
@@ -52,13 +54,68 @@
         <div class="font-body text-body-sm text-on-surface">
           <strong>Доступность:</strong> при <code class="font-mono text-label-sm px-1.5 py-0.5 bg-surface-container rounded-sm border border-outline-variant">prefers-reduced-motion: reduce</code> длительность всех переходов сбрасывается до <code class="font-mono text-label-sm">0.01ms</code>.
         </div>
-        <span class="font-label text-label-sm text-on-surface-variant">Без автокаруселей и фоновых анимаций</span>
+        <span class="font-label text-label-sm text-on-surface-variant">Без автокаруселей, пульсации и фоновых анимаций</span>
       </div>
     </section>
 
-    <!-- 2. ПАЛИТРА ДВУХ СХЕМ -->
+    <!-- 2. ТАБЛИЦА ПЕРЕХОДОВ: ЭЛЕМЕНТ УПРАВЛЕНИЯ → ЦЕЛЕВОЕ СОСТОЯНИЕ -->
     <section class="flex flex-col gap-gutter-md">
-      <h2 class="font-headline text-headline-md">2. Цветовые токены (Светлая и Тёмная схемы)</h2>
+      <h2 class="font-headline text-headline-md">2. Таблица переходов для разработки (клик → целевое состояние)</h2>
+      <div class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-surface-container-low border-b border-outline-variant font-label text-label-sm text-on-surface-variant uppercase">
+              <th class="py-3 px-4">Элемент управления</th>
+              <th class="py-3 px-4">Триггер / Состояние</th>
+              <th class="py-3 px-4">Целевой экран / Панель</th>
+              <th class="py-3 px-4">Переход</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant font-body text-body-sm">
+            <tr>
+              <td class="py-3 px-4 font-title text-title-md">Кнопка «Оформление» (ПК шапка)</td>
+              <td class="py-3 px-4 text-on-surface-variant">Клик / Enter</td>
+              <td class="py-3 px-4">Поповер «Как на устройстве / Светлая / Тёмная» (OverlaysAndModals)</td>
+              <td class="py-3 px-4 font-mono text-label-sm">180ms / 200ms</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-title text-title-md">Кнопка меню 44×44 (Моб. шапка)</td>
+              <td class="py-3 px-4 text-on-surface-variant">Тап</td>
+              <td class="py-3 px-4">Экран мобильного меню с 3-позиционным переключателем темы</td>
+              <td class="py-3 px-4 font-mono text-label-sm">240ms surface-enter</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-title text-title-md">Плавающая кнопка 56×56 (правый нижний угол)</td>
+              <td class="py-3 px-4 text-on-surface-variant">Тап / Клик</td>
+              <td class="py-3 px-4">Шторка (моб.) / Поповер (ПК) «Как вам удобнее связаться?» (скрывается при открытой клавиатуре)</td>
+              <td class="py-3 px-4 font-mono text-label-sm">220ms surface-enter</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-title text-title-md">Поля «Откуда» / «Куда»</td>
+              <td class="py-3 px-4 text-on-surface-variant">Фокус / Ввод</td>
+              <td class="py-3 px-4">Поиск географии с одноимёнными пунктами и ручным вводом</td>
+              <td class="py-3 px-4 font-mono text-label-sm">150ms state-change</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-title text-title-md">Кнопка «Узнать стоимость» (Шаг 1)</td>
+              <td class="py-3 px-4 text-on-surface-variant">Отправка Шага 1</td>
+              <td class="py-3 px-4">Шаг 2 (Телефон / Telegram) с сохранением маршрута → «Запрос принят»</td>
+              <td class="py-3 px-4 font-mono text-label-sm">200ms step-transition</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-title text-title-md">«Что согласуем до поездки» / «Все вопросы» / «Читать полностью»</td>
+              <td class="py-3 px-4 text-on-surface-variant">Клик / Тап</td>
+              <td class="py-3 px-4">Раскрытая панель условий, модалка FAQ (3 группы), полный отзыв + источник</td>
+              <td class="py-3 px-4 font-mono text-label-sm">220ms surface-enter</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. ПАЛИТРА ДВУХ СХЕМ -->
+    <section class="flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-md">3. Цветовые токены (Светлая и Тёмная схемы)</h2>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
         <!-- Светлая -->
         <div class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
@@ -84,11 +141,12 @@
       </div>
     </section>
 
-    <!-- 3. ТИПОГРАФИКА И CSS-ПЕРЕМЕННЫЕ ДЛЯ WORDPRESS -->
+    <!-- 4. ТИПОГРАФИКА И CSS-ПЕРЕМЕННЫЕ ДЛЯ WORDPRESS -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
       <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
-        <h2 class="font-title text-title-lg">Шкала типографики (Mulish)</h2>
+        <h2 class="font-title text-title-lg">Шкала типографики (Instrument Sans + Mulish)</h2>
         <div class="divide-y divide-outline-variant font-body text-body-sm">
+          <div class="py-2 flex justify-between"><span>Брендовое написание (Instrument Sans)</span><span class="font-mono">font-brand</span></div>
           <div class="py-2 flex justify-between"><span>display-lg (ПК / телефон)</span><span class="font-mono">48px / 32px</span></div>
           <div class="py-2 flex justify-between"><span>headline-lg (ПК / телефон)</span><span class="font-mono">34px / 26px</span></div>
           <div class="py-2 flex justify-between"><span>title-lg / title-md</span><span class="font-mono">20px / 17px</span></div>
@@ -111,4 +169,4 @@
   </div>
 
 
-<script type="module" src="../assets/screen.mjs" data-screen="motion-spec"></script></body></html>
+<script type="module" src="../assets/screen.mjs?v=3" data-screen="motion-spec"></script></body></html>

@@ -62,14 +62,43 @@ test('offline submission keeps the phone and presents retry instead of acceptanc
   assert.doesNotMatch(dialog.textContent,/Запрос принят/);
  }finally{x.dom.window.close()}
 });
-test('route card pre-fills the intended direction, swap exchanges cities, theme request carries the draft',async()=>{
+test('route card pre-fills the intended direction, swap exchanges cities, menu carries the draft',async()=>{
  const x=await setup();
  try{
   x.d.querySelector('a[href="#route-donetsk"]').click();
   const navigation=x.messages.find(m=>m.type==='navigate');assert.equal(navigation.page,'route');assert.equal(navigation.trip.to,'Донецк');
   x.d.querySelector('[aria-label="Поменять пункты местами"]').click();
   assert.equal(x.d.querySelector('[aria-label="Откуда"]').value,'Донецк');
-  x.d.querySelector('[aria-label="Переключить тему"]').click();
-  const theme=x.messages.find(m=>m.type==='theme');assert.equal(theme.theme,'dark');assert.equal(theme.trip.from,'Донецк');
+  x.d.querySelector('[aria-label="Открыть меню"]').click();
+  const menu=x.messages.find(m=>m.type==='navigate'&&m.page==='menu');assert.equal(menu.trip.from,'Донецк');
+ }finally{x.dom.window.close()}
+});
+test('desktop appearance, floating contact and review/document actions are functional',async()=>{
+ const x=await setup({key:'home-desktop-light'});
+ try{
+  x.fillTrip();x.d.querySelector('[aria-label="Оформление"]').click();await wait(30);
+  let dialog=x.d.querySelector('dialog');assert.equal(dialog.open,true);
+  x.clickText(dialog,'Тёмная');assert.equal(x.messages.find(m=>m.type==='theme').theme,'dark');
+  x.d.querySelector('[aria-label="Связаться с White Transfer"]').click();await wait(30);
+  assert.match(dialog.textContent,/Позвонить диспетчеру/);assert.match(dialog.textContent,/Написать в Telegram/);
+  dialog.querySelector('[aria-label="Закрыть"]').click();assert.equal(dialog.open,false);
+  x.clickText(x.d.querySelector('#reviews article'),'Читать полностью');await wait(30);
+  assert.match(dialog.textContent,/Анна К\./);assert.match(dialog.textContent,/два чемодана/);
+  assert.match(dialog.textContent,/Пример отзыва/);dialog.close();
+  x.d.querySelector('a[href="#privacy"]').click();await wait(30);
+  assert.match(dialog.textContent,/Политика обработки персональных данных/);assert.match(dialog.textContent,/Демонстрационные шаблоны/);dialog.close();
+  x.clickText(x.d.querySelector('#faq'),'Все вопросы');await wait(30);
+  assert.match(dialog.textContent,/Частые вопросы по группам/);
+ }finally{x.dom.window.close()}
+});
+test('context restores form step, contact, passenger count and expanded questions after a theme/viewport change',async()=>{
+ const x=await setup({key:'home-mobile-dark'});
+ try{
+  const parent=x.w.parent;
+  x.w.dispatchEvent(new x.w.MessageEvent('message',{source:parent,origin:x.w.location.origin,data:{whiteTransfer:true,type:'context',page:'home',theme:'dark',preference:'dark',trip:{from:'Ростов',to:'Луганск',soon:true,passengers:'3'},contact:{method:'telegram',phone:'',telegram:'@clientdemo'},view:{details:[2],overlay:{kind:'form',args:{method:'telegram'}}}}}));
+  await wait(30);
+  assert.equal(x.d.querySelector('[aria-label="Число пассажиров"]').selectedIndex,2);
+  assert.equal(x.d.querySelectorAll('details')[2].open,true);
+  const dialog=x.d.querySelector('dialog');assert.equal(dialog.open,true);assert.equal(dialog.querySelector('[data-contact]').value,'@clientdemo');assert.match(dialog.textContent,/Ростов → Луганск/);
  }finally{x.dom.window.close()}
 });
