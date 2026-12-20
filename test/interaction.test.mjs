@@ -77,10 +77,9 @@ test('route card pre-fills the intended direction, swap exchanges cities, menu c
 test('desktop appearance, floating contact and review/document actions are functional',async()=>{
  const x=await setup({key:'home-desktop-light'});
  try{
-  x.fillTrip();x.d.querySelector('[aria-label="Оформление"]').click();await wait(30);
-  let dialog=x.d.querySelector('dialog');assert.equal(dialog.open,true);
-  x.clickText(dialog,'Тёмная');assert.equal(x.messages.find(m=>m.type==='theme').theme,'dark');
+  x.fillTrip();x.clickText(x.d.querySelector("header"),"Тёмная");assert.equal(x.messages.find(m=>m.type==='theme').theme,'dark');
   x.d.querySelector('[aria-label="Связаться с White Transfer"]').click();await wait(30);
+  const dialog=x.d.querySelector("dialog");assert.equal(dialog.open,true);
   assert.match(dialog.textContent,/Позвонить диспетчеру/);assert.match(dialog.textContent,/Написать в Telegram/);
   dialog.querySelector('[aria-label="Закрыть"]').click();assert.equal(dialog.open,false);
   x.clickText(x.d.querySelector('#reviews article'),'Читать полностью');await wait(30);
@@ -137,4 +136,63 @@ test('context restores form step, contact, passenger count and expanded question
   assert.equal(x.d.querySelectorAll('details')[2].open,true);
   const dialog=x.d.querySelector('dialog');assert.equal(dialog.open,true);assert.equal(dialog.querySelector('[data-contact]').value,'@clientdemo');assert.match(dialog.textContent,/Ростов → Луганск/);
  }finally{x.dom.window.close()}
+});
+test('new contact dialog survives a cancelled submission',async()=>{
+ const x=await setup();
+ try{
+  x.fillTrip();await x.next();
+  const panel=x.d.querySelector('dialog');
+  x.input(panel.querySelector('[data-contact]'),'+7 (000) 000-00-00');x.clickText(panel,'Узнать стоимость');
+  await wait(5);panel.close();x.d.querySelector('[aria-label="Связаться с White Transfer"]').click();
+  await wait(710);
+  assert.match(panel.textContent,/Позвонить диспетчеру/);
+  assert.doesNotMatch(panel.textContent,/Запрос принят/);
+ }finally{x.w.close()}
+});
+test('editing a corrected field clears its stale error and association',async()=>{
+ const x=await setup();
+ try{
+  await x.next();const field=x.d.querySelector('[aria-invalid=true]');assert.ok(field);
+  x.input(field,'Тула');
+  assert.equal(field.hasAttribute('aria-invalid'),false);assert.equal(field.hasAttribute('aria-describedby'),false);
+  assert.equal(x.d.querySelector('[data-field-error]'),null);
+ }finally{x.w.close()}
+});
+test('no physical contact actions or editorial markers in published screens and dialogs',async()=>{
+ const {readdir}=await import('node:fs/promises');
+ const files=(await readdir('public/screens')).map(k=>'public/screens/'+k).concat('public/assets/components.json');
+ const markers=/tel:\+|Устройство|Как на устройстве|Оформление|для замены|\[[а-яё]+[^\]]*\]/i;
+ for(const file of files)assert.equal(markers.exec(await readFile(file,'utf8'))?.[0],undefined,file);
+});
+test('valid calendar dates only, including leap years',async()=>{
+ const {validateTrip}=await import('../public/assets/model.mjs');
+ const check=date=>validateTrip({from:'Тула',to:'Орёл',date},{today:'2026-01-01'});
+ assert.equal(check('2027-02-29')?.field,'date');assert.equal(check('2028-02-29'),null);
+});
+test('contact options survive switching both ways and retained values stay private',async()=>{
+ const x=await setup({key:'home-mobile-dark'});
+ try{
+  x.fillTrip();await x.next();
+  const panel=x.d.querySelector('dialog');
+  x.input(panel.querySelector('[data-contact]'),'+7 (000) 000-00-00');
+  x.input(panel.querySelector('[data-optional=comment]'),'Большой чемодан');
+  x.clickText(panel,'Написать в Telegram');await wait(30);
+  x.input(panel.querySelector('[data-contact]'),'@clientdemo');
+  x.clickText(panel,'Позвонить мне');await wait(30);
+  assert.equal(panel.querySelector('[data-contact]').value,'+7 (000) 000-00-00');
+  assert.equal(panel.querySelector('[data-optional=comment]').value,'Большой чемодан');
+  assert.equal(x.requests.length,1);assert.equal(x.w.localStorage.length,0);
+ }finally{x.w.close()}
+});
+test('buttons for every secondary route populate the cities shown on the card',async()=>{
+ const x=await setup();
+ try{
+  for(const [key,from,to] of [['lugansk','Ростов-на-Дону','Луганск'],['mariupol','Ростов-на-Дону','Мариуполь'],['taganrog','Таганрог','Донецк']]){
+   const card=x.d.querySelector('a[href="#route-'+key+'"]');
+   assert.ok(card.textContent.includes(from)&&card.textContent.includes(to));
+   card.click();
+   assert.equal(x.d.querySelector('[aria-label="Откуда"]').value,from);
+   assert.equal(x.d.querySelector('[aria-label="Куда"]').value,to);
+  }
+ }finally{x.w.close()}
 });

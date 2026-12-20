@@ -11,13 +11,21 @@
     "dev": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
     "test": "node --test",
+    "test:ui": "playwright test",
     "check": "npm test && npm run build"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@fontsource-variable/mulish": "5.3.1",
+    "@fontsource/instrument-sans": "5.3.1",
+    "@jsquash/webp": "1.5.0",
+    "@material-symbols/svg-400": "0.51.0",
+    "@playwright/test": "1.66.1",
     "@tailwindcss/container-queries": "0.1.1",
     "@tailwindcss/forms": "0.5.10",
     "jsdom": "26.0.0",
-    "tailwindcss": "3.4.17",
-    "postcss": "8.5.35"
+    "pngjs": "7.0.0",
+    "postcss": "8.5.35",
+    "tailwindcss": "3.4.17"
   }
 }

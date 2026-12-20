@@ -7,3 +7,27 @@ test('reduced motion and data saving skip observation and animation entirely',()
   assert.equal(typeof setupMotion(win),'function');
  }
 });
+test('only visible cards animate, stopping motion cancels active animations',()=>{
+ const changes=new EventTarget();
+ const observed=new Set(),calls=[],cancelled=[];
+ let report;
+ const cards=['route','review'].map(name=>({
+  animate(){calls.push(name);return {finished:Promise.resolve(),cancel(){cancelled.push(name)}}}
+ }));
+ const host=new EventTarget();
+ Object.assign(host,{
+  navigator:{},matchMedia:()=>changes,document:{querySelectorAll:()=>cards},Element:class{animate(){}},
+  IntersectionObserver:class{
+   constructor(callback){report=callback}
+   observe(node){observed.add(node)}
+   unobserve(node){observed.delete(node)}
+   disconnect(){observed.clear()}
+  }
+ });
+ setupMotion(host);
+ report([{target:cards[0],isIntersecting:true},{target:cards[1],isIntersecting:false}]);
+ assert.deepEqual(calls,['route']);
+ assert.deepEqual([...observed],[cards[1]]);
+ changes.matches=true;changes.dispatchEvent(new Event('change'));
+ assert.deepEqual(cancelled,['route']);assert.equal(observed.size,0);
+});

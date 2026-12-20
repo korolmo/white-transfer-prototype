@@ -14,7 +14,7 @@ export function validateTrip(trip,{hasDate=true,today}={}){
  if(hasDate&&!trip.soon&&!trip.date)return {field:'date',message:'Выберите дату или ближайший выезд'};
  if(hasDate&&!trip.soon&&trip.date){
   today??=localDateISO();
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(trip.date)||Number.isNaN(Date.parse(trip.date))||trip.date<today)return {field:'date',message:'Выберите сегодняшнюю или будущую дату'};
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(trip.date)||Number.isNaN(Date.parse(trip.date))||new Date(trip.date).toISOString().slice(0,10)!==trip.date||trip.date<today)return {field:'date',message:'Выберите сегодняшнюю или будущую дату'};
  }
  return null;
 }
@@ -25,5 +25,5 @@ export function validContact(method,value){
 }
 export function tripSummary(trip){
  const date=trip.date?trip.date.split('-').reverse().join('.'):'';
- return `${trip.soon?'Ближайший выезд'+(date?', '+date:''):date||'Дата уточняется'} • ${trip.passengers||'1'} пасс.`;
+ return `${trip.soon?'Ближайший выезд'+(date?', '+date:''):date||'Дата уточняется'} • ${trip.passengers==='5'?'5+':trip.passengers||'1'} пасс.`;
 }

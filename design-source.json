@@ -2,7 +2,7 @@
   "project": "9203023911380910135",
   "version": 3,
   "breakpoint": 767,
-  "revision": 4,
+  "revision": 5,
   "method": "Stitch v3 with approved concept-01 branding, UX/copy refinements and interaction layer",
   "branding": {
     "concept": "01",
@@ -13,120 +13,120 @@
       "title": "Главная — Компьютер (1440 px)",
       "source": "design/stitch-v3/stitch_white_transfer_visual_identity_concept/1440_px/code.html",
       "sha256": "f795f78ec1c90edd1e2caad74b37a45d9deb98929ffd8a19229285a891614679",
-      "publishedSha256": "115f95571c9dc328ddc2b19e8b7c989dc3dc6b2405d16a77754297e1378becf7",
-      "publishedBytes": 52260
+      "publishedSha256": "7b943f9af6e0e071f55f82289b6021ba17ec17126cb52ba2bb9d1bc5658cdfe1",
+      "publishedBytes": 56092
     },
     "home-mobile-light": {
       "title": "Главная — Телефон (390 px)",
       "source": "design/stitch-v3/stitch_white_transfer_visual_identity_concept/390_px/code.html",
       "sha256": "b3873a06de7bac516b8dd3536422ea488e7cb6a2df088e6b0e485c62670bb727",
-      "publishedSha256": "daa14e2bbf509c340991dcaff24de3e3879c65f9fadb53b68fa6cc44b45d8204",
-      "publishedBytes": 36303
+      "publishedSha256": "94b409491e04e15fe16237809da93179c2f2d6c47b5ae41092d9ec1e29ae5b53",
+      "publishedBytes": 39272
     },
     "home-desktop-dark": {
       "title": "Главная — Компьютер (Тёмная схема)",
       "source": "design/stitch-v3/stitch_white_transfer_visual_identity_concept/_7/code.html",
       "sha256": "f68efefb102ae5eebb16bc823b65a02709ae6d29faf1813a0faedf5caccd9398",
-      "publishedSha256": "da965ee4a7ba3719b37a64ba69cef7c6151e2e94216e1982b81677903f99c21b",
-      "publishedBytes": 52488
+      "publishedSha256": "5018f639753aee14176ba2c9ecd6f5432bd7af1586bdfee3465c074f2aa3dc9b",
+      "publishedBytes": 56321
     },
     "home-mobile-dark": {
       "title": "Главная — Телефон (Тёмная схема)",
       "source": "design/stitch-v3/stitch_white_transfer_visual_identity_concept/_8/code.html",
       "sha256": "61ee6ae21beadf34d4cce69e830063e3953f16225f85d085a1dd7fc3c23ca4a6",
-      "publishedSha256": "4fc21d4177848174b9bbf4db6436634927fde69129247ff294b3e973ed70b2f8",
-      "publishedBytes": 36430
+      "publishedSha256": "1d12bad859add1a5cd4392776ebf801003a2e5523e430d72310890a6b527affe",
+      "publishedBytes": 39399
     },
     "route-desktop-light": {
       "title": "Направление Ростов-на-Дону ↔ Донецк (ПК)",
       "source": "design/stitch-v3/stitch_white_transfer_visual_identity_concept/_4/code.html",
       "sha256": "2569577c81552a006f579a1fc632a913739e23e2965cc5723de2fe1aec30991a",
-      "publishedSha256": "508601c5447190ab904decf587beea3197611e432bd8a435ac543e937bb7cb2d",
-      "publishedBytes": 29087
+      "publishedSha256": "9188212bc80175075cce08eaf2e9cbf61f9b4ce6a5be5494aff3db64b955226e",
+      "publishedBytes": 29925
     },
     "route-mobile-light": {
       "title": "Направление Ростов-на-Дону ↔ Донецк (Телефон)",
       "source": "design/stitch-v3/stitch_white_transfer_visual_identity_concept/_5/code.html",
       "sha256": "a7f00eb633c90f8d239f529085c1fa2b3958d2545ee37b88d94893fcc04eb4c0",
-      "publishedSha256": "377be24a86011abdfae328c089e34aceb97c31dc2ce5c3215928c37c6cca18e9",
-      "publishedBytes": 22297
+      "publishedSha256": "c740d7fce716f67758ce0cb2826915690edceea88892314f80a7bdf10272c695",
+      "publishedBytes": 22520
     },
     "route-desktop-dark": {
       "title": "Направление Ростов-на-Дону ↔ Донецк (Тёмная схема, ПК)",
       "source": "design/stitch-v3/stitch_white_transfer_visual_identity_concept/_9/code.html",
       "sha256": "3d4c60eb63b5679c1bb16645cb3d89897c74c42f7150532cf84bcf92e8a553c2",
-      "publishedSha256": "424a5de0052add5943bd9fd53ad48015f68afa107b513f841c6532912d83e72c",
-      "publishedBytes": 29301
+      "publishedSha256": "61877b73be9ecb6ea8382d8de793b4106d81cdbaaf905d9da681d321e60cad29",
+      "publishedBytes": 30140
     },
     "route-mobile-dark": {
       "title": "Направление Ростов-на-Дону ↔ Донецк (Тёмная схема, Телефон)",
       "source": "design/stitch-v3/stitch_white_transfer_visual_identity_concept/_10/code.html",
       "sha256": "a61ac74e49c390f93195225adc35232f35579d11f13b7b7a141bd00e559acf7c",
-      "publishedSha256": "2b6cab5f0ba21d5ffb62d75ad1c1233973fa6ae8f45ca009498e364b78afe5e6",
-      "publishedBytes": 22424
+      "publishedSha256": "c437a92f1faff989d98cecc909d2d0251c9ce9a13ae1a9e5f07060ea860d4c02",
+      "publishedBytes": 22647
     },
     "menu-light": {
       "title": "Мобильное меню",
       "source": "design/stitch-v3/stitch_white_transfer_visual_identity_concept/_6/code.html",
       "sha256": "cb945316ee03f39fb84605f78ea6f6d861b699410135ce1f52abbde9b112ff61",
-      "publishedSha256": "991b27bb141ad628bc28c966194d7a18bc63724bd44fcef75c147454e1360e26",
-      "publishedBytes": 7345
+      "publishedSha256": "a24fdf7b029b8782e50cc53d203abb2bc843e580e66ccb6e1995d060d96e6c7f",
+      "publishedBytes": 8521
     },
     "menu-dark": {
       "title": "Мобильное меню (Тёмная схема)",
       "source": "design/stitch-v3/stitch_white_transfer_visual_identity_concept/_11/code.html",
       "sha256": "aa151709ac9c850c852a805c0534cc3d592de062cbf449901b6d70f052ff429a",
-      "publishedSha256": "b7ea8d7bf95c0a2e11c562e255227c6cdb7a7348c8f5b92cae5427d152998886",
-      "publishedBytes": 7581
+      "publishedSha256": "801973b9fd799ee9ea7ae9b95a376fd592cc1c0651b1544779b022de81240a9a",
+      "publishedBytes": 8732
     },
     "form-states": {
       "title": "Двухшаговая форма и состояния",
       "source": "design/stitch-v3/stitch_white_transfer_visual_identity_concept/_1/code.html",
       "sha256": "cda3e7df7f0b6ba5c460c41c21cf4750fbb9472659c434b9d0fa88cecae52bf4",
-      "publishedSha256": "3f651735e535d79afa597482c9af3389dfa97b92e42ef101dc96e8a18d0b7903",
-      "publishedBytes": 17232
+      "publishedSha256": "ca8b798836a709db6adec8b914f44f5706cf4ad60d76a27faa67fd79b998f773",
+      "publishedBytes": 19811
     },
     "request-states": {
       "title": "Запрос принят и ошибки",
       "source": "design/stitch-v3/stitch_white_transfer_visual_identity_concept/_2/code.html",
       "sha256": "d827cd0a1ce96a6d7f84dabe2a783f29e1a909196464c7e7fc6fdbfeb97088f5",
-      "publishedSha256": "90ac584ff953637d7bf4ddad80a73de4ebe20eb41fc387801029c134d51b9c9a",
-      "publishedBytes": 8268
+      "publishedSha256": "3969f199e7fe5c3183240849061eb616cff24b9a614bdea46a1cd628dfc12cc1",
+      "publishedBytes": 8981
     },
     "geography": {
       "title": "Поиск географии",
       "source": "design/stitch-v3/stitch_white_transfer_visual_identity_concept/_3/code.html",
       "sha256": "bf2d9a2824475c326177acaa11f4a990657acefa1e7b9e7fae1554fbd24aee09",
-      "publishedSha256": "da79ffcde8cdfd854050ba299d0faa596e8ebf71b64f8150d7cba340eefd34b8",
-      "publishedBytes": 6904
+      "publishedSha256": "9b0a92f194ceb244c4dbccce83d090e94f3cabc669fb45f6addcafda14d4532c",
+      "publishedBytes": 7916
     },
     "motion-spec": {
       "title": "Спецификация движения и адаптации (WordPress)",
       "source": "design/stitch-v3/stitch_white_transfer_visual_identity_concept/wordpress/code.html",
       "sha256": "66b87bed666b8657673e4d43a7dc937bab3140e5d804b2066eef9833f48281d3",
-      "publishedSha256": "b1e7ad824e8beb8d667404e5d398999ba5e46cbc822b7667f47eca7ceda845c4",
-      "publishedBytes": 14189
+      "publishedSha256": "be9119ba88735dcbaa59fa0ca889f641f06cef1dbce73fcfe969d8930b2b979f",
+      "publishedBytes": 13802
     },
     "overlay-states": {
       "title": "Панели условий, отзывов, FAQ и документов",
       "source": "design/stitch-v3/stitch_white_transfer_visual_identity_concept/faq/code.html",
       "sha256": "f028c712616b9d3960aadb3669f2ddd9f1c72fbaa39f9f857aabcd502f60a4d5",
-      "publishedSha256": "44524367fc0b409781ff8126be5ed1a19e07e90c3404575fd20d137f68c05308",
-      "publishedBytes": 19665
+      "publishedSha256": "685b4169199f689683ad5b5a0f6591944dc42821816e32ee0f272dcd325c0d9a",
+      "publishedBytes": 22760
     },
     "mobile-contact-states": {
       "title": "Плавающая связь и клавиатура (Телефон)",
       "source": "design/stitch-v3/stitch_white_transfer_visual_identity_concept/_12/code.html",
       "sha256": "4bcf8050463edaa129c20a8e7458d0cc873f6674e64a40344687251c442aa18d",
-      "publishedSha256": "ef9269c6e619100795a1ab50bfcd6ac581842e92b9884737332a76ed0f28fd70",
-      "publishedBytes": 10966
+      "publishedSha256": "90704b6683964ade9ecd8a72321e1acd5d616692b12dab8b81fd6d39b3731480",
+      "publishedBytes": 12483
     },
     "mobile-first-screen": {
       "title": "Главная — Телефон первый экран (390×844)",
       "source": "design/stitch-v3/stitch_white_transfer_visual_identity_concept/390_844/code.html",
       "sha256": "e9d7ea88bf22962c20eba64d296eb3499f8ae20ec5d0ad672df89292a50a646b",
-      "publishedSha256": "107009835bfcc8ea862a4645a7756b13a8bdefa2b6375d4d24734af327c3bfd1",
-      "publishedBytes": 6644
+      "publishedSha256": "5e2bb950d645dc6191fe44f776b57b508c6e70983132818aa18152a1ee5d7f40",
+      "publishedBytes": 6688
     }
   }
 }

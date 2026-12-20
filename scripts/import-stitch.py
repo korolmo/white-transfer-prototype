@@ -2,6 +2,8 @@
 from pathlib import Path
 from lxml import html
 import re, json, hashlib, shutil
+from demo import demo, fonts
+fonts()
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / 'design/stitch-v3/stitch_white_transfer_visual_identity_concept'
@@ -44,7 +46,7 @@ favicon = re.sub(r'(<svg[^>]*>)',r'\1<rect width="64" height="64" rx="12" fill="
 (brand/'favicon.svg').write_text(favicon,encoding='utf-8')
 
 def transform(source, key):
-    source = re.sub(r'<script src="https://cdn.tailwindcss.com[^>]*></script>', '<link rel="stylesheet" href="../assets/stitch.css?v=4">', source)
+    source = re.sub(r'<script src="https://cdn.tailwindcss.com[^>]*></script>', '<link rel="stylesheet" href="../assets/stitch.css?v=5">', source)
     source = re.sub(r'<script id="tailwind-config">.*?</script>', '', source, flags=re.S)
     # Replace the previous brand symbol, preserving dimensions and theme visibility.
     def logo(m):
@@ -57,11 +59,11 @@ def transform(source, key):
         attr = f' class="{classes[1]}"' if classes else ''
         return f'<img data-brand-logo="concept-01" src="../assets/brand/logo-on-{color}.svg?v=concept-01" width="{w}" height="{h}"{attr} alt="" aria-hidden="true">'
     source = re.sub(r'<svg\b.*?</svg>', logo, source, flags=re.S)
-    # Retain exact image bytes. Shared photos are deduplicated by content hash.
+    # Use WebP derivatives keyed by the archived source hash (node scripts/media.mjs).
     for image in (SOURCE/SCREENS[key][0]/'images').glob('*'):
-        dest = PUBLIC/'assets/media'/f'{sha(image.read_bytes())[:16]}{image.suffix}'
+        dest = PUBLIC/'assets/media'/f'{sha(image.read_bytes())[:16]}.webp'
         dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(image, dest)
+        if not dest.exists(): raise FileNotFoundError('Run node scripts/media.mjs first')
         source = source.replace('images/'+image.name, '../assets/media/'+dest.name)
     # Approved copy and navigation refinements, kept outside the archived source.
     for old,new in {
@@ -94,15 +96,15 @@ def transform(source, key):
         photo_index+=1
         return tag[:-1]+attrs+' decoding="async">'
     source=re.sub(r'<img\b[^>]*>',photo,source)
-    additions = '<meta name="robots" content="noindex,nofollow"><link rel="icon" href="../assets/brand/favicon.svg?v=concept-01"><link rel="stylesheet" href="../assets/interactions.css?v=4">'
-    additions += '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@700&amp;display=swap">'
+    additions = '<meta name="robots" content="noindex,nofollow"><link rel="icon" href="../assets/brand/favicon.svg?v=concept-01"><link rel="stylesheet" href="../assets/interactions.css?v=5">'
     source = source.replace('</head>', additions+'</head>')
-    source = source.replace('</body>', f'<script type="module" src="../assets/screen.mjs?v=4" data-screen="{key}"></script></body>')
+    source = source.replace('</body>', f'<script type="module" src="../assets/screen.mjs?v=5" data-screen="{key}"></script></body>')
+    source=demo(source,key)
     return '\n'.join(line.rstrip() for line in source.splitlines())+'\n'
 
 (PUBLIC/'screens').mkdir(exist_ok=True)
 manifest = {'project': '9203023911380910135', 'version': 3, 'breakpoint': 767,
-            'revision':4,'method': 'Stitch v3 with approved concept-01 branding, UX/copy refinements and interaction layer',
+            'revision':5,'method': 'Stitch v3 with approved concept-01 branding, UX/copy refinements and interaction layer',
             'branding': {'concept':'01','node':'node_8158993208272685996'}, 'screens': {}}
 for key, (folder, title) in SCREENS.items():
     original = (SOURCE/folder/'code.html').read_bytes()
@@ -136,7 +138,6 @@ components['telegramDark'] = dark
 overlays = tree('faq').xpath('//body/div/section')
 for index,theme in enumerate(['Light','Dark']):
     pair = overlays[0].xpath('./div')[index].xpath('./div')[0].xpath('./div')
-    components['theme'+theme] = markup(pair[0])
     components['contact'+theme] = markup(pair[1])
 components['conditionsLight'] = markup(overlays[1].xpath('./div')[0])
 components['reviewLight'] = markup(overlays[1].xpath('./div')[1])
@@ -147,12 +148,24 @@ def recolor(markup,dark=True):
     for color in ['surface-container-low','surface-container-high','surface-container','on-surface-variant','on-surface','outline-variant','outline','on-primary','primary','surface']:
         markup = re.sub(r'(?<![\w-])((?:bg|text|border|divide|ring)-)'+color+r'(?=[\s"/])', r'\1dark-'+color, markup)
     return markup
+# Keep optional fields and the result summary available in both themes and channels.
+optional = html.fromstring(components['phoneLight']).xpath('.//input[@placeholder="Багаж, кресло, адрес"]/../..')[0]
+for key in ['phoneDark','telegramLight','telegramDark']:
+    card = html.fromstring(components[key])
+    fragment = recolor(markup(optional)) if key.endswith('Dark') else markup(optional)
+    card.xpath('./button')[-1].addprevious(html.fromstring(fragment))
+    components[key] = markup(card)
+date_row = html.fromstring(components['successLight']).xpath('.//span[text()="Дата и пассажиры"]/..')[0]
+result = html.fromstring(components['successDark'])
+result.xpath('.//span[text()="Способ ответа"]/..')[0].addprevious(html.fromstring(recolor(markup(date_row))))
+components['successDark']=markup(result)
 for name in ['conditions','review','documents']:components[name+'Dark']=recolor(components[name+'Light'])
 components['faqLight']=recolor(components['faqDark'],False)
 components['routeComposer']=(PUBLIC/'assets/route-composer.html').read_text(encoding='utf-8')
+components={k:demo(v,k) for k,v in components.items()}
 (PUBLIC/'assets/components.json').write_text(json.dumps(components,ensure_ascii=False,indent=2),encoding='utf-8')
 (ROOT/'design-source.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 (PUBLIC/'assets/screens.json').write_text(json.dumps(manifest['screens'],ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 shutil.copyfile(SOURCE/'white_transfer_2.md', ROOT/'docs/stitch-design-system.md')
-shutil.copyfile(SOURCE/'white_transfer_2.md', PUBLIC/'assets/design-system.md')
+(PUBLIC/'assets/design-system.md').write_text(demo((SOURCE/'white_transfer_2.md').read_text(encoding='utf-8'),'docs').replace('концепции 02 (связь двух точек)','концепции 01 (WT)'),encoding='utf-8')
 print('Imported',len(SCREENS),'screens and',len(components),'components')

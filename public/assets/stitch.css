@@ -765,9 +765,6 @@ select {
 .mt-gutter-xs {
   margin-top: 4px;
 }
-.block {
-  display: block;
-}
 .flex {
   display: flex;
 }
@@ -834,17 +831,11 @@ select {
 .h-px {
   height: 1px;
 }
-.min-h-9 {
-  min-height: 2.25rem;
-}
 .min-h-\[1024px\] {
   min-height: 1024px;
 }
 .min-h-\[300px\] {
   min-height: 300px;
-}
-.min-h-\[40px\] {
-  min-height: 40px;
 }
 .min-h-\[44px\] {
   min-height: 44px;
@@ -1015,11 +1006,6 @@ select {
 .overflow-hidden {
   overflow: hidden;
 }
-.truncate {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
 .text-balance {
   text-wrap: balance;
 }
@@ -1182,9 +1168,6 @@ select {
 .object-cover {
   object-fit: cover;
 }
-.p-1 {
-  padding: 0.25rem;
-}
 .p-gutter-lg {
   padding: 24px;
 }
@@ -1343,9 +1326,6 @@ select {
 }
 .font-title {
   font-family: "Mulish", sans-serif;
-}
-.text-\[15px\] {
-  font-size: 15px;
 }
 .text-\[16px\] {
   font-size: 16px;
@@ -1566,10 +1546,6 @@ select {
 }
 .hover\:bg-accent\/90:hover {
   background-color: rgb(243 216 76 / 0.9);
-}
-.hover\:bg-dark-surface-container-high:hover {
-  --tw-bg-opacity: 1;
-  background-color: rgb(35 43 41 / var(--tw-bg-opacity, 1));
 }
 .hover\:bg-surface-container-low:hover {
   --tw-bg-opacity: 1;

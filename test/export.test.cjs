@@ -27,7 +27,7 @@ test('all 17 current screens use concept 01 and reusable overlay components',()=
   const svg=readFileSync('public/assets/brand/'+name,'utf8');
   assert.match(svg,/M9 19 L16 45 L23\.5 26/);assert.doesNotMatch(svg,/M10 20 C10 14\.477/);
  }
- for(const key of ['themeLight','themeDark','contactLight','contactDark','documentsLight','documentsDark','reviewLight','reviewDark','faqLight','faqDark'])assert.ok(components[key]);
+ for(const key of ['contactLight','contactDark','documentsLight','documentsDark','reviewLight','reviewDark','faqLight','faqDark'])assert.ok(components[key]);
 });
 test('viewport and theme select every real page, rejecting unknown paths',async()=>{
  const {screenName}=await import('../public/assets/model.mjs');
