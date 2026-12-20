@@ -2,15 +2,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>White Transfer — Спецификация анимаций и CSS-токенов WordPress</title>
-  <link rel="stylesheet" href="../assets/stitch.css?v=4">
+  <link rel="stylesheet" href="../assets/stitch.css?v=5">
 
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Mulish:wght@400;500;600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+
   <style>
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
   </style>
-<meta name="robots" content="noindex,nofollow"><link rel="icon" href="../assets/brand/favicon.svg?v=concept-01"><link rel="stylesheet" href="../assets/interactions.css?v=4"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@700&amp;display=swap"></head>
+<meta name="robots" content="noindex,nofollow"><link rel="icon" href="../assets/brand/favicon.svg?v=concept-01"><link rel="stylesheet" href="../assets/interactions.css?v=5"></head>
 <body class="bg-surface text-on-surface font-body p-gutter-xl">
   <div class="max-w-[1220px] mx-auto flex flex-col gap-gutter-xl">
     <header class="border-b border-outline-variant pb-gutter-lg flex flex-wrap items-end justify-between gap-gutter-md">
@@ -46,7 +46,7 @@
         <div class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
           <span class="font-mono text-label-sm text-on-surface-variant">theme-switch</span>
           <div class="font-title text-title-md">180ms ease-out</div>
-          <p class="font-body text-body-sm text-on-surface-variant">Переключение между светлой, тёмной и системной схемой.</p>
+          <p class="font-body text-body-sm text-on-surface-variant">Переключение между светлой и тёмной темой.</p>
         </div>
       </div>
 
@@ -73,15 +73,15 @@
           </thead>
           <tbody class="divide-y divide-outline-variant font-body text-body-sm">
             <tr>
-              <td class="py-3 px-4 font-title text-title-md">Кнопка «Оформление» (ПК шапка)</td>
+              <td class="py-3 px-4 font-title text-title-md">Переключатель темы в шапке</td>
               <td class="py-3 px-4 text-on-surface-variant">Клик / Enter</td>
-              <td class="py-3 px-4">Поповер «Как на устройстве / Светлая / Тёмная» (OverlaysAndModals)</td>
+              <td class="py-3 px-4">Две кнопки с активной темой</td>
               <td class="py-3 px-4 font-mono text-label-sm">180ms / 200ms</td>
             </tr>
             <tr>
               <td class="py-3 px-4 font-title text-title-md">Кнопка меню 44×44 (Моб. шапка)</td>
               <td class="py-3 px-4 text-on-surface-variant">Тап</td>
-              <td class="py-3 px-4">Экран мобильного меню с 3-позиционным переключателем темы</td>
+              <td class="py-3 px-4">Экран мобильного меню с двухпозиционным переключателем темы</td>
               <td class="py-3 px-4 font-mono text-label-sm">240ms surface-enter</td>
             </tr>
             <tr>
@@ -169,4 +169,4 @@
   </div>
 
 
-<script type="module" src="../assets/screen.mjs?v=4" data-screen="motion-spec"></script></body></html>
+<script type="module" src="../assets/screen.mjs?v=5" data-screen="motion-spec"></script></body></html>

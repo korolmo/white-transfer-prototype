@@ -2,10 +2,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>White Transfer — Мобильное меню (Тёмная схема)</title>
-  <link rel="stylesheet" href="../assets/stitch.css?v=4">
+  <link rel="stylesheet" href="../assets/stitch.css?v=5">
 
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Mulish:wght@400;500;600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
@@ -13,7 +13,7 @@
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
   </style>
-<meta name="robots" content="noindex,nofollow"><link rel="icon" href="../assets/brand/favicon.svg?v=concept-01"><link rel="stylesheet" href="../assets/interactions.css?v=4"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@700&amp;display=swap"></head>
+<meta name="robots" content="noindex,nofollow"><link rel="icon" href="../assets/brand/favicon.svg?v=concept-01"><link rel="stylesheet" href="../assets/interactions.css?v=5"></head>
 <body class="bg-dark-surface text-dark-on-surface font-body min-h-[884px] flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
 
   <div>
@@ -24,28 +24,15 @@
         <span class="font-brand font-bold text-title-lg tracking-tight text-dark-on-surface">White Transfer</span>
       </a>
       <button type="button" aria-label="Закрыть меню" class="w-11 h-11 rounded-md bg-dark-surface-container border border-dark-outline-variant inline-flex items-center justify-center text-dark-on-surface">
-        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+        <svg class="material-symbols-outlined text-[22px]" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 -960 960 960"><path d="m249-207-42-42 231-231-231-231 42-42 231 231 231-231 42 42-231 231 231 231-42 42-231-231-231 231Z"/></svg>
       </button>
     </header>
 
-    <!-- Переключатель темы внутри меню (3 режима) -->
+    <!-- Переключатель темы внутри меню (2 режима) -->
     <div class="px-page-margin pt-gutter-md">
       <div class="p-gutter-sm rounded-lg bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-xs">
-        <span class="font-label text-label-sm text-dark-on-surface-variant">Оформление</span>
-        <div role="group" aria-label="Цветовая схема" class="grid grid-cols-3 p-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant gap-1">
-          <button type="button" aria-pressed="false" class="min-h-9 px-1.5 rounded-sm text-dark-on-surface-variant font-label text-label-sm inline-flex items-center justify-center gap-1">
-            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">devices</span>
-            <span class="truncate">Устройство</span>
-          </button>
-          <button type="button" aria-pressed="false" class="min-h-9 px-1.5 rounded-sm text-dark-on-surface-variant font-label text-label-sm inline-flex items-center justify-center gap-1">
-            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">light_mode</span>
-            <span>Светлая</span>
-          </button>
-          <button type="button" aria-pressed="true" class="min-h-9 px-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm inline-flex items-center justify-center gap-1">
-            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">dark_mode</span>
-            <span>Тёмная</span>
-          </button>
-        </div>
+        <span class="font-label text-label-sm text-dark-on-surface-variant">Тема сайта</span>
+        <div role="group" aria-label="Цветовая схема" class="wt-switch"><button type="button" aria-pressed="false" data-theme-choice="light"><svg class="material-symbols-outlined" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 -960 960 960"><path d="M579-381q41-41 41-99t-41-99q-41-41-99-41t-99 41q-41 41-41 99t41 99q41 41 99 41t99-41Zm-240.5 42.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM200-450H40v-60h160v60Zm720 0H760v-60h160v60ZM450-760v-160h60v160h-60Zm0 720v-160h60v160h-60ZM262-658l-100-97 43-44 96 100-39 41Zm494 496-98-100 41-41 99 98-42 43Zm-99-537 98-99 44 42-99 98-43-41ZM162-205l99-98 42 42-98 99-43-43Zm318-275Z"/></svg>Светлая</button><button type="button" aria-pressed="true" data-theme-choice="dark"><svg class="material-symbols-outlined" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 -960 960 960"><path d="M480-120q-150 0-255-105T120-480q0-150 105-255t255-105q8 0 17 .5t23 1.5q-36 32-56 79t-20 99q0 90 63 153t153 63q52 0 99-18.5t79-51.5q1 12 1.5 19.5t.5 14.5q0 150-105 255T480-120Zm0-60q109 0 190-67.5T771-406q-25 11-53.67 16.5Q688.67-384 660-384q-114.69 0-195.34-80.66Q384-545.31 384-660q0-24 5-51.5t18-62.5q-98 27-162.5 109.5T180-480q0 125 87.5 212.5T480-180Zm-4-297Z"/></svg>Тёмная</button></div>
       </div>
     </div>
 
@@ -53,27 +40,27 @@
     <nav aria-label="Мобильная навигация" class="px-page-margin py-gutter-md flex flex-col divide-y divide-dark-outline-variant">
       <a href="#routes" class="min-h-[52px] flex items-center justify-between font-title text-title-lg text-dark-on-surface">
         <span>Направления</span>
-        <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+        <svg class="material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 -960 960 960"><path d="M530-481 332-679l43-43 241 241-241 241-43-43 198-198Z"/></svg>
       </a>
       <a href="#cars" class="min-h-[52px] flex items-center justify-between font-title text-title-lg text-dark-on-surface">
         <span>Автомобили</span>
-        <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+        <svg class="material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 -960 960 960"><path d="M530-481 332-679l43-43 241 241-241 241-43-43 198-198Z"/></svg>
       </a>
       <a href="#conditions" class="min-h-[52px] flex items-center justify-between font-title text-title-lg text-dark-on-surface">
         <span>Условия</span>
-        <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+        <svg class="material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 -960 960 960"><path d="M530-481 332-679l43-43 241 241-241 241-43-43 198-198Z"/></svg>
       </a>
       <a href="#reviews" class="min-h-[52px] flex items-center justify-between font-title text-title-lg text-dark-on-surface">
         <span>Отзывы</span>
-        <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+        <svg class="material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 -960 960 960"><path d="M530-481 332-679l43-43 241 241-241 241-43-43 198-198Z"/></svg>
       </a>
       <a href="#faq" class="min-h-[52px] flex items-center justify-between font-title text-title-lg text-dark-on-surface">
         <span>Вопросы</span>
-        <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+        <svg class="material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 -960 960 960"><path d="M530-481 332-679l43-43 241 241-241 241-43-43 198-198Z"/></svg>
       </a>
       <a href="#documents" class="min-h-[52px] flex items-center justify-between font-title text-title-lg text-dark-on-surface">
         <span>Документы сервиса</span>
-        <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+        <svg class="material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 -960 960 960"><path d="M530-481 332-679l43-43 241 241-241 241-43-43 198-198Z"/></svg>
       </a>
     </nav>
   </div>
@@ -82,18 +69,18 @@
   <div class="px-page-margin py-gutter-lg border-t border-dark-outline-variant bg-dark-surface-container flex flex-col gap-gutter-sm">
     <a href="#" class="w-full min-h-[48px] rounded-md bg-accent text-on-accent font-label text-label-lg inline-flex items-center justify-center">Узнать стоимость</a>
     <div class="grid grid-cols-2 gap-gutter-sm">
-      <a href="tel:+70000000000" class="min-h-[48px] rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-label text-label-md inline-flex items-center justify-center gap-gutter-xs">
-        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+      <a href="#demo-phone" class="min-h-[48px] rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-label text-label-md inline-flex items-center justify-center gap-gutter-xs">
+        <svg class="material-symbols-outlined text-[18px]" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 -960 960 960"><path d="M795-120q-116 0-236.5-56T335-335Q232-438 176-558.5T120-795q0-19.29 12.86-32.14Q145.71-840 165-840h140q14 0 24 10t14 25l26.93 125.64Q372-665 369.5-653.5t-10.73 19.73L259-533q26 44 55 82t64 72q37 38 78 69.5t86 55.5l95-98q10-11 23.15-15 13.15-4 25.85-2l119 26q15 4 25 16.04 10 12.05 10 26.96v135q0 19.29-12.86 32.14Q814.29-120 795-120ZM229-588l81-82-23-110H180q2 42 13.5 88.5T229-588Zm369 363q41 19 89 31t93 14v-107l-103-21-79 83ZM229-588Zm369 363Z"/></svg>
         <span>Позвонить</span>
       </a>
       <a href="#telegram" class="min-h-[48px] rounded-md bg-dark-primary text-dark-on-primary font-label text-label-md inline-flex items-center justify-center gap-gutter-xs">
-        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+        <svg class="material-symbols-outlined text-[18px]" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 -960 960 960"><path d="M120-160v-640l760 320-760 320Zm60-93 544-227-544-230v168l242 62-242 60v167Zm0 0v-457 457Z"/></svg>
         <span>Telegram</span>
       </a>
     </div>
-    <p class="font-body text-body-sm text-dark-on-surface-variant text-center pt-gutter-xs">Контакты и часы ответа: [данные для подстановки]</p>
+    <p class="font-body text-body-sm text-dark-on-surface-variant text-center pt-gutter-xs">Демо · +7 (000) 000-00-00<br>@white_transfer_demo<br>Ежедневно с 09:00 до 20:00 МСК</p>
   </div>
 
 
 
-<script type="module" src="../assets/screen.mjs?v=4" data-screen="menu-dark"></script></body></html>
+<script type="module" src="../assets/screen.mjs?v=5" data-screen="menu-dark"></script></body></html>

@@ -2,26 +2,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>White Transfer — Поиск географии</title>
-  <link rel="stylesheet" href="../assets/stitch.css?v=4">
+  <link rel="stylesheet" href="../assets/stitch.css?v=5">
 
-  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+
+
   <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
-<meta name="robots" content="noindex,nofollow"><link rel="icon" href="../assets/brand/favicon.svg?v=concept-01"><link rel="stylesheet" href="../assets/interactions.css?v=4"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@700&amp;display=swap"></head>
+<meta name="robots" content="noindex,nofollow"><link rel="icon" href="../assets/brand/favicon.svg?v=concept-01"><link rel="stylesheet" href="../assets/interactions.css?v=5"></head>
 <body class="bg-surface text-on-surface font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
 
   <header class="bg-surface border-b border-outline-variant px-page-margin min-h-[60px] flex items-center justify-between">
     <span class="font-headline text-title-md text-on-surface">Поиск населённого пункта</span>
     <button type="button" aria-label="Закрыть поиск" class="w-11 h-11 rounded-md bg-surface-container border border-outline-variant inline-flex items-center justify-center text-on-surface">
-      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+      <svg class="material-symbols-outlined text-[22px]" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 -960 960 960"><path d="m249-207-42-42 231-231-231-231 42-42 231 231 231-231 42 42-231 231 231 231-42 42-231-231-231 231Z"/></svg>
     </button>
   </header>
 
   <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-xl">
     <!-- Пояснение справочника -->
     <div role="alert" class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex items-start gap-gutter-sm">
-      <span class="material-symbols-outlined text-[20px] text-on-surface mt-0.5 shrink-0" aria-hidden="true">info</span>
+      <svg class="material-symbols-outlined text-[20px] text-on-surface mt-0.5 shrink-0" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 -960 960 960"><path d="M453-280h60v-240h-60v240Zm50.5-323.2q9.5-9.2 9.5-22.8 0-14.45-9.48-24.22-9.48-9.78-23.5-9.78t-23.52 9.78Q447-640.45 447-626q0 13.6 9.48 22.8 9.48 9.2 23.5 9.2t23.52-9.2ZM480.27-80q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Z"/></svg>
       <span class="font-body text-body-sm text-on-surface">Наличие пункта в справочнике не означает автоматического подтверждения — возможность поездки уточняет диспетчер.</span>
     </div>
 
@@ -29,7 +29,7 @@
     <section class="flex flex-col gap-gutter-sm">
       <span class="font-label text-label-sm text-on-surface-variant uppercase">Состояние 1: Одноимённые пункты и выбор</span>
       <div class="relative flex items-center">
-        <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-gutter-md pointer-events-none" aria-hidden="true">search</span>
+        <svg class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-gutter-md pointer-events-none" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 -960 960 960"><path d="M796-121 533-384q-30 26-70 40.5T378-329q-108 0-183-75t-75-181q0-106 75-181t182-75q106 0 180.5 75T632-585q0 43-14 83t-42 75l264 262-44 44ZM377-389q81 0 138-57.5T572-585q0-81-57-138.5T377-781q-82 0-139.5 57.5T180-585q0 81 57.5 138.5T377-389Z"/></svg>
         <input type="search" value="Донецк" class="w-full min-h-[48px] pl-11 pr-gutter-md rounded-md bg-surface-container border-2 border-primary text-on-surface font-body text-body-md focus:ring-2 focus:ring-accent focus:outline-none">
       </div>
 
@@ -38,9 +38,9 @@
         <button type="button" class="min-h-[56px] px-gutter-md py-gutter-sm bg-accent-container/60 flex items-center justify-between gap-gutter-sm text-left cursor-pointer">
           <div>
             <div class="font-title text-title-md text-on-surface">Донецк</div>
-            <div class="font-body text-body-sm text-on-surface-variant">Регион: уточняется по справочнику (пример)</div>
+            <div class="font-body text-body-sm text-on-surface-variant">Ростовская область · пример</div>
           </div>
-          <span class="material-symbols-outlined text-[20px] text-on-surface" aria-hidden="true">check</span>
+          <svg class="material-symbols-outlined text-[20px] text-on-surface" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 -960 960 960"><path d="M378-246 154-470l43-43 181 181 384-384 43 43-427 427Z"/></svg>
         </button>
 
         <!-- Одноимённый вариант -->
@@ -58,7 +58,7 @@
     <section class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-outline-variant">
       <span class="font-label text-label-sm text-on-surface-variant uppercase">Состояние 2: Не найдено → ручной ввод</span>
       <div class="relative flex items-center">
-        <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-gutter-md pointer-events-none" aria-hidden="true">search</span>
+        <svg class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-gutter-md pointer-events-none" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 -960 960 960"><path d="M796-121 533-384q-30 26-70 40.5T378-329q-108 0-183-75t-75-181q0-106 75-181t182-75q106 0 180.5 75T632-585q0 43-14 83t-42 75l264 262-44 44ZM377-389q81 0 138-57.5T572-585q0-81-57-138.5T377-781q-82 0-139.5 57.5T180-585q0 81 57.5 138.5T377-389Z"/></svg>
         <input type="search" value="Малое Село" class="w-full min-h-[48px] pl-11 pr-gutter-md rounded-md bg-surface-container border border-outline text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-accent focus:outline-none">
       </div>
 
@@ -82,4 +82,4 @@
 
 
 
-<script type="module" src="../assets/screen.mjs?v=4" data-screen="geography"></script></body></html>
+<script type="module" src="../assets/screen.mjs?v=5" data-screen="geography"></script></body></html>

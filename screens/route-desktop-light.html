@@ -2,10 +2,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>White Transfer — Ростов-на-Дону ↔ Донецк</title>
-  <link rel="stylesheet" href="../assets/stitch.css?v=4">
+  <link rel="stylesheet" href="../assets/stitch.css?v=5">
 
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Mulish:wght@400;500;600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
@@ -13,7 +13,7 @@
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
   </style>
-<meta name="robots" content="noindex,nofollow"><link rel="icon" href="../assets/brand/favicon.svg?v=concept-01"><link rel="stylesheet" href="../assets/interactions.css?v=4"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@700&amp;display=swap"></head>
+<meta name="robots" content="noindex,nofollow"><link rel="icon" href="../assets/brand/favicon.svg?v=concept-01"><link rel="stylesheet" href="../assets/interactions.css?v=5"></head>
 <body class="bg-surface dark:bg-dark-surface text-on-surface dark:text-dark-on-surface font-body min-h-[1024px] flex flex-col transition-colors duration-theme-switch" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
   <!-- ШАПКА ПК -->
@@ -33,10 +33,7 @@
         <a href="#route-faq" class="font-label text-label-md text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface dark:hover:text-dark-on-surface">Вопросы</a>
       </nav>
 
-      <button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Оформление" class="min-h-[44px] px-gutter-md rounded-md bg-surface-container dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant hover:border-primary dark:hover:border-accent inline-flex items-center gap-gutter-xs font-label text-label-md shrink-0">
-        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
-        <span>Оформление</span>
-      </button>
+      <div role="group" aria-label="Цветовая схема" class="wt-switch"><button type="button" aria-pressed="true" data-theme-choice="light"><svg class="material-symbols-outlined" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 -960 960 960"><path d="M579-381q41-41 41-99t-41-99q-41-41-99-41t-99 41q-41 41-41 99t41 99q41 41 99 41t99-41Zm-240.5 42.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM200-450H40v-60h160v60Zm720 0H760v-60h160v60ZM450-760v-160h60v160h-60Zm0 720v-160h60v160h-60ZM262-658l-100-97 43-44 96 100-39 41Zm494 496-98-100 41-41 99 98-42 43Zm-99-537 98-99 44 42-99 98-43-41ZM162-205l99-98 42 42-98 99-43-43Zm318-275Z"/></svg>Светлая</button><button type="button" aria-pressed="false" data-theme-choice="dark"><svg class="material-symbols-outlined" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 -960 960 960"><path d="M480-120q-150 0-255-105T120-480q0-150 105-255t255-105q8 0 17 .5t23 1.5q-36 32-56 79t-20 99q0 90 63 153t153 63q52 0 99-18.5t79-51.5q1 12 1.5 19.5t.5 14.5q0 150-105 255T480-120Zm0-60q109 0 190-67.5T771-406q-25 11-53.67 16.5Q688.67-384 660-384q-114.69 0-195.34-80.66Q384-545.31 384-660q0-24 5-51.5t18-62.5q-98 27-162.5 109.5T180-480q0 125 87.5 212.5T480-180Zm-4-297Z"/></svg>Тёмная</button></div>
     </div>
   </header>
 
@@ -75,7 +72,7 @@
               <input type="text" value="Ростов-на-Дону" class="min-h-[48px] px-gutter-md rounded-md bg-surface dark:bg-dark-surface-container-low border border-outline dark:border-dark-outline text-on-surface dark:text-dark-on-surface font-body text-body-md focus:border-primary dark:focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none">
             </label>
             <button type="button" aria-label="Поменять направление" class="w-11 h-11 mb-0.5 rounded-full bg-surface-container-low dark:bg-dark-surface-container-high border border-outline-variant dark:border-dark-outline-variant hover:border-primary dark:hover:border-accent inline-flex items-center justify-center">
-              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">swap_horiz</span>
+              <svg class="material-symbols-outlined text-[20px]" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 -960 960 960"><path d="M273-160 80-353l193-193 42 42-121 121h316v60H194l121 121-42 42Zm414-254-42-42 121-121H450v-60h316L645-758l42-42 193 193-193 193Z"/></svg>
             </button>
             <label class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-md">Куда</span>
@@ -96,12 +93,7 @@
             </div>
             <label class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-md">Пассажиры</span>
-              <select class="min-h-[48px] px-gutter-md rounded-md bg-surface dark:bg-dark-surface-container-low border border-outline dark:border-dark-outline text-on-surface dark:text-dark-on-surface font-body text-body-md focus:border-primary dark:focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none">
-                <option>1 пассажир</option>
-                <option>2 пассажира</option>
-                <option>3 пассажира</option>
-                <option>4 пассажира</option>
-              </select>
+              <select class="min-h-[48px] px-gutter-md rounded-md bg-surface dark:bg-dark-surface-container-low border border-outline dark:border-dark-outline text-on-surface dark:text-dark-on-surface font-body text-body-md focus:border-primary dark:focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none"><option>1 пассажир</option><option>2 пассажира</option><option>3 пассажира</option><option>4 пассажира</option><option>5 и более</option></select>
             </label>
           </div>
 
@@ -116,7 +108,7 @@
       <div class="max-w-[1280px] mx-auto px-gutter-lg flex flex-col gap-gutter-lg">
         <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
           <h2 class="font-headline text-headline-lg" data-design-text-token="headline-lg">Условия поездки по направлению</h2>
-          <span class="px-gutter-sm py-1 rounded-sm bg-surface-container-low dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Демонстрационные условия — требуют подтверждения</span>
+          <span class="px-gutter-sm py-1 rounded-sm bg-surface-container-low dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Пример условий поездки</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
@@ -140,8 +132,8 @@
 
         <figure class="overflow-hidden rounded-lg border border-outline-variant dark:border-dark-outline-variant bg-surface-container dark:bg-dark-surface-container grid grid-cols-1 md:grid-cols-12 items-center">
           <div class="md:col-span-5 relative h-[200px]">
-            <img src="../assets/media/bd9875df6340c303.png" alt="Седан для междугородних поездок" class="w-full h-full object-cover" loading="eager" fetchpriority="high" decoding="async">
-            <span class="absolute top-gutter-sm right-gutter-sm px-gutter-sm py-0.5 rounded-sm bg-surface-container/95 dark:bg-dark-surface-container/95 border border-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Материал для замены</span>
+            <img src="../assets/media/bd9875df6340c303.webp" alt="Седан для междугородних поездок" class="w-full h-full object-cover" loading="eager" fetchpriority="high" decoding="async">
+            <span class="absolute top-gutter-sm right-gutter-sm px-gutter-sm py-0.5 rounded-sm bg-surface-container/95 dark:bg-dark-surface-container/95 border border-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Демо-фото</span>
           </div>
           <figcaption class="md:col-span-7 p-gutter-lg flex flex-col gap-gutter-xs">
             <div class="font-title text-title-lg">Подбор автомобиля под маршрут</div>
@@ -183,7 +175,7 @@
             <h2 class="font-headline text-headline-lg" data-design-text-token="headline-lg">Отзывы о сервисе</h2>
             <p class="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant mt-1">Отзывы с разных направлений сервиса White Transfer</p>
           </div>
-          <span class="px-gutter-sm py-1 rounded-sm bg-accent-container text-on-accent-container font-label text-label-sm">Демонстрационные отзывы — заменим реальными перед запуском</span>
+          <span class="px-gutter-sm py-1 rounded-sm bg-accent-container text-on-accent-container font-label text-label-sm">Примеры отзывов для демонстрации</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
@@ -226,21 +218,21 @@
           <details open>
             <summary class="min-h-[56px] py-gutter-md px-gutter-sm flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md">
               <span>Можно ли поехать в обратную сторону тем же сервисом?</span>
-              <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">expand_more</span>
+              <svg class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 -960 960 960"><path d="M480-344 240-584l43-43 197 197 197-197 43 43-240 240Z"/></svg>
             </summary>
             <div class="px-gutter-sm pb-gutter-md font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">Да, направление работает в обе стороны — выберите нужное направление кнопкой обмена в форме.</div>
           </details>
           <details>
             <summary class="min-h-[56px] py-gutter-md px-gutter-sm flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md">
               <span>Отправка формы уже бронирует машину?</span>
-              <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">expand_more</span>
+              <svg class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 -960 960 960"><path d="M480-344 240-584l43-43 197 197 197-197 43 43-240 240Z"/></svg>
             </summary>
             <div class="px-gutter-sm pb-gutter-md font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">Форма отправляет запрос на расчёт. Стоимость, время и автомобиль согласуются с диспетчером отдельно.</div>
           </details>
           <details>
             <summary class="min-h-[56px] py-gutter-md px-gutter-sm flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md">
               <span>Как сообщить о багаже или встрече у поезда?</span>
-              <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">expand_more</span>
+              <svg class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 -960 960 960"><path d="M480-344 240-584l43-43 197 197 197-197 43 43-240 240Z"/></svg>
             </summary>
             <div class="px-gutter-sm pb-gutter-md font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">Укажите пожелания в комментарии на втором шаге или обсудите с диспетчером при расчёте.</div>
           </details>
@@ -260,10 +252,10 @@
         <p class="font-body text-body-sm text-on-primary/80">Организация междугородних пассажирских поездок</p>
       </div>
       <div class="flex flex-col gap-gutter-xs">
-        <div class="font-label text-label-md text-on-primary">Связаться</div>
-        <a href="tel:+70000000000" class="font-body text-body-sm text-on-primary/85">Телефон: [действующий номер для замены]</a>
-        <a href="#telegram" class="font-body text-body-sm text-on-primary/85">Telegram: [адрес для замены]</a>
-        <span class="font-body text-body-sm text-on-primary/65">Часы ответа: [после подтверждения бизнесом]</span>
+        <div class="font-label text-label-md text-on-primary">Связаться · демо</div>
+        <a href="#demo-phone" class="font-body text-body-sm text-on-primary/85">Телефон: +7 (000) 000-00-00</a>
+        <a href="#telegram" class="font-body text-body-sm text-on-primary/85">Telegram: @white_transfer_demo</a>
+        <span class="font-body text-body-sm text-on-primary/65">Ежедневно с 09:00 до 20:00 МСК</span>
       </div>
       <div class="flex flex-col gap-gutter-xs">
         <div class="font-label text-label-md text-on-primary">Поездки</div>
@@ -294,9 +286,9 @@
 
   <!-- ПЛАВАЮЩАЯ КНОПКА СВЯЗИ 56x56 PX -->
   <button type="button" aria-label="Связаться с White Transfer" title="Связаться" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-accent text-on-accent border border-primary/20 shadow-lg inline-flex items-center justify-center">
-    <span class="material-symbols-outlined text-[24px]" aria-hidden="true">chat_bubble_outline</span>
+    <svg class="material-symbols-outlined text-[24px]" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 -960 960 960"><path d="M80-80v-740q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H240L80-80Zm134-220h606v-520H140v600l74-80Zm-74 0v-520 520Z"/></svg>
   </button>
 
 
 
-<script type="module" src="../assets/screen.mjs?v=4" data-screen="route-desktop-light"></script></body></html>
+<script type="module" src="../assets/screen.mjs?v=5" data-screen="route-desktop-light"></script></body></html>
